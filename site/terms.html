@@ -1,8 +1,8 @@
 <!doctype html><html lang="en-CA"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Terms &amp; Community Rules — Ontario Supported Living (preview)</title><meta name="description" content="One Ontario supported-living community, two private doors: families and loved ones, and screened operators running 1–15 homes.">
-<meta name="robots" content="noindex"><meta name="theme-color" content="#17131f"><link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="style.css"></head><body>
-<div class="pstrip"><b>Preview · V6</b> &nbsp;Not launched · name not cleared · nothing can be posted, submitted or bought · examples are labelled<br><span class="pswitch">Preview switcher (real members hold one door): <a class="on" href="index.html">Public</a> · <a class="" href="families.html">Families</a> · <a class="" href="operators.html">Operators</a></span></div>
+<meta name="robots" content="noindex"><meta name="theme-color" content="#2b2521"><link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="style.css"></head><body>
+<div class="pstrip"><b>Preview · V7</b> &nbsp;Not launched · name not cleared · nothing can be posted, submitted or bought · examples are labelled<br><span class="pswitch">Preview switcher (real members hold one door): <a class="on" href="index.html">Public</a> · <a class="" href="families.html">Families</a> · <a class="" href="operators.html">Operators</a></span></div>
 <header class="top"><div class="topin">
  <a class="logo" href="index.html"><span class="mark"><i><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg></i></span>
  <span><span class="nm">Ontario Supported Living</span><br><span class="sb">Ontario · Adult developmental services</span></span></a>
@@ -72,9 +72,11 @@ if(q){const run=()=>{const v=q.value.toLowerCase().trim();let n=0;
  q.addEventListener('input',run);}
 document.querySelectorAll('[data-preview-form]').forEach(f=>{
  const wrap=f.parentElement;const err=wrap?wrap.querySelector('[data-err]'):null;const conf=wrap?wrap.querySelector('[data-confirm]'):null;
+ f.addEventListener('input',e=>{if(e.target.hasAttribute&&e.target.hasAttribute('aria-invalid'))e.target.removeAttribute('aria-invalid')});
  f.addEventListener('submit',e=>{e.preventDefault();
   const missing=[...f.querySelectorAll('[required]')].filter(el=>(el.type==='checkbox'?!el.checked:!el.value.trim()));
-  if(missing.length){if(err){err.hidden=false;err.textContent='Please complete the required fields first — nothing is saved until the form is complete.'}missing[0].focus();return}
+  f.querySelectorAll('[aria-invalid]').forEach(el=>el.removeAttribute('aria-invalid'));
+  if(missing.length){missing.forEach(el=>el.setAttribute('aria-invalid','true'));if(err){err.hidden=false;err.textContent=missing.length+(missing.length===1?' field':' fields')+' to fix — nothing is saved until the form is complete.'}missing[0].focus();return}
   if(err)err.hidden=true;
   const data={};new FormData(f).forEach((v,k)=>{data[k]=v});data.saved_at=new Date().toISOString();
   try{localStorage.setItem('osl-preview-'+f.dataset.previewForm,JSON.stringify(data))}catch(_){}

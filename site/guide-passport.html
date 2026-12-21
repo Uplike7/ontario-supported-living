@@ -1,8 +1,8 @@
 <!doctype html><html lang="en-CA"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Passport funding, in plain language — Ontario Supported Living (preview)</title><meta name="description" content="One Ontario supported-living community, two private doors: families and loved ones, and screened operators running 1–15 homes.">
-<meta name="robots" content="noindex"><meta name="theme-color" content="#17131f"><link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="style.css"></head><body>
-<div class="pstrip"><b>Preview · V6</b> &nbsp;Not launched · name not cleared · nothing can be posted, submitted or bought · examples are labelled<br><span class="pswitch">Preview switcher (real members hold one door): <a class="on" href="index.html">Public</a> · <a class="" href="families.html">Families</a> · <a class="" href="operators.html">Operators</a></span></div>
+<meta name="robots" content="noindex"><meta name="theme-color" content="#2b2521"><link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="style.css"></head><body>
+<div class="pstrip"><b>Preview · V7</b> &nbsp;Not launched · name not cleared · nothing can be posted, submitted or bought · examples are labelled<br><span class="pswitch">Preview switcher (real members hold one door): <a class="on" href="index.html">Public</a> · <a class="" href="families.html">Families</a> · <a class="" href="operators.html">Operators</a></span></div>
 <header class="top"><div class="topin">
  <a class="logo" href="index.html"><span class="mark"><i><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg></i></span>
  <span><span class="nm">Ontario Supported Living</span><br><span class="sb">Ontario · Adult developmental services</span></span></a>
@@ -51,7 +51,7 @@
  <div class="pad" style="padding:0 22px 18px"><div class="crisis"><p class="ct"><svg class="ic sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 5.5v6c0 4.5 3 7.8 7 9.5 4-1.7 7-5 7-9.5v-6z"/><path d="m9 11.5 2.2 2.2L15.5 9.5"/></svg> Need help right now?</p><p><b>Immediate danger:</b> Call 9-1-1.</p><p><b>Thinking about suicide, or worried about someone:</b> Call or text 9-8-8 — Canada's Suicide Crisis Helpline, 24/7, bilingual.</p><p><b>Health advice, not an emergency:</b> Health811 — dial 8-1-1, 24/7.</p>
     <p class="cf">This community is not monitored around the clock and cannot send help. <a href="help.html"><b>All help &amp; crisis routes</b></a></p></div></div>
 </article>
-<section class="surface sheet" style="margin-top:14px"><p class="sectlabel">Keep going</p><a class="row" href="guide-odsp.html"><span class="grow"><b class="t">Next: ODSP basics for families</b><p>The monthly income system, separate from DSO and Passport — who can qualify and what to report.</p></span><span class="chev"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></span></a><a class="row" href="checklists.html"><span class="grow"><b class="t">Checklists &amp; glossary</b><p>The blank, printable order behind every guide.</p></span><span class="chev"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></span></a>
+<section class="surface sheet" style="margin-top:14px"><p class="sectlabel">Keep going</p><a class="row" href="guide-odsp.html"><span class="grow"><b class="t">Next: ODSP basics for families</b><p>The Ontario Disability Support Program (ODSP), in plain language — the monthly income system, separate from DSO and Passport: who can qualify and what to report.</p></span><span class="chev"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></span></a><a class="row" href="checklists.html"><span class="grow"><b class="t">Checklists &amp; glossary</b><p>The blank, printable order behind every guide.</p></span><span class="chev"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></span></a>
     <a class="row" href="families.html"><span class="grow"><b class="t">Families &amp; Loved Ones</b><p>The private family door, in preview. Guidance stays public and free either way.</p></span><span class="chev"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></span></a></section></main><aside class="rail">
         <section class="rsec"><div class="crisis"><p class="ct"><svg class="ic sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 5.5v6c0 4.5 3 7.8 7 9.5 4-1.7 7-5 7-9.5v-6z"/><path d="m9 11.5 2.2 2.2L15.5 9.5"/></svg> Need help right now?</p><p><b>Immediate danger:</b> Call 9-1-1.</p><p><b>Thinking about suicide, or worried about someone:</b> Call or text 9-8-8 — Canada's Suicide Crisis Helpline, 24/7, bilingual.</p><p><b>Health advice, not an emergency:</b> Health811 — dial 8-1-1, 24/7.</p>
     <p class="cf">This community is not monitored around the clock and cannot send help. <a href="help.html"><b>All help &amp; crisis routes</b></a></p></div></section>
@@ -92,9 +92,11 @@ if(q){const run=()=>{const v=q.value.toLowerCase().trim();let n=0;
  q.addEventListener('input',run);}
 document.querySelectorAll('[data-preview-form]').forEach(f=>{
  const wrap=f.parentElement;const err=wrap?wrap.querySelector('[data-err]'):null;const conf=wrap?wrap.querySelector('[data-confirm]'):null;
+ f.addEventListener('input',e=>{if(e.target.hasAttribute&&e.target.hasAttribute('aria-invalid'))e.target.removeAttribute('aria-invalid')});
  f.addEventListener('submit',e=>{e.preventDefault();
   const missing=[...f.querySelectorAll('[required]')].filter(el=>(el.type==='checkbox'?!el.checked:!el.value.trim()));
-  if(missing.length){if(err){err.hidden=false;err.textContent='Please complete the required fields first — nothing is saved until the form is complete.'}missing[0].focus();return}
+  f.querySelectorAll('[aria-invalid]').forEach(el=>el.removeAttribute('aria-invalid'));
+  if(missing.length){missing.forEach(el=>el.setAttribute('aria-invalid','true'));if(err){err.hidden=false;err.textContent=missing.length+(missing.length===1?' field':' fields')+' to fix — nothing is saved until the form is complete.'}missing[0].focus();return}
   if(err)err.hidden=true;
   const data={};new FormData(f).forEach((v,k)=>{data[k]=v});data.saved_at=new Date().toISOString();
   try{localStorage.setItem('osl-preview-'+f.dataset.previewForm,JSON.stringify(data))}catch(_){}
