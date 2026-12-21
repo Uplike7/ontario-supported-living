@@ -18,7 +18,7 @@
 --well:#f6f6f4;          /* recessed well */
 --ink:#1b1b19;
 --ink2:#46463f;          /* secondary text */
---faint:#686862;         /* tertiary text — ≥4.5:1 on bezel, panel and well */
+--faint:#5d5d57;         /* tertiary text — V8.1: 5.71:1 on bezel, 6.63:1 on panel, 6.12:1 on well (was #686862 at 4.83:1 on bezel, no headroom) */
 --line:#e3e1dc;
 --line2:#d5d2ca;
 --primary:#292524;       /* ink button */
@@ -188,7 +188,7 @@ h1,h2,h3{letter-spacing:-.02em;line-height:1.2;margin:0}p{margin:0}
 .phead .meta{font-size:12.5px;color:var(--ink2);display:flex;gap:5px;align-items:center}
 .phead .more{margin-left:auto;color:var(--ink2)}
 .pinbar{display:flex;gap:8px;align-items:center;font-size:12.5px;font-weight:700;color:var(--accent-t);padding:0 17px 10px}
-.post h3{font-size:16.5px;margin:11px 0 5px}.post h3 a:hover{text-decoration:underline}
+.post h3{font-size:16.5px;margin:11px 0 5px}.post h3 a{display:block;padding:2px 0;margin:-2px 0}.post h3 a:hover{text-decoration:underline}
 .post .txt{font-size:15px;color:#2a2a27}.post .txt p+p{margin-top:9px}
 .media{margin-top:13px;position:relative;display:block}
 .media svg{width:100%;height:auto}
@@ -207,13 +207,14 @@ h1,h2,h3{letter-spacing:-.02em;line-height:1.2;margin:0}p{margin:0}
 .rdots{display:flex}.rdots i{width:19px;height:19px;border-radius:50%;border:2px solid #fff;display:grid;place-items:center;color:#fff;font-style:normal;margin-left:-5px}
 .rdots i:first-child{margin:0}.rdots .ic{width:10px;height:10px}
 .pacts{display:flex;border-top:1px solid var(--line);margin:8px 12px 0;padding:4px 0}
-.pact{flex:1;display:flex;gap:8px;align-items:center;justify-content:center;border:0;background:transparent;font-size:14px;font-weight:600;color:var(--ink2);padding:8px 4px;border-radius:8px;cursor:pointer}
+.pact{flex:1;display:flex;gap:8px;align-items:center;justify-content:center;border:0;background:transparent;font-size:14px;font-weight:600;color:var(--ink2);padding:12px 4px;border-radius:8px;cursor:pointer;min-height:44px}
 .pact:hover{background:var(--well)}.pact.liked{color:var(--destructive)}
 .comments{padding:6px 17px 12px;display:grid;gap:11px}
 .comment{display:flex;gap:9px}
 .comment .bub{background:var(--well);border-radius:4px 12px 12px 12px;padding:9px 13px;font-size:14px;min-width:0}
 .comment .bub b{font-size:13.5px;display:flex;gap:7px;align-items:center;flex-wrap:wrap}
 .comment .cacts{font-size:12px;color:var(--ink2);font-weight:600;display:flex;gap:14px;padding:4px 13px 0}
+.comment .cacts a{display:inline-block;padding:4px 2px;margin:-4px 0}
 .write{display:flex;gap:9px;align-items:center}
 .write .box{flex:1;background:var(--well);box-shadow:var(--shadow-well);border:1px solid var(--line);border-radius:var(--r-row);padding:9px 15px;color:var(--faint);font-size:14px}
 .poll{display:grid;margin-top:12px;border-top:1px solid var(--line)}
@@ -222,7 +223,7 @@ h1,h2,h3{letter-spacing:-.02em;line-height:1.2;margin:0}p{margin:0}
 
 /* Watch / reels rail — vertical media, horizontal scroll */
 .secthead{display:flex;align-items:baseline;padding:4px 2px 10px}
-.secthead h2{font-size:17px;font-weight:700}.secthead a{margin-left:auto;font-size:13.5px;font-weight:700;color:var(--accent-t)}
+.secthead h2{font-size:17px;font-weight:700}.secthead a{margin-left:auto;font-size:13.5px;font-weight:700;color:var(--accent-t);display:inline-flex;align-items:center;min-height:24px;padding:2px 0}
 .reels{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}
 .reels::-webkit-scrollbar{display:none}
 .reel{width:168px;flex:none;border-radius:var(--r-panel);overflow:hidden;position:relative;background:#211f1c}
@@ -234,7 +235,7 @@ h1,h2,h3{letter-spacing:-.02em;line-height:1.2;margin:0}p{margin:0}
 /* right rail — panels with varied insides, not divider strips */
 .rsec{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-panel);box-shadow:var(--shadow-xs);padding:16px 16px 12px}
 .rsec h4{margin:0 0 10px;display:flex;align-items:center}
-.rsec h4 a{margin-left:auto;font-size:12.5px;letter-spacing:0;text-transform:none;color:var(--accent-t);font-weight:700}
+.rsec h4 a{margin-left:auto;font-size:12.5px;letter-spacing:0;text-transform:none;color:var(--accent-t);font-weight:700;padding:3px 0}
 .lrow{display:flex;gap:12px;align-items:center;padding:8px 0}
 .lrow b{font-size:14px;display:block;line-height:1.3}.lrow small{font-size:12.5px;color:var(--ink2);display:block}
 .lrow:hover b{text-decoration:underline}.lrow .end{margin-left:auto;flex:none}
@@ -243,6 +244,7 @@ h1,h2,h3{letter-spacing:-.02em;line-height:1.2;margin:0}p{margin:0}
 .datebox b{font-size:16px;padding:4px 0 5px}
 .check{list-style:none;margin:0;padding:0;display:grid}
 .check li{display:flex;gap:11px;padding:8px 0;font-size:14px;align-items:flex-start}
+.check li a{display:inline-block;padding:3px 1px;margin:-3px 0}
 .cbox{width:21px;height:21px;border:2px solid #cfccc4;border-radius:var(--r-chip);flex:none;margin-top:1px}
 .check small{display:block;color:var(--ink2);font-size:12.5px}
 .rules p{font-size:13.5px;color:#3d3d38}.rules b{color:var(--ink)}
@@ -251,9 +253,9 @@ h1,h2,h3{letter-spacing:-.02em;line-height:1.2;margin:0}p{margin:0}
 .sheet{overflow:hidden}
 .sheet .shead{padding:20px 22px 14px}
 .sheet .shead .desc{color:var(--ink2);font-size:14.5px;margin-top:6px;max-width:66ch}
-.crumb{font-size:13px;color:var(--ink2);font-weight:600;margin-bottom:7px}.crumb a{color:var(--accent-t)}
+.crumb{font-size:13px;color:var(--ink2);font-weight:600;margin-bottom:7px}.crumb a{color:var(--accent-t);display:inline-block;padding:4px 2px;margin:-4px 0}
 .filterbar{display:flex;gap:8px;padding:0 22px 14px;overflow-x:auto;scrollbar-width:none}
-.fchip{padding:8px 14px;border-radius:var(--r-ctl);background:var(--well);border:1px solid var(--line);box-shadow:var(--shadow-well);font-weight:600;font-size:13.5px;white-space:nowrap;cursor:pointer;color:var(--ink2)}
+.fchip{padding:10px 14px;border-radius:var(--r-ctl);background:var(--well);border:1px solid var(--line);box-shadow:var(--shadow-well);font-weight:600;font-size:13.5px;white-space:nowrap;cursor:pointer;color:var(--ink2)}
 .fchip.on{background:var(--ink);color:#fff;border-color:transparent;box-shadow:var(--shadow-thumb)}
 .row{display:flex;gap:14px;padding:15px 22px;align-items:center;border-top:1px solid var(--line)}
 a.row:hover{background:#fbfbfa}
@@ -302,6 +304,7 @@ a.row:hover{background:#fbfbfa}
 label.f{display:grid;gap:6px;font-size:13.5px;font-weight:650;margin-bottom:15px}
 label.f small{color:var(--faint);font-weight:500}
 input,select,textarea{font:inherit;font-size:15px;border:1px solid var(--line2);border-radius:var(--r-row);padding:12px 14px;background:var(--well);box-shadow:var(--shadow-well);color:var(--ink);width:100%}
+input[type=checkbox]{min-width:24px;min-height:24px}
 input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent-t)}
 .formpad{padding:6px 22px 24px}
 .progress{height:5px;background:#e7e5e0;border-radius:5px;overflow:hidden;margin:14px 0 4px}
@@ -325,8 +328,16 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-
  .shell{grid-template-columns:minmax(0,1fr);padding:0}.side{display:none}
  .main{padding:0 0 92px;gap:10px}.surface{border-left:0;border-right:0;border-radius:0}
  .pubwrap{padding:14px 0 0}.pmain{gap:12px}
- .hero{border-left:0;border-right:0;border-radius:0;padding:24px 18px 22px}
- .hero .display{font-size:31px}
+ .hero{border-left:0;border-right:0;border-radius:0;padding:16px 18px 18px}
+ .hero .eyebrow{margin-bottom:10px}
+ .hero .display{font-size:29px}
+ /* V8.1 first-screen restructure: both door CTAs inside the first mobile
+    viewport. Tag row is hidden on small screens only — every fact on the
+    tags (free, in formation, never an emergency line) is carried in the
+    standfirst and the sections directly below. */
+ .hero .stand{font-size:16px;line-height:1.55;margin-top:10px}
+ .hero .tagrow{display:none}
+ .hero .btnrow{margin-top:16px}
  .herophoto{border-left:0;border-right:0;border-radius:0}.herophoto img{height:210px}
  .feed{gap:10px}.stories{padding-left:14px}
  .searchbar{display:none}.logo .sb{display:none}.topacts .btn{display:none}
@@ -383,13 +394,13 @@ button.fchip:hover{background:#f1f1ee}button.fchip.on:hover{background:#3a3633}
 }
 
 /* two doors: preview switcher, help strip, crisis + side notes */
-.pstrip .pswitch{color:#b9b6ae}.pstrip a{color:#f0efec;font-weight:700;padding:1px 5px;border-radius:6px}
+.pstrip .pswitch{color:#b9b6ae}.pstrip a{color:#f0efec;font-weight:700;display:inline-block;padding:4px 6px;margin:-4px 0;border-radius:6px}
 .pstrip a.on{background:#fff;color:var(--ink)}.pstrip a:hover{text-decoration:underline}
 .helpstrip{border-top:1px solid var(--line);background:var(--crisis-bg);color:#5b2a1a;font-size:12.5px;padding:6px 18px;display:flex;gap:8px;align-items:center;justify-content:center;text-align:center}
-.helpstrip .ic{color:var(--destructive);flex:none}.helpstrip a{color:var(--destructive-d);font-weight:700;text-decoration:underline}
+.helpstrip .ic{color:var(--destructive);flex:none}.helpstrip a{color:var(--destructive-d);font-weight:700;text-decoration:underline;display:inline-block;padding:4px 2px;margin:-4px 0}
 .crisis{background:var(--crisis-bg);border:1px solid var(--crisis-line);border-left:4px solid var(--destructive);border-radius:var(--r-row);padding:13px 15px;font-size:13.5px;color:#3d2620}
 .crisis p{margin:4px 0}.crisis .ct{font-weight:800;color:var(--destructive-d);display:flex;gap:7px;align-items:center;margin:0 0 6px}
-.crisis .cf{margin-top:9px;color:var(--ink2);font-size:12.5px}.crisis a{color:var(--destructive-d)}
+.crisis .cf{margin-top:9px;color:var(--ink2);font-size:12.5px}.crisis a{color:var(--destructive-d);display:inline-block;padding:4px 2px;margin:-4px 0}
 .sidenote{font-size:12px;color:var(--ink2);background:var(--surface);border:1px solid var(--line);border-radius:var(--r-row);padding:10px 12px;margin:10px 10px 0;line-height:1.55}
 .sidenote .ic{display:inline-block;vertical-align:-3px;color:var(--accent-t)}
 .doorpanel .ticklist{margin-top:12px}
@@ -397,13 +408,13 @@ button.fchip:hover{background:#f1f1ee}button.fchip.on:hover{background:#3a3633}
 .prose code{font:inherit;font-weight:700}
 .prose .mdcheck li{align-items:flex-start}.prose .mdcheck{margin:0 0 16px}
 .prose a{overflow-wrap:anywhere}
-@media(max-width:760px){.helpstrip{font-size:11.5px;padding:6px 12px}.pstrip{font-size:11.5px}.doortitle{font-size:20px}}
+@media(max-width:760px){.helpstrip{font-size:11.5px;padding:6px 12px}.pstrip{font-size:11.5px}.pstrip .psx{display:none}.doortitle{font-size:20px}}
 .shead .phead{align-items:flex-start}
 
 /* footer, form confirmation + errors */
 .sitefoot{max-width:1180px;margin:26px auto 0;padding:20px 22px 30px;border-top:1px solid var(--line2)}
 .sitefoot nav{display:flex;gap:20px;flex-wrap:wrap;margin-bottom:8px}
-.sitefoot nav a{font-weight:700;font-size:14px;color:var(--accent-t)}
+.sitefoot nav a{font-weight:700;font-size:14px;color:var(--accent-t);display:inline-flex;align-items:center;min-height:24px}
 .sitefoot p{font-size:12.5px;color:var(--ink2);line-height:1.6;max-width:640px}
 .confirm{margin-top:16px;background:var(--success-bg);border:1px solid var(--success-line);border-radius:var(--r-panel);padding:16px 18px}
 .confirm h3{font-size:16px;margin:0 0 6px;color:var(--success-d)}
@@ -420,3 +431,12 @@ button.fchip:hover{background:#f1f1ee}button.fchip.on:hover{background:#3a3633}
 .rail .check li{counter-increment:step}
 .rail .check .cbox{background:var(--ink);border-color:var(--ink);display:grid;place-items:center}
 .rail .check .cbox::after{content:counter(step);color:#fff;font-size:11px;font-weight:700;line-height:1}
+
+/* V8.1 target-size pass (WCAG 2.2 §2.5.8, 24px minimum): standalone and
+   navigation links padded to >=24px rendered height — .pstrip a (door
+   switcher), .helpstrip a, .crisis a, .crumb a use inline-block padding
+   with compensating negative margins so line layout does not grow;
+   .secthead a, .sitefoot nav a, .rsec h4 a use real min-height/padding.
+   Links inside sentences and source lines (.prose a, .fine a, .note a)
+   stay inline: the standard's inline exception, documented in the V8.1
+   report. */

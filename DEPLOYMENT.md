@@ -42,3 +42,15 @@ Public pages leave the app shell (15 public / 36 app). Terracotta fills
 (200, noindex + robots intact). Launch build rebuilt locally only, NOT
 deployed. Independent benchmark audit 8.1/10, no preview blockers. Full
 report: ~/workspace/goals/managed-care-documentation-service-for-group-homes/files/better-design-v8-2026-12-21/REPORT-RERUN.md
+
+V8.1 (2026-12-21): leftover-clearance + extended Better Design review pass.
+--faint contrast raised to 5.71:1 worst pair; sub-24px link targets fixed;
+double-escaped &amp;amp; fixed at the source in build.py; homepage mobile
+first screen restructured (both door CTAs inside the first viewport at
+390x844 and 390x740). Better Design hosted review extended to guides index,
+lesson, spaces, events, services and Discover/search: 0 critical; all
+long-sentence, acronym and target-size findings fixed or adjudicated with
+reasoning. Strip reads "Preview · V8.1". Preview redeployed and verified
+live (200, noindex + robots intact). Launch build rebuilt locally only,
+NOT deployed. Full report:
+~/workspace/goals/managed-care-documentation-service-for-group-homes/files/community-v81-build-2026-12-21/REPORT.md

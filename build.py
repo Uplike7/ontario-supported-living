@@ -28,6 +28,13 @@ CONF_P = ("Applications are not being received yet: the form endpoint is not con
           "This form works as a preview: your answers were saved only in this browser (localStorage). "
           "Nothing was transmitted, no account was created, and applications open for real at launch.")
 
+def find_attr(*parts):
+    """Build a data-find search-index attribute. The data tables carry HTML
+    entities (&amp;) in titles because the same strings render as HTML;
+    decode first, then escape once. Escaping the raw string produced
+    &amp;amp; in the index (V8 leftover, fixed V8.1 at the source)."""
+    return ' data-find="' + html.escape(html.unescape(" ".join(parts)), quote=True) + '"'
+
 I = {  # simple stroke icons (24 viewBox)
  "home":'<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/>',
  "feed":'<rect x="3" y="3" width="18" height="18" rx="5"/><path d="M3 9h18M9 21V9"/>',
@@ -386,7 +393,7 @@ def page(title, active, main, with_rail=True, door="operator", rail_crisis=True,
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title} — {NAME} (preview)</title><meta name="description" content="{desc}">
 <meta name="robots" content="noindex"><meta name="theme-color" content="#1b1b19"><link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="style.css"></head><body>
-<div class="pstrip"><b>Preview · V8</b> &nbsp;Not launched · name not cleared · nothing can be posted, submitted or bought · examples are labelled<br><span class="pswitch">Preview switcher (real members hold one door): {sw}</span></div>
+<div class="pstrip"><b>Preview · V8.1</b> &nbsp;Not launched · name not cleared · nothing posted or bought yet<span class="psx"> · examples are labelled</span><br><span class="pswitch">Preview switcher: {sw}</span></div>
 <header class="top"><div class="topin">
  <a class="logo" href="index.html"><span class="mark"><i>{ic("home")}</i></span>
  <span><span class="nm">{NAME}</span><br><span class="sb">{sb}</span></span></a>
@@ -688,7 +695,7 @@ write("spaces.html", page("Spaces","spaces", sheet(
  <a class="row" data-cat="operator" data-row href="events.html">{gthumb("table")}<span class="grow"><b class="t">Operator Events &amp; Live</b><p>Working sessions for screened members. No real records on screen, ever.</p></span><span class="chev">{ic("chev")}</span></a>
  <p class="sectlabel" data-cat="later" id="regions">Later rooms · regions &amp; other rulebooks</p>
  <div class="row" data-cat="later" data-row><span class="nic teal" style="width:56px;height:56px;border-radius:13px;display:grid;place-items:center">{ic("pinloc")}</span>
-  <span class="grow"><b class="t">Ontario region rooms</b><p>GTA, Hamilton–Niagara, London, Ottawa, North and the rest — only once a real group exists, so a room is never three people and an echo.</p></span><span class="tag">Later</span></div>
+  <span class="grow"><b class="t">Ontario region rooms</b><p>The Greater Toronto Area (GTA), Hamilton–Niagara, London, Ottawa, North and the rest. A room opens only once a real group exists — never three people and an echo.</p></span><span class="tag">Later</span></div>
  <div class="row" data-cat="later" data-row><span class="nic grey" style="width:56px;height:56px;border-radius:13px;display:grid;place-items:center">{ic("lock")}</span>
   <span class="grow"><b class="t">Other sectors, other rooms</b><p>Children's services, retirement, long-term care and other provinces run different rulebooks. Not a judgement — different rooms, later, if this one works.</p></span><span class="tag">Later</span></div>
  <div class="row" data-cat="later" data-row><span class="nic grey" style="width:56px;height:56px;border-radius:13px;display:grid;place-items:center">{ic("lock")}</span>
@@ -834,10 +841,10 @@ write("events.html", page("Events & live","events", f'''
  <p class="sectlabel">First session · founding group</p>
  <div class="row"><span class="nic amber" style="width:48px;height:48px;border-radius:12px;display:grid;place-items:center">{ic("cal")}</span>
   <span class="grow"><b class="t">Time one home, together</b>
-  <p>Assembly time, missing or late items, duplicates, chasing hours — how to get the four numbers in one month, and how to read the pattern without sharing a single record.</p>
+  <p>Assembly time, missing or late items, duplicates, chasing hours. The session shows how to get the four numbers in one month — and how to read the pattern without sharing a single record.</p>
   <p style="margin-top:7px"><span class="tag">45 minutes</span> <span class="tag teal">Date set when the founding group confirms</span> <span class="tag teal">Blank material</span></p></span></div>
  <div class="formpad" style="border-top:1px solid var(--line);padding-top:18px">
-  <p style="font-size:14px;color:#3d3d38"><b>How the session runs:</b> 10 minutes of teaching, 25 minutes comparing systems with blank material on screen, 10 minutes to close and name one fix to try. Registration opens with the founding group — seats are requested on the <a href="operator-join.html" style="color:var(--vio-d);font-weight:700">screening page</a>, and the <a href="privacy.html" style="color:var(--vio-d);font-weight:700">Privacy Policy</a> explains what an application collects.</p></div>
+  <p style="font-size:14px;color:#3d3d38"><b>How the session runs:</b> 10 minutes of teaching, then 25 minutes comparing systems with blank material on screen. The last 10 minutes close, and name one fix to try. Registration opens with the founding group — seats are requested on the <a href="operator-join.html" style="color:var(--vio-d);font-weight:700">screening page</a>, and the <a href="privacy.html" style="color:var(--vio-d);font-weight:700">Privacy Policy</a> explains what an application collects.</p></div>
  <p class="sectlabel" id="shared">Shared Events · both doors · host-led</p>
  <div class="row"><span class="nic amber" style="width:48px;height:48px;border-radius:12px;display:grid;place-items:center">{ic("cal")}</span>
   <span class="grow"><b class="t">Occasional joint information sessions</b>
@@ -890,7 +897,7 @@ def svc(icon,cls,tag,title,desc,items,price,note,cta):
     <p style="margin-top:13px"><span class="price">{price}</span> <span class="svcmeta">{note}</span></p>
     <p style="margin-top:11px">{cta}</p></span></div>'''
 write("services.html", page("Services","services", sheet(
- shead("Services","Nothing is buyable here, and the diagnostic is not sellable today. For the 90-day test the proposed offer is deliberately one paid step — a blank-template and process diagnostic — but it cannot be sold until the host approves its prices and scope and the contract, insurance, privacy, entity/HST and delivery gates clear. No price is published until then."),
+ shead("Services","Nothing is buyable here, and the diagnostic is not sellable today. For the 90-day test, the proposed offer is deliberately one paid step: a blank-template and process diagnostic. It cannot be sold until the host approves its prices and scope. The contract, insurance, privacy, delivery, business-setup and Harmonized Sales Tax (HST) gates must also clear. No price is published until then."),
  svc("users","teal","Always free","The community itself",
   "Screened spaces, sourced teaching, blank tools and a monthly 45-minute working session for Ontario adult developmental-services operators running 1–15 homes. Free education is real education, not a teaser with the useful page torn out.",
   ["Operator spaces — systems, counts and hours only","Lessons with sources and limits printed in them","Blank checklists to adapt inside your organization"],
@@ -902,12 +909,12 @@ write("services.html", page("Services","services", sheet(
   "Free","Capped so recruiting and moderation do not get eaten. Booking opens at launch; register interest below meanwhile.",
   '<a class="btn grey" href="#interest">Register interest</a>')
  + svc("search","coral","The one paid step in the test","Documentation diagnostic",
-  "Blank templates and process for one home: every field sourced to regulation, contract, policy or habit; checkpoints, owners and duplicates mapped; a written gap list, clock map and fix order you can act on with or without us.",
+  "Blank templates and process for one home. Every field is sourced to regulation, contract, policy or habit. Checkpoints, owners and duplicates are mapped. You get a written gap list, clock map and fix order you can act on with or without us.",
   ["Blank templates and process only — no client-record review at this stage","Written gaps, clock map and a sequenced fix order","Extra homes for the same operator as a second scope","No compliance determination, and no promise about any inspection"],
   "Not offered yet","Founding members hear first. No price is set, nothing is charged or booked, and there is nothing to buy today.",
   '<a class="btn grey" href="#interest">Register interest</a>')
  + svc("shield","amber","Gated · Not sellable today","CareDocs pilot",
-  "CareDocs cannot hold client records today. A records pilot would need functionality, hosting, access controls, backups and an independent security review verified for that use, plus contract, privacy and insurance gates — and operator and, where required, funder authorization.",
+  "CareDocs cannot hold client records today. A records pilot would need functionality, hosting, access controls, backups and an independent security review verified for that use. It would also need contract, privacy and insurance gates — and operator and, where required, funder authorization.",
   ["No deposit invited, no waitlist pressure, no software-only price","Hardening is its own scoped project, never hidden inside a pilot price","A pilot counts in the test only if it is genuinely deliverable"],
   "Not for sale","Saying so plainly is the point. A deposit for an undeliverable pilot would prove nothing.",
   '<button class="btn grey" disabled>Gated</button>')
@@ -915,14 +922,14 @@ write("services.html", page("Services","services", sheet(
  <div class="row"><span class="grow"><b class="t">Cut, on purpose</b>
  <p style="font-size:14px">QAM and policy readiness sprints, Serious Occurrence workflow installs and team documentation training appeared in an earlier draft. They are <b>not offers in the 90-day diagnostic-first test</b>. At most they are possible future second scopes, pending the host's explicit approval, pricing and the same legal and insurance gates. The teaching about those topics stays free in Learn.</p></span></div>
  <p class="sectlabel">Families, and future navigation</p>
- <div class="row"><span class="grow"><p style="font-size:14px">Nothing is sold to families, operator services are never pitched in family or shared spaces, and private family posts are never used to source clients. Any future navigation or referral work happens only if lawful, verified and disclosed — written criteria, disclosed fees or no fees, and explicit legal advice before any payment touches a placement. Not at launch, not promised.</p></span></div>
+ <div class="row"><span class="grow"><p style="font-size:14px">Nothing is sold to families, operator services are never pitched in family or shared spaces, and private family posts are never used to source clients. Any future navigation or referral work happens only if lawful, verified and disclosed. It needs written criteria, disclosed fees or no fees, and explicit legal advice before any payment touches a placement. Not at launch, not promised.</p></span></div>
  <p class="sectlabel" id="interest">Register interest — preview form</p>
  <div class="formpad"><form data-preview-form="services" novalidate>
   <label class="f">Name<input name="name" required autocomplete="name"></label>
   <label class="f">Work email<input type="email" name="email" required autocomplete="email"></label>
   <label class="f">Organization<input name="organization"></label>
   <label class="f">I am interested in<select name="interest" required><option value="">Choose one</option><option>30-minute triage call (free)</option><option>Documentation diagnostic — tell me when it opens</option><option>Community updates only</option></select></label>
-  <label class="f" style="display:flex;gap:11px;align-items:flex-start;font-weight:600"><input type="checkbox" name="agree" required style="width:20px;height:20px;flex:none"> I understand nothing is for sale today, and I will not send client information.</label>
+  <label class="f" style="display:flex;gap:11px;align-items:flex-start;font-weight:600"><input type="checkbox" name="agree" required style="width:24px;height:24px;flex:none"> I understand nothing is for sale today, and I will not send client information.</label>
   <p class="ferr" data-err role="alert" hidden></p>
   <button class="btn" type="submit" style="width:100%;justify-content:center;padding:14px">Save my interest on this device</button></form>
   <div class="confirm" data-confirm hidden></div>
@@ -952,7 +959,7 @@ write("operator-join.html", page("Request a seat","feed", f'''
   <label class="f">Work email for this enquiry<input type="email" name="email" required autocomplete="email"></label>
   <label class="f">One operational headache<textarea rows="3" name="headache"></textarea><small>Systems only. No client information, no live situations.</small></label>
   <label class="f">Conflicts and vendor interests<input name="conflicts"><small>Anything you sell to operators or families, disclosed up front. Dual-role applicants choose one door in writing.</small></label>
-  <label class="f" style="display:flex;gap:11px;align-items:flex-start;font-weight:600"><input type="checkbox" name="agree" required style="width:20px;height:20px;flex:none"> I agree to the no-client-information rule and the general-information limits.</label>
+  <label class="f" style="display:flex;gap:11px;align-items:flex-start;font-weight:600"><input type="checkbox" name="agree" required style="width:24px;height:24px;flex:none"> I agree to the no-client-information rule and the general-information limits.</label>
   <p class="ferr" data-err role="alert" hidden></p>
   <button class="btn" type="submit" style="width:100%;justify-content:center;padding:14px">Save my preview application</button></form>
   <div class="confirm" data-confirm hidden></div>
@@ -1022,7 +1029,7 @@ find_items += [("Month-End Without the Chase","45-minute live working session. D
  ("Operator Start Here","Screening, house rules, the first month.","Space","operator-start.html","door"),
  ("Announcements","Shared, host-led. House rules and what changed.","Shared","operator-announcements.html","table"),
  ("Shared Events","Occasional joint sessions, questions screened first. None scheduled.","Shared","events.html#shared","table")]
-srows="".join(f'''<a class="row" href="{h}" data-find="{html.escape(t+' '+d+' '+c)}">{gthumb(k)}
+srows="".join(f'''<a class="row" href="{h}"{find_attr(t,d,c)}>{gthumb(k)}
  <span class="grow"><b class="t">{t}</b><p>{d}</p></span><span class="tag">{c}</span></a>''' for t,d,c,h,k in find_items)
 write("search.html", page("Discover","search", f'''
 <section class="surface sheet">
@@ -1083,7 +1090,7 @@ def md_to_html(text):
 def guide_rows(cat_attr=False):
     r=""
     for n,(h,src,t,d,cat,k,steps) in enumerate(GUIDES,1):
-        a=f' data-find="{html.escape(t+" "+d+" "+cat)}"' if cat_attr else ""
+        a=find_attr(t,d,cat) if cat_attr else ""
         r+=f'''<a class="row"{a} href="{h}">{fthumb(cat,k)}<span class="grow"><b class="t">{n}. {t}</b><p>{d}</p>
         <p style="margin-top:5px"><span class="tag">{cat}</span> <span class="tag teal">Free · public</span> <span class="tag teal">Checked 2026-12-20 · official sources</span></p></span>
         <span class="chev">{ic("chev")}</span></a>'''
@@ -1245,7 +1252,7 @@ write("index.html", page("Ontario families and small group-home operators, one c
 <section class="hero">
  <p class="eyebrow">Ontario · Adult developmental services</p>
  <h1 class="display">A community for Ontario families and small group-home operators</h1>
- <p class="stand">Small homes, shared know-how — and a real home for the families who love the people in them. Guidance is public and free. The community itself is private, and the doors are permission walls, not labels. One private door per person. Everything member-written is reviewed before it appears. Only host announcements and occasional screened events are shared.</p>
+ <p class="stand">Small homes, shared know-how — and a real home for the families who love the people in them. Guidance is public and free. The community is private, and its doors are permission walls, not labels — one private door per person. Everything member-written is reviewed before it appears; only host announcements and occasional screened events are shared.</p>
  <div class="tagrow"><span class="tag">Free</span><span class="tag">In formation — no members yet</span><span class="tag">Never an emergency line</span></div>
  <div class="btnrow"><a class="btn" href="family-join.html">I&rsquo;m a family member — join the family door</a><a class="btn grey" href="operator-join.html">I run a home — request a seat</a></div>
 </section>
@@ -1582,7 +1589,7 @@ write("family-join.html", page("Join the family door","join", f'''
   <label class="f">Your Ontario connection<input name="connection" required><small>Region at most. Never an address.</small></label>
   <label class="f">Relationship, in general terms<select name="relationship" required><option>Parent</option><option>Sibling</option><option>Partner or spouse</option><option>Extended family</option><option>Friend or chosen family</option><option>Person supporting themselves</option></select></label>
   <label class="f" style="display:flex;gap:11px;align-items:flex-start;font-weight:600"><input type="checkbox" name="not_selling" required style="width:20px;height:20px;flex:none"> I am not joining to sell, recruit, research or represent an operator, and I hold no operator-door access.</label>
-  <label class="f" style="display:flex;gap:11px;align-items:flex-start;font-weight:600"><input type="checkbox" name="agree" required style="width:20px;height:20px;flex:none"> I agree to the no-identifying-detail rule and the general-information limits.</label>
+  <label class="f" style="display:flex;gap:11px;align-items:flex-start;font-weight:600"><input type="checkbox" name="agree" required style="width:24px;height:24px;flex:none"> I agree to the no-identifying-detail rule and the general-information limits.</label>
   <p class="ferr" data-err role="alert" hidden></p>
   <button class="btn" type="submit" style="width:100%;justify-content:center;padding:14px">Save my preview application</button></form>
   <div class="confirm" data-confirm hidden></div>
@@ -1636,7 +1643,7 @@ fam_find += [("Announcements","Shared, host-led. House rules and what changed.",
  ("Help & crisis routes","9-1-1, 9-8-8, 8-1-1, 2-1-1, complaints and the Ombudsman.","Help","help.html","Help","binder"),
  ("Services","Free guidance. Nothing sold to families; future navigation only if lawful and verified.","Services","family-services.html","Services","desk"),
  ("Join the family door","Light screening. Collecting less is the safety feature.","Join","family-join.html","Join","door")]
-fsrows="".join(f'''<a class="row" href="{h}" data-find="{html.escape(t+' '+d+' '+c)}">{fthumb(lab,k)}
+fsrows="".join(f'''<a class="row" href="{h}"{find_attr(t,d,c)}>{fthumb(lab,k)}
  <span class="grow"><b class="t">{t}</b><p>{d}</p></span><span class="tag">{c}</span></a>''' for t,d,c,h,lab,k in fam_find)
 write("family-search.html", page("Discover","search", f'''
 <section class="surface sheet">
