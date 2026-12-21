@@ -203,7 +203,7 @@ def fthumb(label,kind): return ""  # V6: thumbnails removed — lists are text r
 GUIDES=[
  ("guide-start-here.html","01-start-here-developmental-services-dso.md","Start here: finding developmental services in Ontario","Developmental Services Ontario (DSO) is the door — eligibility, the three proofs, the assessor meetings, and what applying does and does not promise.","Start here","desk",("DSO is the door","Three kinds of proof","Assessor meetings","Stay in touch")),
  ("guide-passport.html","02-passport-and-funding.md","Passport funding, in plain language","A reimbursement program: amounts as ontario.ca printed them, what it can pay for, and the paperwork rhythm.","Funding","clock",("Eligibility first","Spending plan","Receipts, weekly","Claim on time")),
- ("guide-odsp.html","03-odsp-basics.md","ODSP basics for families","The Ontario Disability Support Program (ODSP), in plain language — the monthly income system, separate from DSO and Passport: who can qualify and what to report.","Funding","binder",("Apply early","Report everything","Prescribed classes","Keep copies")),
+ ("guide-odsp.html","03-odsp-basics.md","ODSP basics for families","The Ontario Disability Support Program (ODSP), in plain language. The monthly income system, separate from DSO and Passport — who can qualify, and what to report.","Funding","binder",("Apply early","Report everything","Prescribed classes","Keep copies")),
  ("guide-finding-home.html","04-finding-choosing-a-group-home.md","Finding and choosing a group home — and the questions to ask","The options Ontario names, funded versus private oversight, and what to look for on a visit.","Finding a home","door",("Know the options","Funded or private?","Visit twice","Ask in writing")),
  ("guide-rights.html","05-rights-complaints-serious-occurrence.md","Rights, complaints, and Serious Occurrences — the family view","Speaking up is built into the rules: complaints policies, notification, and where to go next.","Rights","table",("Know the floor","Use the process","Keep dated facts","Escalate if needed")),
  ("guide-transition.html","06-transition-youth-to-adult-aging-parents.md","Turning 18, and planning as parents age","Start at 16, not 18 — and write the plan down while there is time to argue about it kindly.","Transitions","phone",("Apply at 16","One folder","Six months before 18","Plan as you age")),
@@ -375,14 +375,18 @@ def page(title, active, main, with_rail=True, door="operator", rail_crisis=True,
         [("public","index.html","Public"),("family","families.html","Families"),("operator","operators.html","Operators")])
     swreg=('<script>if("serviceWorker" in navigator&&location.protocol.indexOf("http")==0){navigator.serviceWorker.register("sw.js").catch(function(){})}</script>' if door=="public" else "")
     sitefoot=f'''<footer class="sitefoot"><nav aria-label="Site"><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms &amp; Community Rules</a><a href="help.html">Help &amp; crisis routes</a><a href="join.html">Join</a></nav><p>Preview only — not launched. “{NAME}” is a preview name; clearance is outstanding. Nothing here collects real applications yet.</p></footer>'''
+    if door=="public":
+        body_shell=f'<div class="pubwrap"><main class="pmain">{main}</main></div>'
+    else:
+        body_shell=f'<div class="shell">{sidebar(active,door)}<main class="main">{main}</main>{rail(door, crisis=rail_crisis) if with_rail else ""}</div>'
     helpstrip=(f'<div class="helpstrip">{ic("shield","sm")}<span><b>Need help now?</b> Immediate danger <b>9-1-1</b> · Suicide crisis <b>9-8-8</b> · <a href="help.html">All help routes</a></span></div>'
                if door!="operator" else
                f'<div class="helpstrip">{ic("shield","sm")}<span>Never an emergency line or a reporting channel, and not monitored around the clock. <a href="help.html">Help &amp; reporting routes</a></span></div>')
     return f'''<!doctype html><html lang="en-CA"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title} — {NAME} (preview)</title><meta name="description" content="{desc}">
-<meta name="robots" content="noindex"><meta name="theme-color" content="#2b2521"><link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="style.css"></head><body>
-<div class="pstrip"><b>Preview · V7</b> &nbsp;Not launched · name not cleared · nothing can be posted, submitted or bought · examples are labelled<br><span class="pswitch">Preview switcher (real members hold one door): {sw}</span></div>
+<meta name="robots" content="noindex"><meta name="theme-color" content="#1b1b19"><link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="style.css"></head><body>
+<div class="pstrip"><b>Preview · V8</b> &nbsp;Not launched · name not cleared · nothing can be posted, submitted or bought · examples are labelled<br><span class="pswitch">Preview switcher (real members hold one door): {sw}</span></div>
 <header class="top"><div class="topin">
  <a class="logo" href="index.html"><span class="mark"><i>{ic("home")}</i></span>
  <span><span class="nm">{NAME}</span><br><span class="sb">{sb}</span></span></a>
@@ -392,7 +396,7 @@ def page(title, active, main, with_rail=True, door="operator", rail_crisis=True,
  <a class="btn" href="{cta_href}">{cta_txt}</a>
  <a class="av grey" href="{prof}" aria-label="Your profile preview">You</a></div>
 </div>{helpstrip}</header>
-<div class="shell">{sidebar(active,door)}<main class="main">{main}</main>{rail(door, crisis=rail_crisis) if with_rail else ""}</div>{sitefoot}
+{body_shell}{sitefoot}
 <nav class="bottomnav" aria-label="Mobile">{bn}</nav>{mobile_menu}
 <script>
 document.querySelectorAll('[data-like]').forEach(b=>b.addEventListener('click',()=>{{
@@ -574,10 +578,10 @@ index_main=f'''
  <section class="surface composer">
   <div class="in"><span class="av grey">You</span><button class="box" disabled>Ask operators something… (posting opens for screened members)</button></div>
   <div class="acts">
-   <span class="cact" style="color:#c23c1b">{ic("live")} Go live</span>
-   <span class="cact" style="color:var(--teal)">{ic("img")} Photo / video</span>
-   <span class="cact" style="color:var(--vio-d)">{ic("poll")} Poll</span>
-   <span class="cact" style="color:var(--amber)">{ic("file")} Blank file</span>
+   <span class="cact">{ic("live")} Go live</span>
+   <span class="cact">{ic("img")} Photo / video</span>
+   <span class="cact">{ic("poll")} Poll</span>
+   <span class="cact">{ic("file")} Blank file</span>
   </div>
   <p style="font-size:12px;color:var(--faint);padding:2px 4px 6px">Composer is a preview. Uploads would start off, post approval on, and identifying detail comes down first.</p>
  </section>
@@ -598,11 +602,11 @@ index_main=f'''
   <div class="pad"><h3><a href="thread.html">Where do you catch a missing entry: next morning, or month-end?</a></h3>
   <div class="txt"><p>Ours is already old when somebody finds it. What daily or weekly routine catches gaps sooner, without adding another form for staff to fill in?</p>
   <p>Happy to compare counts and hours. Nothing about any person or home, obviously.</p></div></div>
-  <div class="reactline"><span class="rdots"><i style="background:#e94f2a">{ic("heart")}</i><i style="background:#6c3ce9">{ic("thumb")}</i></span> Reactions and reply counts appear here once real members exist — none are invented.</div>
+  <div class="reactline"><span class="rdots"><i style="background:#b4441a">{ic("heart")}</i><i style="background:#292524">{ic("thumb")}</i></span> Reactions and reply counts appear here once real members exist — none are invented.</div>
   {actions()}
   <div class="comments">
    <div class="comment"><span class="av dark sm">H</span><div><div class="bub"><b>Host <span class="tag vio">Preview wording</span></b>
-   Try naming three things before adding any tool: the owner of the close, what a finished month contains, and the first checkpoint where a gap should surface. Late entries stay labelled late, with the actual writing time.</div>
+   Try naming three things before adding any tool. Name the owner of the close. Name what a finished month contains. Name the first checkpoint where a gap should surface. Late entries stay labelled late, with the actual writing time.</div>
    <div class="cacts"><span>Like</span><span>Reply</span><span><a href="article-month-end.html" style="color:var(--vio-d)">Month-end, honestly</a></span></div></div></div>
    <div class="write"><span class="av grey sm">You</span><span class="box">Write a comment… (disabled in preview)</span></div>
   </div>
@@ -612,7 +616,7 @@ index_main=f'''
 
  <article class="surface post">
   {phead("H","dark","Host","Learn · draft lesson, host preview &amp; fact check pending",'<span class="tag vio">Lesson</span>')}
-  <div class="pad"><div class="txt"><p>First lesson in the classroom. Every small operator knows the shape of the first week of the month — a new month already running while the old one is still open on somebody's desk. So we time it before we fix it.</p></div></div>
+  <div class="pad"><div class="txt"><p>First lesson in the classroom. Every small operator knows the shape of the first week of the month. A new month is already running while the old one is still open on somebody's desk. So we time it before we fix it.</p></div></div>
   <a class="media" href="article-month-end.html">{scene("desk")}
    <span class="cap"><small>LEARN · MONTH-END · 7 MIN READ</small><b>Month-end, honestly</b></span></a>
   {actions()}
@@ -700,7 +704,7 @@ write("space-month-end.html", page("Month-end & logs","spaces", f'''
  <nav class="tabs"><a class="on" href="space-month-end.html">Discussion</a><a href="education.html">Lessons</a><a href="resources.html">Files</a><a href="members.html">Members</a></nav></div></section>
 <div class="feed">
  <section class="surface composer"><div class="in"><span class="av grey">You</span><button class="box" disabled>Write something… (screened members only)</button></div>
- <div class="acts"><span class="cact" style="color:var(--teal)">{ic("img")} Photo / video</span><span class="cact" style="color:var(--vio-d)">{ic("poll")} Poll</span><span class="cact" style="color:var(--amber)">{ic("file")} Blank file</span></div></section>
+ <div class="acts"><span class="cact">{ic("img")} Photo / video</span><span class="cact">{ic("poll")} Poll</span><span class="cact">{ic("file")} Blank file</span></div></section>
  <section class="surface sheet"><p class="sectlabel">Topics</p>
   <a class="row" href="thread.html"><span class="av teal">EX</span>
    <span class="grow"><b class="t">Where do you catch a missing entry: next morning, or month-end?</b>
@@ -722,7 +726,7 @@ write("thread.html", page("Example thread","spaces", f'''
  {actions()}
  <div class="comments" style="border-top:1px solid var(--line);padding-top:14px">
   <div class="comment"><span class="av dark sm">H</span><div><div class="bub"><b>Host <span class="tag vio">Host</span> <span class="tag">Disclosed interest</span></b>
-  Try naming three things before adding any tool: the owner of the close, what a finished month contains, and the first checkpoint where a gap should surface. In the draft article we time one home — assembly, missing or late items, duplicate versions, chasing hours — because the fix depends on which of those is actually eating the week.
+  Try naming three things before adding any tool. Name the owner of the close. Name what a finished month contains. Name the first checkpoint where a gap should surface. In the draft article we time one home — assembly, missing or late items, duplicate versions, chasing hours — because the fix depends on which of those is actually eating the week.
   <br><br>Counts and systems only in here, please. Late entries stay labelled late, with the actual writing time.</div>
   <div class="cacts"><span>Like</span><span>Reply</span><span><a href="article-month-end.html" style="color:var(--vio-d)">Month-end, honestly</a></span><span><a href="resources.html" style="color:var(--vio-d)">Blank chase list</a></span></div></div></div>
   <div class="write"><span class="av grey sm">You</span><span class="box">Your reply — disabled in preview. Posting would open only for screened members, after the launch gates clear, with post approval on.</span></div>
@@ -833,13 +837,13 @@ write("events.html", page("Events & live","events", f'''
   <p>Assembly time, missing or late items, duplicates, chasing hours — how to get the four numbers in one month, and how to read the pattern without sharing a single record.</p>
   <p style="margin-top:7px"><span class="tag">45 minutes</span> <span class="tag teal">Date set when the founding group confirms</span> <span class="tag teal">Blank material</span></p></span></div>
  <div class="formpad" style="border-top:1px solid var(--line);padding-top:18px">
-  <p style="font-size:14px;color:#33313c"><b>How the session runs:</b> 10 minutes of teaching, 25 minutes comparing systems with blank material on screen, 10 minutes to close and name one fix to try. Registration opens with the founding group — seats are requested on the <a href="operator-join.html" style="color:var(--vio-d);font-weight:700">screening page</a>, and the <a href="privacy.html" style="color:var(--vio-d);font-weight:700">Privacy Policy</a> explains what an application collects.</p></div>
+  <p style="font-size:14px;color:#3d3d38"><b>How the session runs:</b> 10 minutes of teaching, 25 minutes comparing systems with blank material on screen, 10 minutes to close and name one fix to try. Registration opens with the founding group — seats are requested on the <a href="operator-join.html" style="color:var(--vio-d);font-weight:700">screening page</a>, and the <a href="privacy.html" style="color:var(--vio-d);font-weight:700">Privacy Policy</a> explains what an application collects.</p></div>
  <p class="sectlabel" id="shared">Shared Events · both doors · host-led</p>
  <div class="row"><span class="nic amber" style="width:48px;height:48px;border-radius:12px;display:grid;place-items:center">{ic("cal")}</span>
   <span class="grow"><b class="t">Occasional joint information sessions</b>
   <p>Topics safe for both doors, questions pre-submitted and screened, operators identified as operators. No case discussion, no pitches, no vacancy promotion, no selling to families. The first one is scheduled once both founding groups exist.</p></span><span class="tag teal">Format set · date follows the founding groups</span></div>
  <p class="sectlabel">Honest small print</p>
- {''.join(f'<div class="row"><span class="nic grey" style="width:36px;height:36px;border-radius:50%;display:grid;place-items:center">{ic("check","sm")}</span><span class="grow"><p style="color:#33313c;font-size:14px">{x}</p></span></div>' for x in [
+ {''.join(f'<div class="row"><span class="nic grey" style="width:36px;height:36px;border-radius:50%;display:grid;place-items:center">{ic("check","sm")}</span><span class="grow"><p style="color:#3d3d38;font-size:14px">{x}</p></span></div>' for x in [
   "No attendance is claimed, because no session has run.",
   "Recording member discussion would require agreement first.",
   "Future topics come from members, once a real group exists.",
@@ -881,7 +885,7 @@ def svc(icon,cls,tag,title,desc,items,price,note,cta):
     lis="".join(f'<li>{ic("check")}<span>{x}</span></li>' for x in items)
     return f'''<div class="row" style="align-items:flex-start"><span class="nic {cls}" style="width:52px;height:52px;border-radius:14px;display:grid;place-items:center">{ic(icon)}</span>
     <span class="grow"><span class="tag {cls if cls in ("vio","teal","coral","amber") else ""}">{tag}</span>
-    <b class="t" style="margin-top:7px;font-size:17px">{title}</b><p style="font-size:14px;color:#33313c">{desc}</p>
+    <b class="t" style="margin-top:7px;font-size:17px">{title}</b><p style="font-size:14px;color:#3d3d38">{desc}</p>
     <ul class="ticklist">{lis}</ul>
     <p style="margin-top:13px"><span class="price">{price}</span> <span class="svcmeta">{note}</span></p>
     <p style="margin-top:11px">{cta}</p></span></div>'''
@@ -924,7 +928,7 @@ write("services.html", page("Services","services", sheet(
   <div class="confirm" data-confirm hidden></div>
   <p style="font-size:13px;color:var(--mut);margin-top:12px">Preview form: saves on this device only, nothing is transmitted. At launch this form will follow the <a href="privacy.html" style="color:var(--vio-d);font-weight:700">Privacy Policy</a>.</p></div>
  <p class="sectlabel">Boundaries on every rung</p>
- {''.join(f'<div class="row"><span class="nic coral" style="width:34px;height:34px;border-radius:50%;display:grid;place-items:center">{ic("shield","sm")}</span><span class="grow"><p style="color:#33313c;font-size:14px">{x}</p></span></div>' for x in [
+ {''.join(f'<div class="row"><span class="nic coral" style="width:34px;height:34px;border-radius:50%;display:grid;place-items:center">{ic("shield","sm")}</span><span class="grow"><p style="color:#3d3d38;font-size:14px">{x}</p></span></div>' for x in [
   "No backdating, and no completing or signing another person's record",
   "No medication-record signing or behaviour-plan approval",
   "No Serious Occurrence decisions or filing for an operator",
@@ -962,9 +966,9 @@ write("operator-join.html", page("Request a seat","feed", f'''
   <button class="btn grey" type="submit">Save my opt-in on this device</button></form>
   <div class="confirm" data-confirm hidden></div></div>
  <p class="sectlabel">Who the founding 25 are</p>
- <div class="row"><span class="grow"><p style="font-size:14px;color:#33313c">Verified people, not agencies: screened, operating now, Ontario adult developmental-services supported group living, 1–15 homes, with operations or budget say. Fewer than 25 committed means the room does not open and the clock never starts.</p></span></div>
+ <div class="row"><span class="grow"><p style="font-size:14px;color:#3d3d38">Verified people, not agencies: screened, operating now, Ontario adult developmental-services supported group living, 1–15 homes, with operations or budget say. Fewer than 25 committed means the room does not open and the clock never starts.</p></span></div>
  <p class="sectlabel">What screening is not</p>
- {''.join(f'<div class="row"><span class="nic grey" style="width:34px;height:34px;border-radius:50%;display:grid;place-items:center">{ic("check","sm")}</span><span class="grow"><p style="color:#33313c;font-size:14px">{x}</p></span></div>' for x in [
+ {''.join(f'<div class="row"><span class="nic grey" style="width:34px;height:34px;border-radius:50%;display:grid;place-items:center">{ic("check","sm")}</span><span class="grow"><p style="color:#3d3d38;font-size:14px">{x}</p></span></div>' for x in [
   "Not email consent","Not a client record, and never a place for one","Not a scraped or imported list",
   "Not a judgement on excluded sectors — different rulebooks, later rooms"])}
 </section>'''))
@@ -998,9 +1002,9 @@ write("notifications.html", page("Notifications","feed", sheet(
  shead("Notifications","Replies, session reminders and host announcements from your door and the shared spaces only. Family activity can never appear here."),
  filterbar([("All",""),("Replies","replies"),("Events","events"),("Host","host")]) + f'''
  <p class="sectlabel" data-cat="host events">How one will look</p>
- <div class="row" data-cat="host" data-row><span class="av dark">H</span><span class="grow"><p style="color:#33313c;font-size:14.5px"><b>Host</b> pinned the house rules in <b>Announcements</b>.</p><p>No date — fictional layout example</p></span><span class="tag ex">Example</span></div>
+ <div class="row" data-cat="host" data-row><span class="av dark">H</span><span class="grow"><p style="color:#3d3d38;font-size:14.5px"><b>Host</b> pinned the house rules in <b>Announcements</b>.</p><p>No date — fictional layout example</p></span><span class="tag ex">Example</span></div>
  <div class="row" data-cat="events" data-row><span class="nic coral" style="width:40px;height:40px;border-radius:50%;display:grid;place-items:center">{ic("live")}</span>
-  <span class="grow"><p style="color:#33313c;font-size:14.5px">A live session reminder lands here once the founding group sets the first date.</p><p>Founding group first</p></span><span class="tag ex">Example</span></div>
+  <span class="grow"><p style="color:#3d3d38;font-size:14.5px">A live session reminder lands here once the founding group sets the first date.</p><p>Founding group first</p></span><span class="tag ex">Example</span></div>
  {filter_empty("No replies exist in this preview, because no members or posts do.")}
  <div class="empty"><span class="nic vio">{ic("bell")}</span><h3>You're all caught up — because nothing has happened</h3>
  <p>No members, no posts, no notifications. Push and email would be opt-in per type, with a working unsubscribe.</p></div>''')))
@@ -1024,7 +1028,7 @@ write("search.html", page("Discover","search", f'''
 <section class="surface sheet">
  <div class="shead"><h1>Discover</h1>
  <p class="desc">Search your door and the shared spaces — spaces, lessons, files, events and services. <b>Family spaces are not in this index</b>, and in the real community they are not visible, searchable or reachable from here. This search actually works, on this device.</p>
- <div style="display:flex;gap:10px;align-items:center;background:#efeff3;border-radius:99px;padding:4px 8px 4px 18px;margin-top:16px">{ic("search")}
+ <div style="display:flex;gap:10px;align-items:center;background:#f0efec;border-radius:99px;padding:4px 8px 4px 18px;margin-top:16px">{ic("search")}
  <input id="q" type="search" aria-label="Search" placeholder="Try “month-end”, “QAM”, “diagnostic”…" style="border:0;background:transparent;padding:11px 4px;color:var(--ink)"></div></div>
  <div class="stories" style="padding:4px 22px 12px">{stories}</div>
  {srows}
@@ -1122,7 +1126,7 @@ write("guidance.html", page("Family guidance","guidance", f'''
 <section class="surface ghead"><div class="cover" style="height:150px">{fam_scene("Guidance","desk",1200,400,steps=("DSO is the door","Funding, plainly","Choosing a home","Your rights"))}<span class="covtag">Photograph via Pexels · illustrative — not a member home</span></div>
  <div class="body" style="padding-bottom:16px"><h1>Family guidance</h1>
  <p class="desc" style="margin-top:7px">The go-to, in order, for people in Ontario supporting an adult loved one with a developmental disability. Official sources named, limits printed in the guide, nothing sold. General information only — programs decide eligibility, and amounts and rules change, so check the official page before acting.</p>
- <div style="display:flex;gap:10px;align-items:center;background:#efeff3;border-radius:99px;padding:4px 8px 4px 18px;margin-top:16px">{ic("search")}
+ <div style="display:flex;gap:10px;align-items:center;background:#f0efec;border-radius:99px;padding:4px 8px 4px 18px;margin-top:16px">{ic("search")}
  <input id="q" type="search" aria-label="Search" placeholder="Search the guides — try “Passport”, “ODSP”, “complaints”…" style="border:0;background:transparent;padding:11px 4px;color:var(--ink)"></div>
  </div></section>
 <section class="surface sheet" style="margin-top:14px">
@@ -1136,15 +1140,15 @@ write("guidance.html", page("Family guidance","guidance", f'''
 
 # ---- help / crisis / safeguarding ----
 def listrows(items, icon="check", cls="grey"):
-    return "".join(f'<div class="row"><span class="nic {cls}" style="width:34px;height:34px;border-radius:50%;display:grid;place-items:center">{ic(icon,"sm")}</span><span class="grow"><p style="color:#33313c;font-size:14px">{x}</p></span></div>' for x in items)
+    return "".join(f'<div class="row"><span class="nic {cls}" style="width:34px;height:34px;border-radius:50%;display:grid;place-items:center">{ic(icon,"sm")}</span><span class="grow"><p style="color:#3d3d38;font-size:14px">{x}</p></span></div>' for x in items)
 write("help.html", page("Help & crisis routes","help", sheet(
  shead("Help &amp; crisis routes","This community is not a crisis, clinical or emergency service, is not monitored around the clock, and cannot send help. The people below can. Numbers were checked 2026-12-15 against official sources and must be re-verified before any launch."),
  f'''<div class="pad" style="padding:2px 22px 18px">{crisis_block()}</div>
  <p class="sectlabel">Abuse, neglect, or safety concerns about a service</p>
- <div class="row"><span class="grow"><p style="font-size:14.5px;color:#24222b">If someone may be in immediate danger or a crime may have occurred, call <b>9-1-1</b> or your local police. You can also raise concerns through the agency's complaints process — funded agencies must have one, must give you their written policy on request, and must not put services at risk because you complained. If that does not resolve it, Ontario says the ministry regional office will work with the agency, and the ministry contact page has a feedback form. Ombudsman Ontario (<b>1-800-263-1830</b> in Ontario) can help with some social-services complaints, free and confidentially, and will tell you who can help if it cannot.</p>
- <p style="font-size:14.5px;color:#24222b;margin-top:10px">Do not post names, photos, addresses or documents identifying a resident in the community — moderators will remove them to protect the person, and point you to the routes above. <a href="guide-rights.html" style="color:var(--vio-d);font-weight:750">Read the rights and complaints guide</a></p></span></div>
+ <div class="row"><span class="grow"><p style="font-size:14.5px;color:#2a2a27">If someone may be in immediate danger or a crime may have occurred, call <b>9-1-1</b> or your local police. You can also raise concerns through the agency's complaints process — funded agencies must have one, must give you their written policy on request, and must not put services at risk because you complained. If that does not resolve it, Ontario says the ministry regional office will work with the agency, and the ministry contact page has a feedback form. Ombudsman Ontario (<b>1-800-263-1830</b> in Ontario) can help with some social-services complaints, free and confidentially, and will tell you who can help if it cannot.</p>
+ <p style="font-size:14.5px;color:#2a2a27;margin-top:10px">Do not post names, photos, addresses or documents identifying a resident in the community — moderators will remove them to protect the person, and point you to the routes above. <a href="guide-rights.html" style="color:var(--vio-d);font-weight:750">Read the rights and complaints guide</a></p></span></div>
  <p class="sectlabel">Kids Help Phone · Hope for Wellness</p>
- <div class="row"><span class="grow"><p style="font-size:14.5px;color:#24222b"><b>Kids Help Phone:</b> 1-800-668-6868. <b>Hope for Wellness Help Line</b> (all Indigenous peoples across Canada): 1-855-242-3310. Concerns about a child in need of protection belong with the local children's aid society or Indigenous child and family well-being agency and, in immediate danger, 9-1-1 — never a community thread. Exact wording needs qualified legal advice before launch.</p></span></div>
+ <div class="row"><span class="grow"><p style="font-size:14.5px;color:#2a2a27"><b>Kids Help Phone:</b> 1-800-668-6868. <b>Hope for Wellness Help Line</b> (all Indigenous peoples across Canada): 1-855-242-3310. Concerns about a child in need of protection belong with the local children's aid society or Indigenous child and family well-being agency and, in immediate danger, 9-1-1 — never a community thread. Exact wording needs qualified legal advice before launch.</p></span></div>
  <p class="sectlabel">How the community itself stays safe</p>
  {listrows([
   "<b>Protect the person you support.</b> No full names, photos, addresses, school or home names, health records, assessments, benefit letters, or identifying stories about another person. Share your experience, not their file.",
@@ -1201,7 +1205,7 @@ def door_panel(kind):
  <div class="body" style="padding-bottom:18px">
   <p class="gmeta">{ic("lock","sm")} <b>Private door</b> · Free · Reviewed before anything appears</p>
   <h2 class="doortitle">I'm here for a loved one</h2>
-  <p class="desc">Families and people supporting an adult with a developmental disability in Ontario. The go-to for information and guidance — DSO, Passport, ODSP, choosing a home, rights, turning 18, and help for the caregiver — plus peer support from people who get it.</p>
+  <p class="desc">Families and people supporting an adult with a developmental disability in Ontario. The go-to for information and guidance: Developmental Services Ontario (DSO), Passport funding, the Ontario Disability Support Program (ODSP), choosing a home, rights, and turning 18. Plus help for the caregiver, and peer support from people who get it.</p>
   <ul class="ticklist"><li>{ic("check")}<span>Operators can never see this door: not its spaces, posts, search or notifications</span></li>
   <li>{ic("check")}<span>Nothing sold to families, no home promoted, no vacancy board</span></li>
   <li>{ic("check")}<span>Not for selling, recruiting, researching, or representing an operator</span></li></ul>
@@ -1238,17 +1242,14 @@ def fam_reel_rail(href="family-watch.html"):
     <p style="font-size:12.5px;color:var(--mut);padding:2px 2px 0">These topics are published as written guides you can read now. No video has been filmed and none is claimed — the artwork is illustrative cover art only.</p></section>'''
 
 write("index.html", page("Ontario families and small group-home operators, one community","feed", f'''
-<section class="surface ghead">
- <div class="cover">{houses_svg()}<span class="covtag">Photograph: Irina Yankovaya via Pexels · illustrative — not a member home</span></div>
- <div class="body" style="padding-bottom:18px">
-  <h1>A community for Ontario families and small group-home operators</h1>
-  <p class="gmeta"><b>Ontario</b> · Adult developmental services · Families &amp; loved ones · Screened operators</p>
-  <p class="desc">Small homes, shared know-how — and a real home for the families who love the people in them. Guidance is public and free. The community itself is private, and the doors are permission walls, not labels: one private door per person, everything member-written reviewed before it appears, and only host announcements and occasional screened events are shared.</p>
-  <p class="gmeta" style="margin-top:10px"><span class="tag teal">Free</span><span class="tag vio">In formation — no members yet</span><span class="tag">Never an emergency line</span></p>
-  <div class="btnrow" style="margin-top:14px"><a class="btn" href="family-join.html">I&rsquo;m a family member — join the family door</a><a class="btn grey" href="operator-join.html">I run a home — request a seat</a></div>
-  <nav class="tabs"><a class="on" href="index.html">Choose a door</a><a href="guidance.html">Family guidance</a><a href="checklists.html">Checklists</a><a href="directory.html">Local resources</a><a href="help.html">Help now</a><a href="join.html">Join</a></nav>
- </div>
+<section class="hero">
+ <p class="eyebrow">Ontario · Adult developmental services</p>
+ <h1 class="display">A community for Ontario families and small group-home operators</h1>
+ <p class="stand">Small homes, shared know-how — and a real home for the families who love the people in them. Guidance is public and free. The community itself is private, and the doors are permission walls, not labels. One private door per person. Everything member-written is reviewed before it appears. Only host announcements and occasional screened events are shared.</p>
+ <div class="tagrow"><span class="tag">Free</span><span class="tag">In formation — no members yet</span><span class="tag">Never an emergency line</span></div>
+ <div class="btnrow"><a class="btn" href="family-join.html">I&rsquo;m a family member — join the family door</a><a class="btn grey" href="operator-join.html">I run a home — request a seat</a></div>
 </section>
+<div class="herophoto">{houses_svg()}<span class="covtag">Photograph: Irina Yankovaya via Pexels · illustrative — not a member home</span></div>
 <div class="feed">
  {door_panel("family")}
  {door_panel("operator")}
@@ -1256,7 +1257,7 @@ write("index.html", page("Ontario families and small group-home operators, one c
   <div class="pinbar">{ic("pin","sm")} Pinned by the host</div>
   {phead("H","dark","Host","Public · preview wording",'<span class="tag vio">Host</span><span class="tag">Disclosed interest</span>')}
   <div class="pad"><h3>Why two doors, and why they never see each other</h3>
-  <div class="txt"><p>Families will only speak plainly where operators are not reading. Operators will only compare systems honestly where families are not. So each door is private to its own people — spaces, search, notifications, member lists, all of it — and anyone with operator access is ineligible for the private family spaces. The host and named moderators are the disclosed exception.</p>
+  <div class="txt"><p>Families will only speak plainly where operators are not reading. Operators will only compare systems honestly where families are not. So each door is private to its own people: spaces, search, notifications, member lists, all of it. And anyone with operator access is ineligible for the private family spaces. The host and named moderators are the disclosed exception.</p>
   <p>What is shared is safe and boring by design: host announcements, and occasional joint information sessions with questions submitted and screened first. No shared discussion feed, no vacancy board, no matching families to homes.</p>
   <p><b>General information only</b>, not advice for one person. Not monitored around the clock, never an emergency or reporting channel.</p></div></div>
  </article>
@@ -1265,12 +1266,12 @@ write("index.html", page("Ontario families and small group-home operators, one c
   <p class="note">Drafts from official Ontario and Canada sources checked 2026-12-15, awaiting the host's preview and a source re-check before anything is published.</p></section>
  <section class="surface"><div class="empty"><span class="nic vio">{ic("users")}</span>
   <h3>Nothing is open yet — honestly</h3>
-  <p>No members, no posts, no counts, no testimonials. The operator door waits for 25 verified founding people; the family door needs a defined small founding group, named moderator cover and the same legal, privacy and platform gates. This preview exists so the shape can be judged first.</p>
+  <p>No members, no posts, no counts, no testimonials. The operator door waits for 25 verified founding people. The family door needs a defined small founding group, named moderator cover, and the same legal, privacy and platform gates. This preview exists so the shape can be judged first.</p>
   <p style="margin-top:16px"><a class="btn" href="join.html">Choose your door</a></p></div></section>
 </div>''', door="public"))
 
 write("join.html", page("Join — choose a door","join", f'''
-<section class="surface sheet">{shead("Which door is yours?","Two plain doors, and one private door per person. If you are both — an operator who is also a caregiver — you choose one door in writing; switching means losing the other door first, with host review. Posts are reviewed before they appear, and this is never an emergency or reporting channel.","Joining · step 1")}
+<section class="surface sheet">{shead("Which door is yours?","Two plain doors, and one private door per person. If you are both — an operator who is also a caregiver — you choose one door in writing. Switching means losing the other door first, with host review. Posts are reviewed before they appear, and this is never an emergency or reporting channel.","Joining · step 1")}
  <div class="pad" style="padding:0 22px 18px">{crisis_block(compact=True)}</div></section>
 <div class="feed">{door_panel("family")}{door_panel("operator")}
 <section class="surface sheet"><p class="sectlabel">What happens next, either door</p>
@@ -1293,10 +1294,10 @@ def fam_composer(prompt="Ask a general question… (reviewed before it appears)"
     return f'''<section class="surface composer">
   <div class="in"><span class="av grey">You</span><button class="box" disabled>{prompt}</button></div>
   <div class="acts">
-   <span class="cact" style="color:var(--vio-d)">{ic("comment")} Question</span>
-   <span class="cact" style="color:var(--teal)">{ic("poll")} Poll</span>
-   <span class="cact" style="color:var(--amber)">{ic("book")} Guide</span>
-   <span class="cact" style="color:#c23c1b">{ic("live")} Live Q&amp;A</span>
+   <span class="cact">{ic("comment")} Question</span>
+   <span class="cact">{ic("poll")} Poll</span>
+   <span class="cact">{ic("book")} Guide</span>
+   <span class="cact">{ic("live")} Live Q&amp;A</span>
   </div>
   <p style="font-size:12px;color:var(--faint);padding:2px 4px 6px">Composer is a preview. At launch: uploads off, no photos or documents, and a human reviews every post and comment before it appears.</p>
  </section>'''
@@ -1332,7 +1333,7 @@ write("families.html", page("Families & Loved Ones","feed", f'''
   <div class="pad"><h3><a href="family-ask.html">We have the DSO meetings coming up. What should we actually bring?</a></h3>
   <div class="txt"><p>Two long meetings sounds like a lot. What did people find useful to write down beforehand — everyday examples, questions, anything you wished you had asked?</p>
   <p>General answers only, please. Nothing about our family in here.</p></div></div>
-  <div class="reactline"><span class="rdots"><i style="background:#e94f2a">{ic("heart")}</i><i style="background:#6c3ce9">{ic("thumb")}</i></span> Reactions and reply counts appear here once real members exist — none are invented.</div>
+  <div class="reactline"><span class="rdots"><i style="background:#b4441a">{ic("heart")}</i><i style="background:#292524">{ic("thumb")}</i></span> Reactions and reply counts appear here once real members exist — none are invented.</div>
   {fam_actions("family-ask.html")}
   <div class="comments">
    <div class="comment"><span class="av dark sm">H</span><div><div class="bub"><b>Host <span class="tag vio">Preview wording</span></b>
@@ -1565,7 +1566,7 @@ write("family-services.html", page("Services","services", sheet(
   "Not for sale","Saying so plainly is the point.",
   '<a class="btn grey" href="directory.html">Official doors</a>')
  + f'''<p class="sectlabel">How this community pays for itself — disclosed</p>
- <div class="row"><span class="grow"><p style="font-size:14px;color:#33313c">The host's disclosed interest is paid <b>operator</b> services, sold on operator value inside the operator door and on this website — never in family or shared spaces. The documentation diagnostic is not sellable today and CareDocs is gated and can hold no client records. If families ever had reason to suspect this door exists to feed operators, both doors would deserve to die.</p></span></div>'''), door="family"))
+ <div class="row"><span class="grow"><p style="font-size:14px;color:#3d3d38">The host's disclosed interest is paid <b>operator</b> services, sold on operator value inside the operator door and on this website — never in family or shared spaces. The documentation diagnostic is not sellable today and CareDocs is gated and can hold no client records. If families ever had reason to suspect this door exists to feed operators, both doors would deserve to die.</p></span></div>'''), door="family"))
 
 write("family-join.html", page("Join the family door","join", f'''
 <section class="surface ghead"><div class="cover" style="height:140px">{houses_svg(1200,380,img="joinfam")}<span class="covtag">Photograph: Jill Evans via Pexels · illustrative</span></div>
@@ -1618,9 +1619,9 @@ write("family-notifications.html", page("Notifications","notifications", sheet(
  shead("Notifications","Replies, session reminders and host announcements from your door and the shared spaces only. Operator activity can never appear here."),
  filterbar([("All",""),("Replies","replies"),("Events","events"),("Host","host")]) + f'''
  <p class="sectlabel" data-cat="host events">How one will look</p>
- <div class="row" data-cat="host" data-row><span class="av dark">H</span><span class="grow"><p style="color:#33313c;font-size:14.5px"><b>Host</b> pinned the house rules and crisis routes in <b>Start Here</b>.</p><p>No date — fictional layout example</p></span><span class="tag ex">Example</span></div>
+ <div class="row" data-cat="host" data-row><span class="av dark">H</span><span class="grow"><p style="color:#3d3d38;font-size:14.5px"><b>Host</b> pinned the house rules and crisis routes in <b>Start Here</b>.</p><p>No date — fictional layout example</p></span><span class="tag ex">Example</span></div>
  <div class="row" data-cat="events" data-row><span class="nic coral" style="width:40px;height:40px;border-radius:50%;display:grid;place-items:center">{ic("live")}</span>
-  <span class="grow"><p style="color:#33313c;font-size:14.5px">A family live Q&amp;A reminder lands here once the founding group sets the first date.</p><p>Founding group first</p></span><span class="tag ex">Example</span></div>
+  <span class="grow"><p style="color:#3d3d38;font-size:14.5px">A family live Q&amp;A reminder lands here once the founding group sets the first date.</p><p>Founding group first</p></span><span class="tag ex">Example</span></div>
  {filter_empty("No replies exist in this preview, because no members or posts do.")}
  <div class="empty"><span class="nic vio">{ic("bell")}</span><h3>You're all caught up — because nothing has happened</h3>
  <p>No members, no posts, no notifications. Push and email would be opt-in per type, with a working unsubscribe.</p></div>'''), door="family"))
@@ -1641,7 +1642,7 @@ write("family-search.html", page("Discover","search", f'''
 <section class="surface sheet">
  <div class="shead"><h1>Discover</h1>
  <p class="desc">Search your door, the shared spaces and the public guides. <b>Operator spaces are not in this index</b> — in the real community they are not visible, searchable or reachable from here. This search actually works, on this device.</p>
- <div style="display:flex;gap:10px;align-items:center;background:#efeff3;border-radius:99px;padding:4px 8px 4px 18px;margin-top:16px">{ic("search")}
+ <div style="display:flex;gap:10px;align-items:center;background:#f0efec;border-radius:99px;padding:4px 8px 4px 18px;margin-top:16px">{ic("search")}
  <input id="q" type="search" aria-label="Search" placeholder="Try “Passport”, “home”, “crisis”…" style="border:0;background:transparent;padding:11px 4px;color:var(--ink)"></div></div>
  <div class="stories" style="padding:4px 22px 12px">{fam_stories}</div>
  {fsrows}
