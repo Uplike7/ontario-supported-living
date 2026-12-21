@@ -27,3 +27,9 @@ Deploy-safety edits (now applied in `build.py` itself, so a rebuild keeps them):
 Rebuild: `python3 build.py` (self-contained; lesson prose lives in
 `content/lessons/`). Deploy: `wrangler pages deploy site
 --project-name ontario-supported-living-preview` via the vault-token wrapper.
+
+V7 (2026-12-21, commit 55750af): Better Design pass — Editorial Warm tokens in
+site/style.css (warm ink #2b2521, paper #f7f1e8, terracotta #99482f), strip
+reads "Preview · V7". Preview redeployed and verified live (200, noindex
+intact). Launch build rebuilt locally only, NOT deployed. Full report:
+~/workspace/goals/managed-care-documentation-service-for-group-homes/files/better-design-v7-2026-12-21/REPORT.md
