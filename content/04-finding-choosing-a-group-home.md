@@ -57,4 +57,4 @@ Visit more than once if you can, at different times. Notice whether people are g
 ## Red flags worth slowing down for
 Pressure to decide or pay quickly; refusal to put fees, staffing, or policies in writing; no clear answer on funding or oversight; discouraging family contact; vague incident and medication processes; blaming residents for every problem. None of these proves wrongdoing. Each is a reason to ask more before anyone moves in.
 
-**Sources (accessed 2026-12-15):** https://www.ontario.ca/page/programs-and-services-adults-developmental-disabilities-ontario · http://www.ontario.ca/page/policy-directives-service-agencies-under-authority-services-and-supports-promote-social-inclusion · https://www.ontario.ca/laws/regulation/r10299
+**Sources (accessed 2026-12-15):** https://www.ontario.ca/page/programs-and-services-adults-developmental-disabilities-ontario · https://www.ontario.ca/page/policy-directives-service-agencies-under-authority-services-and-supports-promote-social-inclusion · https://www.ontario.ca/laws/regulation/r10299

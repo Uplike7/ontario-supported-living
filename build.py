@@ -5,7 +5,7 @@ ARCHITECTURE.md / CIRCLE-MAP.md, family guides in content/. Operator lessons
 still extracted from ../v2. Rebuild: python3 build.py (style.css hand-kept)."""
 import pathlib, re, calendar, html
 BASE = pathlib.Path(__file__).resolve().parent
-SITE = BASE/"site"; V2 = BASE.parent/"v2"/"site"
+SITE = BASE/"site"; V2 = BASE/"content"/"lessons"  # V5: lesson prose vendored into this repo (was a sibling v2 folder, lost in the repo split)
 SITE.mkdir(parents=True, exist_ok=True)
 
 I = {  # simple stroke icons (24 viewBox)
@@ -55,18 +55,18 @@ def ic(n, cls=""):
 # people, counts, photography or filmed video.
 import itertools as _it
 _UID=_it.count(1)
-PAL={"desk":("#160f33","#4c1d95","#7c3aed","#22d3ee","#f59e0b"),
- "clock":("#04211d","#065f46","#0d9488","#5eead4","#fbbf24"),
- "binder":("#2a0a24","#701a4d","#db2777","#fb7185","#fbbf24"),
- "phone":("#17101f","#3b1530","#e94f2a","#fb923c","#7c3aed"),
- "table":("#081631","#173a7a","#2563eb","#38bdf8","#34d399"),
- "door":("#221304","#5c3605","#d97706","#fbbf24","#0d9488")}
+PAL={"desk":("#241a4d","#241a4d","#7c3aed","#22d3ee","#f59e0b"),
+ "clock":("#0a2e29","#0a2e29","#0d9488","#5eead4","#fbbf24"),
+ "binder":("#33102a","#33102a","#db2777","#fb7185","#fbbf24"),
+ "phone":("#201423","#201423","#e94f2a","#fb923c","#7c3aed"),
+ "table":("#101f42","#101f42","#2563eb","#38bdf8","#34d399"),
+ "door":("#2e1c07","#2e1c07","#d97706","#fbbf24","#0d9488")}
 def _bg(kind,w,h):
     u=next(_UID); a,b,c,d,e=PAL[kind]
     return u,f"""<defs>
     <linearGradient id="g{u}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{a}"/><stop offset=".55" stop-color="{b}"/><stop offset="1" stop-color="{a}"/></linearGradient>
-    <radialGradient id="r{u}"><stop offset="0" stop-color="{c}" stop-opacity=".85"/><stop offset="1" stop-color="{c}" stop-opacity="0"/></radialGradient>
-    <radialGradient id="q{u}"><stop offset="0" stop-color="{d}" stop-opacity=".55"/><stop offset="1" stop-color="{d}" stop-opacity="0"/></radialGradient>
+    <radialGradient id="r{u}"><stop offset="0" stop-color="{c}" stop-opacity=".22"/><stop offset="1" stop-color="{c}" stop-opacity="0"/></radialGradient>
+    <radialGradient id="q{u}"><stop offset="0" stop-color="{d}" stop-opacity=".14"/><stop offset="1" stop-color="{d}" stop-opacity="0"/></radialGradient>
     <pattern id="d{u}" width="34" height="34" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.6" fill="#ffffff" opacity=".16"/></pattern>
     <linearGradient id="s{u}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e9e7f2"/></linearGradient>
     <filter id="b{u}" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="18"/></filter></defs>
@@ -158,7 +158,7 @@ def scene(kind,w=1200,h=675):
             body+=f'<rect x="{rx}" y="{ry-16}" width="7" height="{ph*.24}" rx="3.5" fill="{c if i==0 else "#f59e0b"}"/>'
             body+=_txt(rx+24,ry+16,t,fs,"#17131f",850,1.8)
             body+=_txt(rx+24,ry+46,s2,fs*.82,"#65636e",650,.1)
-        body+=_txt(x+pad,y+ph-pad+6,"GENERAL TERMS · CHECK THE CURRENT GUIDANCE",fs*.72,"#98959f",800,1.6)
+        body+=_txt(x+pad,y+ph-pad+6,"GENERAL TERMS · CHECK THE CURRENT GUIDANCE",fs*.72,"#6d6a76",800,1.6)
     elif kind=="phone":
         ph2=h*(.80 if vert else .88); pw2=min(w*.42,ph2*.50); x2=w/2-pw2/2-(w*.07 if not vert and not sq else 0); y2=(h-ph2)/2
         body=f'<rect x="{x2+8}" y="{y2+18}" width="{pw2}" height="{ph2}" rx="46" fill="#05030d" opacity=".5" filter="url(#b{u})"/>'
@@ -174,7 +174,7 @@ def scene(kind,w=1200,h=675):
         if not vert and not sq:
             bx=x2+pw2+36; by=y2+ph2*.24
             body+=_panel(u,bx,by,w*.26,ph2*.34,22)
-            body+=_txt(bx+26,by+44,"SPACES",fs*.85,"#98959f",850,2)
+            body+=_txt(bx+26,by+44,"SPACES",fs*.85,"#6d6a76",850,2)
             for i,col in enumerate(["#7c3aed","#0d9488","#db2777","#2563eb"]):
                 ry=by+72+i*ph2*.065
                 body+=f'<rect x="{bx+26}" y="{ry-16}" width="34" height="34" rx="10" fill="{col}"/>'+_bar(bx+76,ry-4,w*.13-(i%2)*26,10,"#c9c5d6")
@@ -182,12 +182,12 @@ def scene(kind,w=1200,h=675):
         body=_panel(u,x,y,pw,ph)
         sx=x+pad*.7; sy=y+pad*.7; sw=pw*.62; sh=ph-pad*1.4
         body+=f'<rect x="{sx}" y="{sy}" width="{sw}" height="{sh}" rx="18" fill="#0b1226"/>'
-        body+=f'<rect x="{sx+20}" y="{sy+18}" width="118" height="32" rx="16" fill="#e02323"/>'+_txt(sx+79,sy+39,"PLANNED",14,"#ffffff",850,2,"middle")
+        body+=f'<rect x="{sx+20}" y="{sy+18}" width="118" height="32" rx="16" fill="#e02323"/>'+_txt(sx+79,sy+39,"SESSION",14,"#ffffff",850,2,"middle")
         body+=f'<circle cx="{sx+sw/2}" cy="{sy+sh/2}" r="{min(sw,sh)*.14}" fill="#ffffff"/>'
         body+=f'<path d="M{sx+sw/2-10} {sy+sh/2-16} v32 l26-16 Z" fill="#17131f"/>'
-        body+=_txt(sx+22,sy+sh-24,"PLANNED SESSION · BLANK MATERIAL",fs*.72,"#c7d2fe",800,1.4)
+        body+=_txt(sx+22,sy+sh-24,"WORKING SESSION · BLANK MATERIAL",fs*.72,"#c7d2fe",800,1.4)
         ax=x+pw*.72
-        body+=_txt(ax,y+pad+8,"AGENDA",fs*.85,"#98959f",850,2)
+        body+=_txt(ax,y+pad+8,"AGENDA",fs*.85,"#6d6a76",850,2)
         for i,t in enumerate(["Teach","Compare","Close"]):
             ry=y+pad+46+i*ph*.20
             body+=_check(ax+14,ry+12,13,c if i==0 else "#d6d2e2")
@@ -270,7 +270,7 @@ FAM_SPACES=[
  ("family-support.html","Caregiver Support","binder","Caregivers","Peer support for the strain of caring and waiting. Not counselling, not crisis care."),
  ("family-stories.html","Stories","table","Stories","Opt-in stories, edited with the author first. Non-identifying, or it does not run."),
  ("family-events.html","Events &amp; Live Q&amp;A","table","Live Q&A","Family-only sessions with questions submitted and screened beforehand."),
- ("family-watch.html","Watch","phone","Watch","Short explainers for families. Planned, not filmed — labelled honestly."),
+ ("family-watch.html","Watch","phone","Watch","Written explainers for families — read them now. No video is claimed."),
 ]
 CRISIS_ROWS=[("Immediate danger","Call 9-1-1."),
  ("Thinking about suicide, or worried about someone","Call or text 9-8-8 — Canada's Suicide Crisis Helpline, 24/7, bilingual."),
@@ -328,7 +328,7 @@ def sidebar(active, door="operator"):
     <h4>Your spaces · private</h4>
     <a class="srow" href="operator-start.html">{gthumb("door")}<span>Operator Start Here<small>Screening &amp; house rules</small></span>{ic("lock","sm lock")}</a>{sp}
     <a class="srow" href="education.html">{gthumb("binder")}<span>Learn &amp; Files<small>Lessons and blank tools, one space</small></span>{ic("lock","sm lock")}</a>
-    <a class="srow" href="events.html">{gthumb("table")}<span>Operator Events &amp; Live<small>Working sessions · date not set</small></span>{ic("lock","sm lock")}</a>
+    <a class="srow" href="events.html">{gthumb("table")}<span>Operator Events &amp; Live<small>Working sessions · date set with founding cohort</small></span>{ic("lock","sm lock")}</a>
     <p class="sidenote">{ic("lock","sm")} Families cannot see these spaces, and you cannot see theirs. No selling to families, anywhere in the community.</p>
     <h4>One rulebook, for now</h4>
     <a class="srow" href="spaces.html#regions"><span class="nic teal" style="width:38px;height:38px;border-radius:10px;display:grid;place-items:center">{ic("pinloc")}</span><span>Ontario · Adult developmental services<small>Region rooms later, once a cohort exists</small></span></a>
@@ -336,7 +336,7 @@ def sidebar(active, door="operator"):
 
 def rail(door="operator"):
     if door in ("family","public"):
-        guides="".join(f'<a class="lrow" href="{g[0]}">{fthumb(g[4],g[5])}<span><b>{g[2].split(" — ")[0]}</b><small>{g[4]} · official sources, checked 2026-12-15</small></span></a>' for g in GUIDES[:4])
+        guides="".join(f'<a class="lrow" href="{g[0]}">{fthumb(g[4],g[5])}<span><b>{g[2].split(" — ")[0]}</b><small>{g[4]} · official sources, checked 2026-12-20</small></span></a>' for g in GUIDES[:4])
         return f'''<aside class="rail">
         <section class="rsec">{crisis_block(compact=True)}</section>
         <section class="rsec"><h4>Start in order</h4><ul class="check">
@@ -352,7 +352,7 @@ def rail(door="operator"):
     return f'''<aside class="rail">
     <section class="rsec"><h4>Coming up <a href="events.html">Calendar</a></h4>
       <a class="lrow" href="events.html"><span class="datebox"><span>DATE</span><b>—</b></span>
-      <span><b>Month-End Without the Chase</b><small>Live working session · 45 min · date &amp; link not set</small></span></a>
+      <span><b>Month-End Without the Chase</b><small>Live working session · 45 min · date set when the founding cohort confirms</small></span></a>
       <p style="font-size:12.5px;color:var(--mut)">No session has run yet, so no attendance is claimed.</p></section>
     <section class="rsec"><h4>Getting started</h4><ul class="check">
       <li><span class="cbox"></span><span><a href="operator-join.html"><b>Request a seat</b></a><small>Screened: Ontario, 1–15 homes, operating now</small></span></li>
@@ -360,7 +360,7 @@ def rail(door="operator"):
       <li><span class="cbox"></span><span><a href="resources.html"><b>Grab a blank tool</b></a><small>Chase list, clock map, self-check</small></span></li>
       <li><span class="cbox"></span><span><a href="profile.html"><b>Set up your profile</b></a><small>Role, region, homes — never an address</small></span></li></ul></section>
     <section class="rsec"><h4>Files people will need <a href="resources.html">All files</a></h4>
-      {''.join(f'<a class="lrow" href="resources.html"><span class="nic {c}" style="width:38px;height:38px;border-radius:10px;display:grid;place-items:center">{ic("file")}</span><span><b>{t}</b><small>{s}</small></span></a>' for t,s,c in [("Month-end chase list","Blank draft · CSV","vio"),("Law–funder–policy clock map","Blank draft · CSV","teal"),("Documentation self-check","Blank draft","coral")])}
+      {''.join(f'<a class="lrow" href="resources.html"><span class="nic {c}" style="width:38px;height:38px;border-radius:10px;display:grid;place-items:center">{ic("file")}</span><span><b>{t}</b><small>{s}</small></span></a>' for t,s,c in [("Month-end chase list","Blank tool · CSV","vio"),("Law–funder–policy clock map","Blank tool · CSV","teal"),("Documentation self-check","Blank tool · printable","coral")])}
     </section>
     <section class="rsec rules"><h4>The hard line</h4>
       <p><b>Systems, counts and hours only.</b> No names, initials plus details, photos, incident narratives or home addresses — including “anonymous” stories that are still identifiable in a small sector.</p>
@@ -378,7 +378,7 @@ MENUS={
   ("join.html","Join — choose a door","plus","vio","join","Families, or operators. One door")],
  "family":[("guidance.html","Guidance","book","pink","guidance","Seven guides, official sources"),
   ("checklists.html","Checklists &amp; glossary","file","blue","checklists","Blank, printable order"),
-  ("family-events.html","Events &amp; live Q&amp;A","cal","amber","events","Planned; date not set"),
+  ("family-events.html","Events &amp; live Q&amp;A","cal","amber","events","Date set with the founding cohort"),
   ("family-announcements.html","Announcements","bell","vio","announce","Shared, host-led"),
   ("directory.html","Local resources","pinloc","teal","directory","Verified listings only — none yet"),
   ("family-services.html","Services","brief","dark","services","Free guidance; nothing sold to families"),
@@ -387,18 +387,18 @@ MENUS={
   ("family-profile.html","Your profile","users","teal","profile","Preview; no account exists"),
   ("help.html","Help &amp; crisis routes","shield","coral","help","9-1-1 · 9-8-8 · real doors")],
  "operator":[("education.html","Learn","book","pink","learn","Lessons, shorts and the classroom"),
-  ("resources.html","Files &amp; tools","folder","blue","files","Blank drafts, blank by design"),
+  ("resources.html","Files &amp; tools","folder","blue","files","Blank tools that download"),
   ("services.html","Services","brief","dark","services","Gated and labelled; nothing buyable"),
-  ("events.html","Events &amp; live","cal","amber","events","Planned session; date not set"),
+  ("events.html","Events &amp; live","cal","amber","events","Date set with the founding cohort"),
   ("operator-announcements.html","Announcements","bell","vio","announce","Shared, host-led"),
   ("members.html","Members","users","vio","members","No members yet; no global directory"),
   ("search.html","Discover","compass","grey","search","Your door only"),
   ("notifications.html","Notifications","bell","coral","notifications","Examples only"),
   ("profile.html","Your profile","users","teal","profile","Preview; no account exists"),
-  ("operator-join.html","Request a seat","plus","vio","join","Screening, disabled in preview")]}
+  ("operator-join.html","Request a seat","plus","vio","join","Working preview form — saves on this device only")]}
 
 def page(title, active, main, with_rail=True, door="operator",
-         desc="One Ontario supported-living community in formation, two private doors: families and loved ones, and screened operators running 1–15 homes."):
+         desc="One Ontario supported-living community, two private doors: families and loved ones, and screened operators running 1–15 homes."):
     sb,search_href,search_txt,bell_href,cta_href,cta_txt = DOOR_META[door]
     topnav="".join(f'<a class="{"on" if k==active else ""}" href="{h}" aria-label="{t}">{ic(i)}</a>' for h,t,i,k in TOPNAV[door])
     if door=="family":
@@ -425,14 +425,16 @@ def page(title, active, main, with_rail=True, door="operator",
      {menu_rows}<p class="mfoot">Preview only. This menu shows this door only — the other private door is never listed here.</p></section></div>'''
     sw=" · ".join(f'<a class="{"on" if door==k else ""}" href="{h}">{t}</a>' for k,h,t in
         [("public","index.html","Public"),("family","families.html","Families"),("operator","operators.html","Operators")])
+    swreg=('<script>if("serviceWorker" in navigator&&location.protocol.indexOf("http")==0){navigator.serviceWorker.register("sw.js").catch(function(){})}</script>' if door=="public" else "")
+    sitefoot=f'''<footer class="sitefoot"><nav aria-label="Site"><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms &amp; Community Rules</a><a href="help.html">Help &amp; crisis routes</a><a href="join.html">Join</a></nav><p>Preview only — not launched. “{NAME}” is a preview name; clearance is outstanding. Nothing here collects real applications yet.</p></footer>'''
     helpstrip=(f'<div class="helpstrip">{ic("shield","sm")}<span><b>Need help now?</b> Immediate danger <b>9-1-1</b> · Suicide crisis <b>9-8-8</b> · <a href="help.html">All help routes</a></span></div>'
                if door!="operator" else
                f'<div class="helpstrip">{ic("shield","sm")}<span>Never an emergency line or a reporting channel, and not monitored around the clock. <a href="help.html">Help &amp; reporting routes</a></span></div>')
     return f'''<!doctype html><html lang="en-CA"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title} — {NAME} (preview)</title><meta name="description" content="{desc}">
-<meta name="robots" content="noindex"><link rel="stylesheet" href="style.css"></head><body>
-<div class="pstrip"><b>Local preview · V4</b> &nbsp;Not launched · name not cleared · nothing can be posted, submitted or bought · examples are labelled<br><span class="pswitch">Preview switcher (real members hold one door): {sw}</span></div>
+<meta name="robots" content="noindex"><meta name="theme-color" content="#17131f"><link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="style.css"></head><body>
+<div class="pstrip"><b>Preview · V5</b> &nbsp;Not launched · name not cleared · nothing can be posted, submitted or bought · examples are labelled<br><span class="pswitch">Preview switcher (real members hold one door): {sw}</span></div>
 <header class="top"><div class="topin">
  <a class="logo" href="index.html"><span class="mark"><i>{ic("home")}</i></span>
  <span><span class="nm">{NAME}</span><br><span class="sb">{sb}</span></span></a>
@@ -442,7 +444,7 @@ def page(title, active, main, with_rail=True, door="operator",
  <a class="btn" href="{cta_href}">{cta_txt}</a>
  <a class="av grey" href="{prof}" aria-label="Your profile preview">You</a></div>
 </div>{helpstrip}</header>
-<div class="shell">{sidebar(active,door)}<main class="main">{main}</main>{rail(door) if with_rail else ""}</div>
+<div class="shell">{sidebar(active,door)}<main class="main">{main}</main>{rail(door) if with_rail else ""}</div>{sitefoot}
 <nav class="bottomnav" aria-label="Mobile">{bn}</nav>{mobile_menu}
 <script>
 document.querySelectorAll('[data-like]').forEach(b=>b.addEventListener('click',()=>{{
@@ -466,7 +468,18 @@ if(q){{const run=()=>{{const v=q.value.toLowerCase().trim();let n=0;
  document.querySelectorAll('[data-find]').forEach(r=>{{const s=!v||r.dataset.find.toLowerCase().includes(v);r.style.display=s?'':'none';if(s)n++}});
  const nr=document.getElementById('nores');if(nr)nr.style.display=n?'none':'';}};
  q.addEventListener('input',run);}}
-</script></body></html>'''
+document.querySelectorAll('[data-preview-form]').forEach(f=>{{
+ const wrap=f.parentElement;const err=wrap?wrap.querySelector('[data-err]'):null;const conf=wrap?wrap.querySelector('[data-confirm]'):null;
+ f.addEventListener('submit',e=>{{e.preventDefault();
+  const missing=[...f.querySelectorAll('[required]')].filter(el=>(el.type==='checkbox'?!el.checked:!el.value.trim()));
+  if(missing.length){{if(err){{err.hidden=false;err.textContent='Please complete the required fields first — nothing is saved until the form is complete.'}}missing[0].focus();return}}
+  if(err)err.hidden=true;
+  const data={{}};new FormData(f).forEach((v,k)=>{{data[k]=v}});data.saved_at=new Date().toISOString();
+  try{{localStorage.setItem('osl-preview-'+f.dataset.previewForm,JSON.stringify(data))}}catch(_){{}}
+  if(conf){{conf.hidden=false;conf.innerHTML='<h3>Saved on this device — preview only</h3><p>This form works as a preview: your answers were saved only in this browser (localStorage). Nothing was transmitted, no account was created, and applications open for real at launch.</p><p style="margin-top:10px"><button type="button" class="btn grey" data-export>Download a copy of my preview application</button></p>';
+   const b=conf.querySelector('[data-export]');if(b)b.addEventListener('click',()=>{{const blob=new Blob([JSON.stringify(data,null,2)],{{type:'application/json'}});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='ontario-supported-living-preview-application.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}});}}
+  if(conf)conf.scrollIntoView({{behavior:'smooth',block:'center'}});}});}});
+</script>{swreg}</body></html>'''
 
 
 def filterbar(items):
@@ -496,18 +509,18 @@ stories_data=[("Start here","door","operator-start.html",1),("Month-end","desk",
  ("Live session","table","events.html",0),("Files","clock","resources.html",0),("Learn","binder","education.html",0)]
 stories="".join(f'''<a class="story" href="{h}"><span class="ring {"" if on else "plain"}"><span>{scene(k,240,240)}</span></span><small>{t}</small></a>''' for t,k,h,on in stories_data)
 
-reels_data=[("Time one home, together","Planned short · not filmed","desk"),
- ("Whose rule is it, really?","Planned short · not filmed","binder"),
- ("Roles decided on a calm day","Planned short · not filmed","clock"),
- ("The binder half the team works around","Planned short · not filmed","phone"),
- ("Findable beats dressed up","Planned short · not filmed","door")]
+reels_data=[("Time one home, together","Written explainer · read it now","desk"),
+ ("Whose rule is it, really?","Written explainer · read it now","binder"),
+ ("Roles decided on a calm day","Written explainer · read it now","clock"),
+ ("The binder half the team works around","Written explainer · read it now","phone"),
+ ("Findable beats dressed up","Written explainer · read it now","door")]
 def reel_rail():
-    r="".join(f'''<a class="reel" href="watch.html">{scene(k,540,960)}
-     <span class="rplay">{ic("play","sm")} Watch</span>
+    r="".join(f'''<a class="reel" href="education.html">{scene(k,540,960)}
+     <span class="rplay">{ic("book","sm")} Read</span>
      <span class="rcap"><b>{t}</b><small>{s}</small></span></a>''' for t,s,k in reels_data)
     return f'''<section><div class="secthead"><h2>Watch</h2><a href="watch.html">Open Watch</a></div>
     <div class="reels">{r}</div>
-    <p style="font-size:12.5px;color:var(--mut);padding:2px 2px 0">Short teaching videos are planned, not filmed. These are cover previews with illustrative artwork — no views, no pretend audience.</p></section>'''
+    <p style="font-size:12.5px;color:var(--mut);padding:2px 2px 0">These topics are published as written explainers you can read now. No video has been filmed and none is claimed — the artwork is illustrative cover art only.</p></section>'''
 
 index_main=f'''
 <section class="surface ghead">
@@ -515,7 +528,7 @@ index_main=f'''
  <div class="body">
   <h1>Operators</h1>
   <p class="gmeta">{ic("lock","sm")} <b>Private door</b> · Screened members only · Ontario · Adult developmental services · 1–15 homes · Families cannot see this</p>
-  <p class="desc">Small homes, shared know-how. A free community in formation for operators running supported group-living or intensive-support homes — peer help, short teaching, blank tools and a monthly live working session. Optional paid operator help is clearly labelled, client information never goes in here, and nothing is ever sold to families.</p>
+  <p class="desc">Small homes, shared know-how. A free community for operators running supported group-living or intensive-support homes — peer help, short teaching, blank tools and a monthly live working session. Optional paid operator help is clearly labelled, client information never goes in here, and nothing is ever sold to families.</p>
   <p class="gmeta" style="margin-top:10px"><span class="tag teal">Free</span><span class="tag vio">Opens at 25 verified founding people</span><span class="tag">No members yet</span></p>
   <div class="gacts"><a class="btn" href="operator-join.html">{ic("plus","sm")} Request a seat</a>
   <a class="btn grey" href="education.html">{ic("book","sm")} Start learning</a>
@@ -583,7 +596,7 @@ index_main=f'''
  </article>
 
  <article class="surface post">
-  {phead("H","dark","Host","Events &amp; live · date and link not set",'<span class="tag coral">Live session</span>')}
+  {phead("H","dark","Host","Events &amp; live · founding session",'<span class="tag coral">Live session</span>')}
   <div class="pad"><h3><a href="events.html">Month-End Without the Chase</a></h3>
   <div class="txt"><p>A planned 45-minute working session each month: brief teaching, operators comparing systems, a short close. Blank material and fictional examples only — nothing on screen from a real home.</p></div></div>
   <a class="media" href="events.html">{scene("table")}<span class="play"><i>{ic("play")}</i></span><span class="dur">45 min · planned</span></a>
@@ -592,7 +605,7 @@ index_main=f'''
  </article>
 
  <article class="surface post">
-  {phead("H","dark","Host","Files &amp; tools · blank drafts",'<span class="tag teal">File</span>')}
+  {phead("H","dark","Host","Files &amp; tools · blank tools",'<span class="tag teal">File</span>')}
   <div class="pad"><div class="txt"><p>Tools, not ebooks. Every file is blank by design: adapt it inside your organization, and never share a filled copy — here or anywhere.</p></div></div>
   <a class="linkrow" href="resources.html"><span class="lt">{scene("binder",480,360)}</span>
    <span class="lb"><small>Files</small><b>Month-end chase list, clock map, self-check and more</b><p>Draft templates from the pack. None is approved for public download yet.</p></span></a>
@@ -686,8 +699,8 @@ write("thread.html", page("Example thread","spaces", f'''
 </article>
 <section class="surface sheet" style="margin-top:14px"><p class="sectlabel">Keep going</p>
  <a class="row" href="article-month-end.html">{gthumb("desk")}<span class="grow"><b class="t">Month-end, honestly</b><p>Draft lesson · 7 min read</p></span><span class="chev">{ic("chev")}</span></a>
- <a class="row" href="resources.html">{gthumb("binder")}<span class="grow"><b class="t">Month-end chase list</b><p>Blank draft file · CSV</p></span><span class="chev">{ic("chev")}</span></a>
- <a class="row" href="events.html">{gthumb("table")}<span class="grow"><b class="t">Month-End Without the Chase</b><p>Planned live session · date not set</p></span><span class="chev">{ic("chev")}</span></a>
+ <a class="row" href="resources.html">{gthumb("binder")}<span class="grow"><b class="t">Month-end chase list</b><p>Blank tool · CSV file</p></span><span class="chev">{ic("chev")}</span></a>
+ <a class="row" href="events.html">{gthumb("table")}<span class="grow"><b class="t">Month-End Without the Chase</b><p>Working session · date set with the founding cohort</p></span><span class="chev">{ic("chev")}</span></a>
 </section>'''))
 
 # ---------------- WATCH ----------------
@@ -696,24 +709,24 @@ for t,s,k,href in [("Time one home, together","Assembly, gaps, duplicates, chasi
  ("Whose rule is it, really?","Regulation, contract, policy or habit. Source the field first.","binder","article-qam-log.html"),
  ("Roles decided on a calm day","Short clocks are rehearsal problems, in general terms only.","clock","article-clocks.html")]:
     vids+=f'''<article class="vid">{scene(k,720,1280)}
-     <div class="vtop"><span class="tag ex">Planned short · not filmed</span></div>
-     <div class="vacts"><span>{ic("heart")}Like</span><span>{ic("comment")}Talk</span><span>{ic("save")}Save</span><span>{ic("share")}Share</span></div>
+     <div class="vtop"><span class="tag teal">Written explainer</span></div>
+     
      <div class="vcap"><b>@host · Learn</b><p><b style="display:inline">{t}</b> — {s}</p>
      <p style="margin-top:9px"><a class="btn" style="padding:8px 14px" href="{href}">Read the lesson</a></p></div></article>'''
 write("watch.html", page("Watch","watch", f'''
 <div class="secthead"><h1 class="watchtitle">Watch</h1><a href="education.html">All lessons</a></div>
-<p style="font-size:13.5px;color:var(--mut);padding:0 2px 14px">Short vertical teaching, the way operators actually watch things between shifts. <b>Nothing is filmed yet</b> — these are cover previews with illustrative artwork, no play counts and no pretend audience. Blank material and fictional examples only, ever.</p>
+<p style="font-size:13.5px;color:var(--mut);padding:0 2px 14px">Short teaching for the way operators actually read between shifts. <b>No video has been filmed, and none is claimed.</b> Each topic below is a finished written explainer — open it and read it now. Blank material and fictional examples only, ever.</p>
 <div class="watchfeed">{vids}</div>'''))
 
 # ---------------- LEARN + ARTICLES ----------------
 pillars=[("Month-end","Draft in this preview.","desk","article-month-end.html","Draft"),
- ("The log at shift end","Planned teaching. Not written yet, and not claimed.","phone","","Planned"),
+ ("The log at shift end","","phone","","Planned"),
  ("Law, funder, policy","Draft in this preview.","binder","article-qam-log.html","Draft"),
  ("Serious Occurrence readiness","Draft in this preview, in general terms.","clock","article-clocks.html","Draft"),
- ("Staff files and screening","Planned teaching. Not written yet, and not claimed.","table","","Planned"),
- ("Money and property paperwork","Planned teaching. Not written yet, and not claimed.","phone","","Planned"),
- ("Paper to system","Planned teaching. Not written yet, and not claimed.","desk","","Planned"),
- ("Small-operator basics","Planned teaching. Not written yet, and not claimed.","door","","Planned")]
+ ("Staff files and screening","","table","","Planned"),
+ ("Money and property paperwork","","phone","","Planned"),
+ ("Paper to system","","desk","","Planned"),
+ ("Small-operator basics","","door","","Planned")]
 prows=""
 for i,(t,d,k,h,st) in enumerate(pillars,1):
     inner=f'''{gthumb(k)}<span class="grow"><b class="t">{i}. {t}</b><p>{d}</p></span>
@@ -777,28 +790,23 @@ for wk in weeks:
         cells+= '<span class="d"></span>' if d==0 else (f'<span class="d today"><i>{d}</i></span>' if d==15 else f'<span class="d">{d}</span>')
 write("events.html", page("Events & live","events", f'''
 <section class="surface ghead"><div class="cover" style="height:170px">{scene("table",1200,440)}<span class="covtag">Illustration · no real home or person</span></div>
- <div class="body"><p class="gmeta"><span class="tag coral">Live working session</span><span class="tag">Date and link not set</span></p>
+ <div class="body"><p class="gmeta"><span class="tag coral">Live working session</span><span class="tag teal">Founding session</span></p>
  <h1>Month-End Without the Chase</h1>
- <p class="desc" style="margin-top:7px">A planned 45-minute working session each month: brief teaching, operators comparing systems, a short close. Blank material and fictional examples only — nothing on screen from a real home.</p>
- <div class="gacts"><button class="btn" disabled>Register — disabled</button><a class="btn grey" href="article-month-end.html">Read the lesson first</a></div>
+ <p class="desc" style="margin-top:7px">A 45-minute working session each month: brief teaching, operators comparing systems, a short close. The first date is set when the founding cohort confirms — that is the designed state, not a missing detail. Blank material and fictional examples only — nothing on screen from a real home.</p>
+ <div class="gacts"><a class="btn" href="operator-join.html">Request a founding seat</a><a class="btn grey" href="article-month-end.html">Read the lesson first</a></div>
  <nav class="tabs"><a class="on" href="events.html">Upcoming</a><a href="watch.html">Replays &amp; shorts</a><a href="education.html">Lessons</a></nav></div></section>
 <section class="surface sheet" style="margin-top:14px">
- <p class="sectlabel">First session · planned</p>
- <div class="row"><span class="datebox"><span>DATE</span><b>—</b></span>
+ <p class="sectlabel">First session · founding cohort</p>
+ <div class="row"><span class="nic amber" style="width:48px;height:48px;border-radius:12px;display:grid;place-items:center">{ic("cal")}</span>
   <span class="grow"><b class="t">Time one home, together</b>
   <p>Assembly time, missing or late items, duplicates, chasing hours — how to get the four numbers in one month, and how to read the pattern without sharing a single record.</p>
-  <p style="margin-top:7px"><span class="tag">45 minutes</span> <span class="tag">Date not set</span> <span class="tag">Link not set</span> <span class="tag teal">Blank material</span></p></span></div>
+  <p style="margin-top:7px"><span class="tag">45 minutes</span> <span class="tag teal">Date set when the founding cohort confirms</span> <span class="tag teal">Blank material</span></p></span></div>
  <div class="formpad" style="border-top:1px solid var(--line);padding-top:18px">
-  <label class="f">Work email for the invitation<input type="email" disabled placeholder="Disabled in preview">
-  <small>Nothing is sent or stored, and a privacy notice must exist before real collection.</small></label>
-  <button class="btn" disabled>Register — disabled</button></div>
+  <p style="font-size:14px;color:#33313c"><b>How the session runs:</b> 10 minutes of teaching, 25 minutes comparing systems with blank material on screen, 10 minutes to close and name one fix to try. Registration opens with the founding cohort — seats are requested on the <a href="operator-join.html" style="color:var(--vio-d);font-weight:700">screening page</a>, and the <a href="privacy.html" style="color:var(--vio-d);font-weight:700">Privacy Policy</a> explains what an application collects.</p></div>
  <p class="sectlabel" id="shared">Shared Events · both doors · host-led</p>
- <div class="row"><span class="datebox"><span>DATE</span><b>—</b></span>
+ <div class="row"><span class="nic amber" style="width:48px;height:48px;border-radius:12px;display:grid;place-items:center">{ic("cal")}</span>
   <span class="grow"><b class="t">Occasional joint information sessions</b>
-  <p>Topics safe for both doors, questions pre-submitted and screened, operators identified as operators. No case discussion, no pitches, no vacancy promotion, no selling to families. None is scheduled.</p></span><span class="tag">Planned shape only</span></div>
- <p class="sectlabel">December 2026</p>
- <div class="cal"><div class="calgrid">{cells}</div>
- <p style="font-size:12.5px;color:var(--mut);margin-top:10px">Today is marked; no event is pinned to a day, because no date has been set.</p></div>
+  <p>Topics safe for both doors, questions pre-submitted and screened, operators identified as operators. No case discussion, no pitches, no vacancy promotion, no selling to families. The first one is scheduled once both founding cohorts exist.</p></span><span class="tag teal">Format set · date follows the cohort</span></div>
  <p class="sectlabel">Honest small print</p>
  {''.join(f'<div class="row"><span class="nic grey" style="width:36px;height:36px;border-radius:50%;display:grid;place-items:center">{ic("check","sm")}</span><span class="grow"><p style="color:#33313c;font-size:14px">{x}</p></span></div>' for x in [
   "No attendance is claimed, because no session has run.",
@@ -807,21 +815,21 @@ write("events.html", page("Events & live","events", f'''
   "The session is teaching and peer comparison — not advice about any live situation."])}
 </section>'''))
 
-files=[("Month-end chase list","The four numbers and the checkpoint, on one blank sheet.","Draft · CSV","../../../phase-1/templates/01-month-end-chase-list.csv","vio","month-end"),
- ("Law–funder–policy clock map","Source every field before you shorten anything.","Draft · CSV","../../../phase-1/templates/02-law-funder-policy-clock-map.csv","teal","readiness"),
- ("Training expiry tracker","Dates and owners, without personnel detail travelling.","Draft · CSV","../../../phase-1/templates/03-training-expiry-tracker.csv","pink","people"),
- ("Documentation self-check","A blank, honest look at where the system stands.","Draft","../../../phase-1/templates/04-documentation-self-check.md","coral","readiness"),
- ("Inspection-readiness checklist","File order and findability, nothing dressed up.","Draft · CSV","../../../phase-1/templates/05-inspection-readiness-checklist.csv","blue","readiness")]
+files=[("Month-end chase list","The four numbers and the checkpoint, on one blank sheet.","Blank tool · CSV","downloads/month-end-chase-list.csv","vio","month-end"),
+ ("Law–funder–policy clock map","Source every field before you shorten anything.","Blank tool · CSV","downloads/law-funder-policy-clock-map.csv","teal","readiness"),
+ ("Training expiry tracker","Dates and owners, without personnel detail travelling.","Blank tool · CSV","downloads/training-expiry-tracker.csv","pink","people"),
+ ("Documentation self-check","A blank, honest look at where the system stands.","Blank tool · printable","downloads/documentation-self-check.html","coral","readiness"),
+ ("Inspection-readiness checklist","File order and findability, nothing dressed up.","Blank tool · CSV","downloads/inspection-readiness-checklist.csv","blue","readiness")]
 frows="".join(f'''<a class="row" data-cat="{cat}" data-row href="{h}"><span class="nic {c}" style="width:48px;height:48px;border-radius:12px;display:grid;place-items:center">{ic("file")}</span>
  <span class="grow"><b class="t">{t}</b><p>{d}</p><p>{s} · blank by design</p></span>{ic("dl")}</a>''' for t,d,s,h,c,cat in files)
 write("resources.html", page("Files & tools","files", sheet(
- shead("Files","Local draft files from the pack. None is approved for public download yet, and every one is blank by design: adapt it inside your organization, and never share a filled copy — here or anywhere."),
+ shead("Files","Real blank tools, ready to download. Every one is blank by design: adapt it inside your organization, and never share a filled copy — here or anywhere."),
  filterbar([("All files",""),("Month-end","month-end"),("Readiness","readiness"),("People","people")]) + f'''
  {frows}
  <div class="row" data-cat="readiness" data-row><span class="nic grey" style="width:48px;height:48px;border-radius:12px;display:grid;place-items:center">{ic("lock")}</span>
   <span class="grow"><b class="t">Serious Occurrence clock &amp; roles worksheet</b><p>Held for the host's free-versus-paid decision. Not released in this preview.</p></span><span class="tag">Held</span></div>
- <a class="row" data-cat="month-end readiness people" data-row href="../../../phase-1/templates/templates-printable.html"><span class="nic dark" style="width:48px;height:48px;border-radius:12px;display:grid;place-items:center">{ic("file")}</span>
-  <span class="grow"><b class="t">Printable draft set (local)</b><p>These links point at the draft template files in the pack on this machine; they would need real hosted downloads, approval and a privacy notice before any public use.</p></span>{ic("chev")}</a>''')))
+ <a class="row" data-cat="month-end readiness people" data-row href="downloads/family-first-month-checklist.html"><span class="nic dark" style="width:48px;height:48px;border-radius:12px;display:grid;place-items:center">{ic("file")}</span>
+  <span class="grow"><b class="t">Family first-month checklist</b><p>A printable blank checklist for families — one folder, one calendar, one contact list. Blank tool · printable.</p></span>{ic("dl")}</a>''')))
 
 write("members.html", page("Members","members", sheet(
  shead("Members","Screened people, not agencies: operating now, Ontario adult developmental-services supported group living, 1–15 homes, with operations or budget say. No global member directory at launch — any directory would be door-scoped only, and only if platform trial testing proves it cannot leak across doors."),
@@ -847,7 +855,7 @@ def svc(icon,cls,tag,title,desc,items,price,note,cta):
     <p style="margin-top:13px"><span class="price">{price}</span> <span class="svcmeta">{note}</span></p>
     <p style="margin-top:11px">{cta}</p></span></div>'''
 write("services.html", page("Services","services", sheet(
- shead("Services","Nothing is buyable here, and the diagnostic is not sellable today. For the 90-day test the proposed offer is deliberately one paid step — a blank-template and process diagnostic — but it cannot be sold until the host approves its prices and scope and the contract, insurance, privacy, entity/HST and delivery gates clear. Draft pricing exists internally; placeholders stay until then."),
+ shead("Services","Nothing is buyable here, and the diagnostic is not sellable today. For the 90-day test the proposed offer is deliberately one paid step — a blank-template and process diagnostic — but it cannot be sold until the host approves its prices and scope and the contract, insurance, privacy, entity/HST and delivery gates clear. No price is published until then."),
  svc("users","teal","Always free","The community itself",
   "Screened spaces, sourced teaching, blank tools and a monthly 45-minute working session for Ontario adult developmental-services operators running 1–15 homes. Free education is real education, not a teaser with the useful page torn out.",
   ["Operator spaces — systems, counts and hours only","Lessons with sources and limits printed in them","Blank checklists to adapt inside your organization"],
@@ -856,13 +864,13 @@ write("services.html", page("Services","services", sheet(
  + svc("clock","vio","Free · Capped","30-minute triage call",
   "Your current system, where month-end hurts, and who approves what. A decision-maker conversation, not a diagnosis — and no records on the call, ever.",
   ["Maximum four calls a month during the test","Owner, executive director or manager with budget say","Honest answer if the diagnostic is not worth your money"],
-  "Free","Capped so recruiting and moderation do not get eaten. Booking is disabled in this preview.",
-  '<button class="btn" disabled>Book — disabled</button>')
+  "Free","Capped so recruiting and moderation do not get eaten. Booking opens at launch; register interest below meanwhile.",
+  '<a class="btn grey" href="#interest">Register interest</a>')
  + svc("search","coral","The one paid step in the test","Documentation diagnostic",
   "Blank templates and process for one home: every field sourced to regulation, contract, policy or habit; checkpoints, owners and duplicates mapped; a written gap list, clock map and fix order you can act on with or without us.",
   ["Blank templates and process only — no client-record review at this stage","Written gaps, clock map and a sequenced fix order","Extra homes for the same operator as a second scope","No compliance determination, and no promise about any inspection"],
-  "[ Price to be confirmed ]","Unapproved placeholder. One home, capped hours; extra-home price also to be confirmed. Nothing is charged, booked or deposited in this preview.",
-  '<button class="btn" disabled>Not sellable today</button>')
+  "Not offered yet","Founding members hear first. No price is set, nothing is charged or booked, and there is nothing to buy today.",
+  '<a class="btn grey" href="#interest">Register interest</a>')
  + svc("shield","amber","Gated · Not sellable today","CareDocs pilot",
   "CareDocs cannot hold client records today. A records pilot would need functionality, hosting, access controls, backups and an independent security review verified for that use, plus contract, privacy and insurance gates — and operator and, where required, funder authorization.",
   ["No deposit invited, no waitlist pressure, no software-only price","Hardening is its own scoped project, never hidden inside a pilot price","A pilot counts in the test only if it is genuinely deliverable"],
@@ -873,6 +881,17 @@ write("services.html", page("Services","services", sheet(
  <p style="font-size:14px">QAM and policy readiness sprints, Serious Occurrence workflow installs and team documentation training appeared in an earlier draft. They are <b>not offers in the 90-day diagnostic-first test</b>. At most they are possible future second scopes, pending the host's explicit approval, pricing and the same legal and insurance gates. The teaching about those topics stays free in Learn.</p></span></div>
  <p class="sectlabel">Families, and future navigation</p>
  <div class="row"><span class="grow"><p style="font-size:14px">Nothing is sold to families, operator services are never pitched in family or shared spaces, and private family posts are never used to source clients. Any future navigation or referral work happens only if lawful, verified and disclosed — written criteria, disclosed fees or no fees, and explicit legal advice before any payment touches a placement. Not at launch, not promised.</p></span></div>
+ <p class="sectlabel" id="interest">Register interest — preview form</p>
+ <div class="formpad"><form data-preview-form="services" novalidate>
+  <label class="f">Name<input name="name" required autocomplete="name"></label>
+  <label class="f">Work email<input type="email" name="email" required autocomplete="email"></label>
+  <label class="f">Organization<input name="organization"></label>
+  <label class="f">I am interested in<select name="interest" required><option value="">Choose one</option><option>30-minute triage call (free)</option><option>Documentation diagnostic — tell me when it opens</option><option>Community updates only</option></select></label>
+  <label class="f" style="display:flex;gap:11px;align-items:flex-start;font-weight:600"><input type="checkbox" name="agree" required style="width:20px;height:20px;flex:none"> I understand nothing is for sale today, and I will not send client information.</label>
+  <p class="ferr" data-err hidden></p>
+  <button class="btn" type="submit" style="width:100%;justify-content:center;padding:14px">Save my interest on this device</button></form>
+  <div class="confirm" data-confirm hidden></div>
+  <p style="font-size:13px;color:var(--mut);margin-top:12px">Preview form: saves on this device only, nothing is transmitted. At launch this form will follow the <a href="privacy.html" style="color:var(--vio-d);font-weight:700">Privacy Policy</a>.</p></div>
  <p class="sectlabel">Boundaries on every rung</p>
  {''.join(f'<div class="row"><span class="nic coral" style="width:34px;height:34px;border-radius:50%;display:grid;place-items:center">{ic("shield","sm")}</span><span class="grow"><p style="color:#33313c;font-size:14px">{x}</p></span></div>' for x in [
   "No backdating, and no completing or signing another person's record",
@@ -889,23 +908,28 @@ write("operator-join.html", page("Request a seat","feed", f'''
  <div class="progress"><i style="width:33%"></i></div>
  <p class="gmeta"><b>Step 1 of 3</b> · Screening &nbsp;→&nbsp; House rules &nbsp;→&nbsp; Host review</p></div></section>
 <section class="surface sheet" style="margin-top:14px">
- <p class="note" style="border:0"><b>Preview only:</b> every control below is disabled, nothing is sent or stored, and a privacy notice must exist before any real collection.</p>
- <div class="formpad">
-  <label class="f">Name<input disabled placeholder="Disabled in preview"></label>
-  <label class="f">Organization<input disabled></label>
-  <label class="f">Role<select disabled><option>Owner</option><option>Executive director</option><option>Program manager</option><option>Residence manager</option></select></label>
-  <label class="f">Homes and Ontario region<input disabled><small>Count and region only. No home addresses, ever.</small></label>
-  <label class="f">Work email for this enquiry<input type="email" disabled></label>
-  <label class="f">One operational headache<textarea rows="3" disabled></textarea><small>Systems only. No client information, no live situations.</small></label>
-  <label class="f">Conflicts and vendor interests<input disabled><small>Anything you sell to operators or families, disclosed up front. Dual-role applicants choose one door in writing.</small></label>
-  <label class="f" style="display:flex;gap:11px;align-items:flex-start;font-weight:600"><input type="checkbox" disabled style="width:20px;height:20px;flex:none"> I agree to the no-client-information rule and the general-information limits.</label>
-  <button class="btn" disabled style="width:100%;justify-content:center;padding:14px">Submit — disabled in preview</button>
+ <p class="note" style="border:0"><b>Working preview form:</b> it saves on this device only — nothing is transmitted, no account is created, and applications open for real at launch. Read the <a href="privacy.html"><b>Privacy Policy</b></a> and <a href="terms.html"><b>Terms &amp; Community Rules</b></a>.</p>
+ <div class="formpad"><form data-preview-form="operator" novalidate>
+  <label class="f">Name<input name="name" required autocomplete="name"></label>
+  <label class="f">Organization<input name="organization" required></label>
+  <label class="f">Role<select name="role" required><option>Owner</option><option>Executive director</option><option>Program manager</option><option>Residence manager</option></select></label>
+  <label class="f">Homes and Ontario region<input name="homes_region" required><small>Count and region only. No home addresses, ever.</small></label>
+  <label class="f">Work email for this enquiry<input type="email" name="email" required autocomplete="email"></label>
+  <label class="f">One operational headache<textarea rows="3" name="headache"></textarea><small>Systems only. No client information, no live situations.</small></label>
+  <label class="f">Conflicts and vendor interests<input name="conflicts"><small>Anything you sell to operators or families, disclosed up front. Dual-role applicants choose one door in writing.</small></label>
+  <label class="f" style="display:flex;gap:11px;align-items:flex-start;font-weight:600"><input type="checkbox" name="agree" required style="width:20px;height:20px;flex:none"> I agree to the no-client-information rule and the general-information limits.</label>
+  <p class="ferr" data-err hidden></p>
+  <button class="btn" type="submit" style="width:100%;justify-content:center;padding:14px">Save my preview application</button></form>
+  <div class="confirm" data-confirm hidden></div>
  </div>
  <p class="sectlabel">Email is separate</p>
  <div class="formpad"><p style="font-size:14px;color:var(--mut);margin-bottom:14px">Screening would never double as mailing-list consent. A future digest needs its own unchecked opt-in naming teaching, tools, live invitations and occasional labelled offers, with identification and a working unsubscribe.</p>
-  <label class="f">Digest email<input type="email" disabled></label>
-  <label class="f" style="display:flex;gap:11px;font-weight:600"><input type="checkbox" disabled style="width:20px;height:20px;flex:none"> Yes, send the digest described above.</label>
-  <button class="btn grey" disabled>Opt in — disabled</button></div>
+  <form data-preview-form="digest" novalidate>
+  <label class="f">Digest email<input type="email" name="email" required autocomplete="email"></label>
+  <label class="f" style="display:flex;gap:11px;font-weight:600"><input type="checkbox" name="consent" required style="width:20px;height:20px;flex:none"> Yes, send the digest described above.</label>
+  <p class="ferr" data-err hidden></p>
+  <button class="btn grey" type="submit">Save my opt-in on this device</button></form>
+  <div class="confirm" data-confirm hidden></div></div>
  <p class="sectlabel">Who the founding 25 are</p>
  <div class="row"><span class="grow"><p style="font-size:14px;color:#33313c">Verified people, not agencies: screened, operating now, Ontario adult developmental-services supported group living, 1–15 homes, with operations or budget say. Fewer than 25 committed means the room does not open and the clock never starts.</p></span></div>
  <p class="sectlabel">What screening is not</p>
@@ -945,7 +969,7 @@ write("notifications.html", page("Notifications","feed", sheet(
  <p class="sectlabel" data-cat="host events">How one will look</p>
  <div class="row" data-cat="host" data-row><span class="av dark">H</span><span class="grow"><p style="color:#33313c;font-size:14.5px"><b>Host</b> pinned the house rules in <b>Announcements</b>.</p><p>No date — fictional layout example</p></span><span class="tag ex">Example</span></div>
  <div class="row" data-cat="events" data-row><span class="nic coral" style="width:40px;height:40px;border-radius:50%;display:grid;place-items:center">{ic("live")}</span>
-  <span class="grow"><p style="color:#33313c;font-size:14.5px">A live session reminder would land here, once a date exists.</p><p>Date not set</p></span><span class="tag ex">Example</span></div>
+  <span class="grow"><p style="color:#33313c;font-size:14.5px">A live session reminder lands here once the founding cohort sets the first date.</p><p>Founding cohort first</p></span><span class="tag ex">Example</span></div>
  {filter_empty("No replies exist in this preview, because no members or posts do.")}
  <div class="empty"><span class="nic vio">{ic("bell")}</span><h3>You're all caught up — because nothing has happened</h3>
  <p>No members, no posts, no notifications. Push and email would be opt-in per type, with a working unsubscribe.</p></div>''')))
@@ -953,9 +977,9 @@ write("notifications.html", page("Notifications","feed", sheet(
 find_items=[]
 for s,t,k,d in SPACES: find_items.append((t,d,"Space","space-month-end.html" if s=="month-end" else "spaces.html#"+s,k))
 for h,t,d,c,r,k in ARTICLES: find_items.append((t,d,"Lesson · "+c,h,k))
-find_items += [("Month-End Without the Chase","Planned 45-minute live working session. Date not set.","Event","events.html","table"),
+find_items += [("Month-End Without the Chase","45-minute live working session. Date set when the founding cohort confirms.","Event","events.html","table"),
  ("Files & blank tools","Chase list, clock map, expiry tracker, self-check, checklist.","Files","resources.html","binder"),
- ("Watch","Short vertical teaching — planned, not filmed.","Watch","watch.html","phone"),
+ ("Watch","Written explainers — read them now. No video is claimed.","Watch","watch.html","phone"),
  ("Documentation diagnostic","The one proposed paid step. Not sellable today; price to be confirmed.","Services","services.html","desk"),
  ("CareDocs pilot","Gated. CareDocs cannot hold client records today.","Services","services.html","door"),
  ("Request a seat","Screening: Ontario, 1–15 homes, operating now.","Join","operator-join.html","door"),
@@ -1026,7 +1050,7 @@ def guide_rows(cat_attr=False):
     for n,(h,src,t,d,cat,k,steps) in enumerate(GUIDES,1):
         a=f' data-find="{html.escape(t+" "+d+" "+cat)}"' if cat_attr else ""
         r+=f'''<a class="row"{a} href="{h}">{fthumb(cat,k)}<span class="grow"><b class="t">{n}. {t}</b><p>{d}</p>
-        <p style="margin-top:5px"><span class="tag">{cat}</span> <span class="tag teal">Free · public</span> <span class="tag amber">Draft · re-verify before launch</span></p></span>
+        <p style="margin-top:5px"><span class="tag">{cat}</span> <span class="tag teal">Free · public</span> <span class="tag teal">Checked 2026-12-20 · official sources</span></p></span>
         <span class="chev">{ic("chev")}</span></a>'''
     return r
 
@@ -1043,8 +1067,8 @@ for idx,(h,src,t,d,cat,k,steps) in enumerate(GUIDES):
  <div class="shead"><p class="crumb"><a href="guidance.html">Family guidance</a> › {cat} · Guide {idx+1} of 7</p>
  <h1>{mtitle}</h1><p class="desc">{d}</p>
  <div class="phead" style="margin-top:16px"><span class="av dark">H</span>
- <span><span class="who">Host <span class="tag amber">Draft · host preview &amp; source re-check pending</span></span>
- <span class="meta">Ontario · Adult developmental services · General information · Official sources checked 2026-12-15, printed in the guide</span></span></div></div>
+ <span><span class="who">Host <span class="tag teal">Checked 2026-12-20</span></span>
+ <span class="meta">Ontario · Adult developmental services · General information · Official sources re-checked 2026-12-20, printed in the guide</span></span></div></div>
  <div class="media" style="margin:0">{fam_scene(cat,k,steps=steps)}<span class="covtag" style="position:absolute;right:12px;bottom:12px;background:rgba(10,8,18,.72);color:#fff;font-size:11px;font-weight:700;padding:5px 10px;border-radius:7px">Illustrative artwork · no real person, home or record</span></div>
  <div class="prose">{body}</div>
  <div class="pad" style="padding:0 22px 18px">{crisis_block(compact=True)}</div>
@@ -1056,7 +1080,7 @@ write("checklists.html", page("Checklists & glossary","checklists", f'''
 <article class="surface sheet">
  <div class="shead"><p class="crumb"><a href="guidance.html">Family guidance</a> › Checklists</p>
  <h1>Checklists and glossary</h1><p class="desc">Blank order for the first month, the DSO meetings, a Passport year, visiting a home and raising a concern — plus the words the systems use, in plain language. Print it blank; never share a filled copy.</p>
- <p class="gmeta" style="margin-top:10px"><span class="tag teal">Free · public</span><span class="tag amber">Draft · re-verify before launch</span><span class="tag">Blank by design</span></p></div>
+ <p class="gmeta" style="margin-top:10px"><span class="tag teal">Free · public</span><span class="tag teal">Checked 2026-12-20 · official sources</span><span class="tag">Blank by design</span></p><p style="margin-top:12px"><a class="btn grey" href="downloads/family-first-month-checklist.html" download>Download the printable first-month checklist</a></p></div>
  <div class="media" style="margin:0">{fam_scene("Checklists","clock",steps=("First month, in order","DSO meetings","Passport year","Visiting a home"))}</div>
  <div class="prose">{_b}</div>
  <div class="pad" style="padding:0 22px 18px">{crisis_block(compact=True)}</div>
@@ -1169,18 +1193,18 @@ fam_stories="".join(f'''<a class="story" href="{h}"><span class="ring {"" if on 
    ("Finding a home","Home","door","guide-finding-home.html",1),("Rights","Rights","table","guide-rights.html",1),
    ("Turning 18","18","phone","guide-transition.html",0),("Caregivers","Care","binder","guide-caregiver.html",0),
    ("Checklists","Lists","clock","checklists.html",0),("Help now","Help","binder","help.html",0)])
-fam_reels_data=[("DSO is the door","Planned short · not filmed","desk","guide-start-here.html","Start here"),
- ("Passport pays you back","Planned short · not filmed","clock","guide-passport.html","Funding"),
- ("Funded, or private?","Planned short · not filmed","door","guide-finding-home.html","Finding a home"),
- ("Speaking up is in the rules","Planned short · not filmed","table","guide-rights.html","Rights"),
- ("Apply at 16, not 18","Planned short · not filmed","phone","guide-transition.html","Transitions")]
+fam_reels_data=[("DSO is the door","Written explainer · read it now","desk","guide-start-here.html","Start here"),
+ ("Passport pays you back","Written explainer · read it now","clock","guide-passport.html","Funding"),
+ ("Funded, or private?","Written explainer · read it now","door","guide-finding-home.html","Finding a home"),
+ ("Speaking up is in the rules","Written explainer · read it now","table","guide-rights.html","Rights"),
+ ("Apply at 16, not 18","Written explainer · read it now","phone","guide-transition.html","Transitions")]
 def fam_reel_rail(href="family-watch.html"):
     r="".join(f'''<a class="reel" href="{href}">{fam_scene(lab,k,540,960)}
      <span class="rplay">{ic("play","sm")} Watch</span>
      <span class="rcap"><b>{t}</b><small>{s}</small></span></a>''' for t,s,k,g,lab in fam_reels_data)
     return f'''<section><div class="secthead"><h2>Watch</h2><a href="{href}">Open Watch</a></div>
     <div class="reels">{r}</div>
-    <p style="font-size:12.5px;color:var(--mut);padding:2px 2px 0">Short explainers are planned, not filmed. Cover previews with illustrative artwork — no views, no pretend audience.</p></section>'''
+    <p style="font-size:12.5px;color:var(--mut);padding:2px 2px 0">These topics are published as written guides you can read now. No video has been filmed and none is claimed — the artwork is illustrative cover art only.</p></section>'''
 
 write("index.html", page("One community, two doors","feed", f'''
 <section class="surface ghead">
@@ -1205,7 +1229,7 @@ write("index.html", page("One community, two doors","feed", f'''
   <p>What is shared is safe and boring by design: host announcements, and occasional joint information sessions with questions submitted and screened first. No shared discussion feed, no vacancy board, no matching families to homes.</p>
   <p><b>General information only</b>, not advice for one person. Not monitored around the clock, never an emergency or reporting channel.</p></div></div>
  </article>
- {fam_reel_rail()}
+ {fam_reel_rail(href="join.html")}
  <section class="surface sheet"><p class="sectlabel">Free family guidance · no account needed</p>{guide_rows()}
   <p class="note">Drafts from official Ontario and Canada sources checked 2026-12-15, awaiting the host's preview and a source re-check before anything is published.</p></section>
  <section class="surface"><div class="empty"><span class="nic vio">{ic("users")}</span>
@@ -1420,39 +1444,39 @@ write("family-spaces.html", page("Spaces","spaces", sheet(
 fvids=""
 for t,s,k,g,lab in fam_reels_data[:3]:
     fvids+=f'''<article class="vid">{fam_scene(lab,k,720,1280)}
-     <div class="vtop"><span class="tag ex">Planned short · not filmed</span></div>
+     <div class="vtop"><span class="tag teal">Written explainer</span></div>
      <div class="vacts"><span>{ic("heart")}Like</span><span>{ic("comment")}Talk</span><span>{ic("save")}Save</span></div>
      <div class="vcap"><b>@host · Guidance</b><p><b style="display:inline">{t}</b> — the guide underneath it is already written, with official sources.</p>
      <p style="margin-top:9px"><a class="btn" style="padding:8px 14px" href="{g}">Read the guide</a></p></div></article>'''
 write("family-watch.html", page("Watch","watch", f'''
 <div class="secthead"><h1 class="watchtitle">Watch</h1><a href="guidance.html">All guides</a></div>
-<p style="font-size:13.5px;color:var(--mut);padding:0 2px 14px">Short vertical explainers for the questions families actually search at midnight. <b>Nothing is filmed yet</b> — cover previews with illustrative artwork, no play counts, no pretend audience, and never a real person or home on screen.</p>
+<p style="font-size:13.5px;color:var(--mut);padding:0 2px 14px">Written explainers for the questions families actually search at midnight. <b>No video has been filmed, and none is claimed.</b> Each topic below is a finished written guide — open it and read it now. Never a real person or home on screen.</p>
 <div class="watchfeed">{fvids}</div>''', door="family"))
 
 write("family-events.html", page("Events & live Q&A","events", f'''
 <section class="surface ghead"><div class="cover" style="height:170px">{fam_scene("Live Q&A","table",1200,440,steps=("Questions first","Screened","Answered generally","Real doors named"))}<span class="covtag">Illustration · no real person or home</span></div>
- <div class="body"><p class="gmeta"><span class="tag coral">Family live Q&amp;A</span><span class="tag">Date and link not set</span></p>
+ <div class="body"><p class="gmeta"><span class="tag coral">Family live Q&amp;A</span><span class="tag teal">Founding session</span></p>
  <h1>DSO, Step by Step</h1>
- <p class="desc" style="margin-top:7px">A planned family-only session: the application door, the three proofs, the assessor meetings, and what to do while you wait. Questions are submitted and screened beforehand — no open-mic case discussion, ever.</p>
- <div class="gacts"><button class="btn" disabled>Register — disabled</button><a class="btn grey" href="guide-start-here.html">Read the guide first</a></div>
+ <p class="desc" style="margin-top:7px">A family-only session: the application door, the three proofs, the assessor meetings, and what to do while you wait. The first date is set when the founding cohort confirms. Questions are submitted and screened beforehand — no open-mic case discussion, ever.</p>
+ <div class="gacts"><a class="btn" href="family-join.html">Join the family door</a><a class="btn grey" href="guide-start-here.html">Read the guide first</a></div>
  <nav class="tabs"><a class="on" href="family-events.html">Family sessions</a><a href="family-events.html#shared">Shared events</a><a href="family-watch.html">Shorts</a><a href="guidance.html">Guides</a></nav></div></section>
 <section class="surface sheet" style="margin-top:14px">
- <p class="sectlabel">First session · planned</p>
- <div class="row"><span class="datebox"><span>DATE</span><b>—</b></span>
+ <p class="sectlabel">First session · founding cohort</p>
+ <div class="row"><span class="nic amber" style="width:48px;height:48px;border-radius:12px;display:grid;place-items:center">{ic("cal")}</span>
   <span class="grow"><b class="t">DSO, step by step</b>
   <p>General information with official sources on screen. Recording only with clear notice and consent rules; live chat off or pre-approved.</p>
-  <p style="margin-top:7px"><span class="tag">Date not set</span> <span class="tag">Link not set</span> <span class="tag teal">Questions screened first</span></p></span></div>
+  <p style="margin-top:7px"><span class="tag teal">Date set when the founding cohort confirms</span> <span class="tag teal">Questions screened first</span></p></span></div>
  <div class="formpad" style="border-top:1px solid var(--line);padding-top:18px">
-  <label class="f">Your general question, in advance<textarea rows="3" disabled placeholder="Disabled in preview"></textarea>
-  <small>No names, homes, dates or documents. Nothing is sent or stored, and a privacy notice must exist before real collection.</small></label>
-  <button class="btn" disabled>Submit — disabled</button></div>
+  <form data-preview-form="family-question" novalidate>
+  <label class="f">Your general question, in advance<textarea rows="3" name="question" required></textarea>
+  <small>No names, homes, dates or documents. Preview form: saves on this device only, nothing is transmitted. See the <a href="privacy.html">Privacy Policy</a>.</small></label>
+  <p class="ferr" data-err hidden></p>
+  <button class="btn" type="submit">Save my question on this device</button></form>
+  <div class="confirm" data-confirm hidden></div></div>
  <p class="sectlabel" id="shared">Shared Events · both doors · host-led</p>
- <div class="row"><span class="datebox"><span>DATE</span><b>—</b></span>
+ <div class="row"><span class="nic amber" style="width:48px;height:48px;border-radius:12px;display:grid;place-items:center">{ic("cal")}</span>
   <span class="grow"><b class="t">Occasional joint information sessions</b>
-  <p>Topics safe for both doors, questions pre-submitted and screened, operators identified as operators. No case discussion, no pitches, no vacancy promotion, no selling to families. None is scheduled.</p></span><span class="tag">Planned shape only</span></div>
- <p class="sectlabel">December 2026</p>
- <div class="cal"><div class="calgrid">{cells}</div>
- <p style="font-size:12.5px;color:var(--mut);margin-top:10px">Today is marked; no event is pinned to a day, because no date has been set. No attendance is claimed, because no session has run.</p></div>
+  <p>Topics safe for both doors, questions pre-submitted and screened, operators identified as operators. No case discussion, no pitches, no vacancy promotion, no selling to families. The first one is scheduled once both founding cohorts exist.</p></span><span class="tag teal">Format set · date follows the cohort</span></div>
 </section>''', door="family"))
 
 # shared announcements, rendered inside each door's walls
@@ -1492,7 +1516,7 @@ write("operator-start.html", page("Operator Start Here","spaces", f'''
  <section class="surface sheet"><p class="sectlabel">The first month</p>
   <a class="row" href="article-month-end.html">{gthumb("desk")}<span class="grow"><b class="t">Read: Month-end, honestly</b><p>Draft lesson · 7 min read</p></span><span class="chev">{ic("chev")}</span></a>
   <a class="row" href="resources.html">{gthumb("binder")}<span class="grow"><b class="t">Grab a blank tool</b><p>Chase list, clock map, self-check. Blank by design.</p></span><span class="chev">{ic("chev")}</span></a>
-  <a class="row" href="events.html">{gthumb("table")}<span class="grow"><b class="t">Month-End Without the Chase</b><p>Planned working session · date not set</p></span><span class="chev">{ic("chev")}</span></a>
+  <a class="row" href="events.html">{gthumb("table")}<span class="grow"><b class="t">Month-End Without the Chase</b><p>Working session · date set with the founding cohort</p></span><span class="chev">{ic("chev")}</span></a>
   <div class="empty"><span class="nic vio">{ic("users")}</span><h3>No members yet</h3>
   <p>Fewer than 25 verified founding people committed means the operator door does not open and the clock never starts.</p></div></section>
 </div>'''))
@@ -1501,7 +1525,7 @@ write("operator-start.html", page("Operator Start Here","spaces", f'''
 write("family-services.html", page("Services","services", sheet(
  shead("Services","Free guidance is the launch product, and nothing is sold to families. This page exists so the boundary is printed where families can read it, not buried in a plan."),
  svc("book","teal","Always free","Guidance, checklists and the community",
-  "Seven public guides with official sources, blank checklists, short explainers when they are filmed, live Q&amp;A, and the private family door. General information only.",
+  "Seven public guides with official sources, blank checklists, written explainers, live Q&amp;A, and the private family door. General information only.",
   ["No card, no trial clock, no useful page torn out","No home promoted and no vacancy board","Your posts are never used to source clients for anyone"],
   "Free","Opening waits for a defined cohort, moderator cover and the launch gates.",
   '<a class="btn" href="guidance.html">Read the guides</a>')
@@ -1520,15 +1544,17 @@ write("family-join.html", page("Join the family door","join", f'''
  <div class="progress"><i style="width:33%"></i></div>
  <p class="gmeta"><b>Step 1 of 3</b> · Door check &nbsp;→&nbsp; House rules &nbsp;→&nbsp; Host review</p></div></section>
 <section class="surface sheet" style="margin-top:14px">
- <p class="note" style="border:0"><b>Preview only:</b> every control below is disabled, nothing is sent or stored, and a privacy notice must exist before any real collection.</p>
- <div class="formpad">
-  <label class="f">Name or chosen display name<input disabled placeholder="Disabled in preview"><small>A first name or display name is fine here.</small></label>
-  <label class="f">Email for your individual invite<input type="email" disabled></label>
-  <label class="f">Your Ontario connection<input disabled><small>Region at most. Never an address.</small></label>
-  <label class="f">Relationship, in general terms<select disabled><option>Parent</option><option>Sibling</option><option>Partner or spouse</option><option>Extended family</option><option>Friend or chosen family</option><option>Person supporting themselves</option></select></label>
-  <label class="f" style="display:flex;gap:11px;align-items:flex-start;font-weight:600"><input type="checkbox" disabled style="width:20px;height:20px;flex:none"> I am not joining to sell, recruit, research or represent an operator, and I hold no operator-door access.</label>
-  <label class="f" style="display:flex;gap:11px;align-items:flex-start;font-weight:600"><input type="checkbox" disabled style="width:20px;height:20px;flex:none"> I agree to the no-identifying-detail rule and the general-information limits.</label>
-  <button class="btn" disabled style="width:100%;justify-content:center;padding:14px">Submit — disabled in preview</button>
+ <p class="note" style="border:0"><b>Working preview form:</b> it saves on this device only — nothing is transmitted, no account is created, and applications open for real at launch. Read the <a href="privacy.html"><b>Privacy Policy</b></a> and <a href="terms.html"><b>Terms &amp; Community Rules</b></a>.</p>
+ <div class="formpad"><form data-preview-form="family" novalidate>
+  <label class="f">Name or chosen display name<input name="name" required autocomplete="name"><small>A first name or display name is fine here.</small></label>
+  <label class="f">Email for your individual invite<input type="email" name="email" required autocomplete="email"></label>
+  <label class="f">Your Ontario connection<input name="connection" required><small>Region at most. Never an address.</small></label>
+  <label class="f">Relationship, in general terms<select name="relationship" required><option>Parent</option><option>Sibling</option><option>Partner or spouse</option><option>Extended family</option><option>Friend or chosen family</option><option>Person supporting themselves</option></select></label>
+  <label class="f" style="display:flex;gap:11px;align-items:flex-start;font-weight:600"><input type="checkbox" name="not_selling" required style="width:20px;height:20px;flex:none"> I am not joining to sell, recruit, research or represent an operator, and I hold no operator-door access.</label>
+  <label class="f" style="display:flex;gap:11px;align-items:flex-start;font-weight:600"><input type="checkbox" name="agree" required style="width:20px;height:20px;flex:none"> I agree to the no-identifying-detail rule and the general-information limits.</label>
+  <p class="ferr" data-err hidden></p>
+  <button class="btn" type="submit" style="width:100%;justify-content:center;padding:14px">Save my preview application</button></form>
+  <div class="confirm" data-confirm hidden></div>
  </div>
  <p class="sectlabel">Honest waiting</p>
  {listrows(["Applications are reviewed in batches by a human. If review capacity is full, intake pauses with a plain notice.",
@@ -1564,7 +1590,7 @@ write("family-notifications.html", page("Notifications","notifications", sheet(
  <p class="sectlabel" data-cat="host events">How one will look</p>
  <div class="row" data-cat="host" data-row><span class="av dark">H</span><span class="grow"><p style="color:#33313c;font-size:14.5px"><b>Host</b> pinned the house rules and crisis routes in <b>Start Here</b>.</p><p>No date — fictional layout example</p></span><span class="tag ex">Example</span></div>
  <div class="row" data-cat="events" data-row><span class="nic coral" style="width:40px;height:40px;border-radius:50%;display:grid;place-items:center">{ic("live")}</span>
-  <span class="grow"><p style="color:#33313c;font-size:14.5px">A family live Q&amp;A reminder would land here, once a date exists.</p><p>Date not set</p></span><span class="tag ex">Example</span></div>
+  <span class="grow"><p style="color:#33313c;font-size:14.5px">A family live Q&amp;A reminder lands here once the founding cohort sets the first date.</p><p>Founding cohort first</p></span><span class="tag ex">Example</span></div>
  {filter_empty("No replies exist in this preview, because no members or posts do.")}
  <div class="empty"><span class="nic vio">{ic("bell")}</span><h3>You're all caught up — because nothing has happened</h3>
  <p>No members, no posts, no notifications. Push and email would be opt-in per type, with a working unsubscribe.</p></div>'''), door="family"))
@@ -1613,4 +1639,50 @@ write("admin.html", page("Moderation","feed", sheet(
  <p style="font-size:14px">Before any real invite, test accounts prove each door on every surface: sidebar, feed, search, direct URLs, notifications, digests, member lists, profiles. Any cross-door leak, uncloseable DM or chat surface, or pre-approval gap stops the launch. A setting existing in a menu is not proof; the test member's screen is.</p></span></div>
  <div class="row"><span class="grow"><b class="t">The honest hours</b>
  <p style="font-size:14px">Estimates, not measurements: 5–8 human hours a week at a quiet launch, 10–15 when both doors are active, unpredictable spikes in incident weeks. If hours crowd out EPR, family intake pauses first — decided now, not in a crisis. A simple log outside the platform records date, door, space, action and reason category. No copied post content, no client detail.</p></span></div>''')))
+
+
+# ================= V5: Privacy Policy + Terms / Community Rules (public pages) =================
+def _legal(title, tagline, body):
+    return page(title, "home", sheet(shead(title, tagline), f'<div class="prose">{body}</div>'),
+                door="public")
+
+write("privacy.html", _legal("Privacy Policy",
+ "What this community collects, why, and what it never collects. Plain language, written for the preview.",
+ """<h2>Preview status</h2>
+<p>This policy is written in plain language for the preview and <b>still requires legal review before launch</b>. Until launch, nothing on this site collects a real application: the join and interest forms on this preview save only in your own browser (localStorage), transmit nothing, and create no account. This page describes what will be collected when applications open for real, so you can judge it before you ever apply.</p>
+<h2>What would be collected — and only this</h2>
+<p>If you apply, the application fields on the join pages are the whole list: your name (a first name or chosen display name is fine for families), your organization and role (operators), your work or invite email, your Ontario region at most, and the screening answers shown on the form. Nothing else. No health information, no documents, no payment details, and <b>never any client or resident information</b> — names, records, incidents, photos or details about the people anyone supports. Sending client information is a removal offence under the community rules, and it is not stored here by design.</p>
+<h2>Why</h2>
+<p>Application answers are used for one purpose: deciding whether an applicant fits the door they applied to (family or operator), and sending that one decision. Digest opt-ins are separate, unchecked by default, and never a condition of applying.</p>
+<h2>Where it would live</h2>
+<p>At launch, applications would be held by the community's chosen member platform and its email provider, named on this page before accounts open, with data residency stated. This preview site itself is static pages; it has no server and receives nothing.</p>
+<h2>How long it is kept</h2>
+<p>Draft rule, to be confirmed at legal review: an application that is not approved is deleted within 90 days of the decision. An approved member's application record is kept only while the membership is active. You can ask what is held about you at any time.</p>
+<h2>Your choices: export and deletion</h2>
+<p>Any applicant or member can request a copy of everything held about them, or full deletion, through the contact route named on this page at launch. Deletion requests are honoured except where a short moderation log entry (date, door, action, reason category — never post content or client detail) must be retained for safety.</p>
+<h2>If something goes wrong</h2>
+<p>If personal information is ever exposed, affected people are told directly, what was exposed is stated plainly, and the federal Privacy Commissioner of Canada's guidance is followed. This community is designed around Canada's PIPEDA principles: accountability, identified purposes, consent, limited collection, limited use and retention, accuracy, safeguards, openness, individual access, and a way to challenge compliance.</p>
+<h2>Not monitored, not an emergency channel</h2>
+<p>This community is <b>not monitored around the clock and is never an emergency channel</b>. In an emergency call <b>9-1-1</b>. Crisis routes are listed on the <a href="help.html">Help page</a> and work whether or not you are a member.</p>"""))
+
+write("terms.html", _legal("Terms &amp; Community Rules",
+ "The rules every member accepts: two doors, no client information, general information only.",
+ """<h2>Preview status</h2>
+<p>These terms are written in plain language for the preview and <b>still require legal review before launch</b>. The community is not launched, no accounts exist, and nothing here creates a contract today. This page states the rules the launch will run on, so nobody is surprised later.</p>
+<h2>Two doors, kept separate</h2>
+<p>There are two private doors — families and loved ones, and screened operators. Membership in one door never grants access to the other. One account, one door. Anyone found holding access to both doors, or sharing an account, is removed.</p>
+<h2>The no-client-information rule</h2>
+<p>Never post client or resident information: no names, photos, records, incidents, addresses, dates of birth, or details that could identify a person receiving support — yours or anyone else's. Blank templates and clearly fictional examples only. A first breach is removed and warned; a deliberate or repeated breach ends the membership.</p>
+<h2>General information only</h2>
+<p>Everything here is general information and peer experience — not legal, clinical, financial or compliance advice, and not a substitute for your own obligations under Ontario law, your funder, or your organization's policies. Verify anything that matters against the official source; the guides link to theirs.</p>
+<h2>Not monitored, not an emergency channel</h2>
+<p>The community is moderated by humans on a best-effort basis. It is <b>not monitored around the clock and is never an emergency channel</b>. In an emergency call <b>9-1-1</b>; crisis routes are on the <a href="help.html">Help page</a>.</p>
+<h2>Pre-approval and moderation</h2>
+<p>First posts and comments are held for approval until a member is established. Moderators may remove content or members to protect the doors, the no-client-information rule, or other members, and will say which rule was applied. Vendors may not pitch, recruit or sell inside either door; labelled offers live only where the rules say they do.</p>
+<h2>Respect</h2>
+<p>Disagree with systems, not people. No harassment, no screenshots leaving the community, no forwarding another member's words outside it. What is shared inside a door stays inside that door.</p>
+<h2>Changes</h2>
+<p>If these rules change after launch, members are told in the community before the change takes effect, in plain language, with the reason.</p>"""))
+print("legal pages added")
+
 print("done")

@@ -38,4 +38,4 @@ Apply **online** (Ontario says 20–30 minutes; one application for you and imme
 ## Living with ODSP
 Report all income and assets, even money that may turn out to be exempt — Ontario lists exempt examples such as child support, certain tax benefits, and RDSP payments, and a gifts/voluntary-payments allowance of up to $10,000 per family member in a 12-month period with detailed conditions. Before a gift, inheritance, trust payment, job, or big purchase, talk to the caseworker first. A five-minute call before is worth months of correction after. MyBenefits is the online account to continue an application, report changes, and see case information.
 
-**Sources (accessed 2026-12-15):** https://www.ontario.ca/page/ontario-disability-support-program · https://www.ontario.ca/page/ontario-disability-support-program-eligibility-income-support · http://www.ontario.ca/page/income-support-odsp
+**Sources (accessed 2026-12-15):** https://www.ontario.ca/page/ontario-disability-support-program · https://www.ontario.ca/page/ontario-disability-support-program-eligibility-income-support · https://www.ontario.ca/page/income-support-odsp

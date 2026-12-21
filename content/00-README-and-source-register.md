@@ -27,9 +27,9 @@ Preview content only. Nothing live, sent, or published. Name/domain, legal/insur
 - Ontario, Passport program (page updated Dec 15, 2026): https://www.ontario.ca/page/passport-program-adults-developmental-disability
 - Ontario, ODSP: https://www.ontario.ca/page/ontario-disability-support-program
 - Ontario, ODSP eligibility: https://www.ontario.ca/page/ontario-disability-support-program-eligibility-income-support
-- Ontario, Income support from ODSP: http://www.ontario.ca/page/income-support-odsp
+- Ontario, Income support from ODSP: https://www.ontario.ca/page/income-support-odsp
 - Ontario Regulation 299/10, Quality Assurance Measures: https://www.ontario.ca/laws/regulation/r10299
-- MCCSS Policy directives for service agencies: http://www.ontario.ca/page/policy-directives-service-agencies-under-authority-services-and-supports-promote-social-inclusion
+- MCCSS Policy directives for service agencies: https://www.ontario.ca/page/policy-directives-service-agencies-under-authority-services-and-supports-promote-social-inclusion
 - MCCSS Serious Occurrence Reporting Guidelines (Version 3, November 2025, per the document): https://www.sorrl.mcss.gov.on.ca/native/EXT-SO-EN_SORGUIDELINES
 - Ontario, Home and community care: https://www.ontario.ca/page/home-community-care
 - Ombudsman Ontario, social services complaints: https://www.ombudsman.on.ca/en/make-complaint/what-we-can-help-you/social-services
