@@ -1,0 +1,50 @@
+/* Ontario Supported Living — minimal preview service worker.
+   Caches the public guides shell for offline reading. Public pages only:
+   the script is registered solely on pages built with door="public". */
+const CACHE = "osl-public-v5";
+const CORE = [
+  "./",
+  "index.html",
+  "families.html",
+  "guidance.html",
+  "checklists.html",
+  "privacy.html",
+  "terms.html",
+  "help.html",
+  "style.css",
+  "manifest.webmanifest"
+];
+
+self.addEventListener("install", (event) => {
+  event.waitUntil(
+    caches.open(CACHE).then((cache) => cache.addAll(CORE)).then(() => self.skipWaiting())
+  );
+});
+
+self.addEventListener("activate", (event) => {
+  event.waitUntil(
+    caches.keys()
+      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k))))
+      .then(() => self.clients.claim())
+  );
+});
+
+self.addEventListener("fetch", (event) => {
+  const req = event.request;
+  if (req.method !== "GET") return;
+  const url = new URL(req.url);
+  if (url.origin !== self.location.origin) return;
+  // Cache-first for guide pages so they read offline; network falls back to cache elsewhere.
+  event.respondWith(
+    caches.match(req).then((hit) => {
+      const network = fetch(req).then((res) => {
+        if (res && res.ok) {
+          const copy = res.clone();
+          caches.open(CACHE).then((cache) => cache.put(req, copy));
+        }
+        return res;
+      }).catch(() => hit);
+      return hit || network;
+    })
+  );
+});

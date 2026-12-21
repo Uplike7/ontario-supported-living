@@ -1,17 +1,35 @@
+@font-face {font-family:'Fraunces';font-style:normal;font-weight:400 900;font-display:swap;src:url(fonts/fraunces.woff2) format('woff2')}
+@font-face {font-family:'Source Sans 3';font-style:normal;font-weight:300 700;font-display:swap;src:url(fonts/sourcesans3.woff2) format('woff2')}
+
+/* V6 editorial type + photography */
+h1,h2,h3,.logo .nm,.doortitle,.threadtitle,.sheet .shead h1{font-family:"Fraunces",Georgia,"Times New Roman",serif;font-weight:600;letter-spacing:-.01em}
+.ghead h1,.sheet .shead h1{font-weight:900}
+.ph{width:100%;height:100%;object-fit:cover}
+.media .ph{height:auto}
+.cover .ph{position:absolute;inset:0;height:100%}
+.linkrow .lt{position:relative;min-height:112px}
+.linkrow .lt .ph{position:absolute;inset:0}
+.reel .ph,.vid .ph{position:absolute;inset:0}
+.typocover{width:100%;background:#211d19;color:#f4efe6;display:flex;flex-direction:column;justify-content:center;gap:8px;padding:26px 28px}
+.cover .typocover{position:absolute;inset:0;height:100%}
+.typocover .tb{font-family:"Fraunces",Georgia,serif;font-size:36px;font-weight:900;line-height:1.05;letter-spacing:-.01em}
+.typocover .ts{font-size:14.5px;color:#d8d0c2}
+.story .ring>span{background:#33302b}
+.storytile{font-family:"Fraunces",Georgia,serif;font-weight:900;font-size:23px;color:#fff}
 /* V3 community platform — professional social-app patterns, NOT a brochure.
    Facebook Groups: cover, group tabs, composer, flat feed posts, files/events lists.
    Instagram: stories/updates rail with gradient rings, profile header, bottom nav.
    TikTok: vertical Watch rail/feed, full-bleed media, action rail.
    Circle/Discourse: spaces sidebar, topic rows.  No AI card grids anywhere:
    surfaces are white columns split by hairlines; lists are rows; media is full-bleed. */
-:root{--bg:#f0f0f3;--surface:#fff;--ink:#111014;--mut:#65636e;--faint:#6d6a76;--line:#e4e2e8;
---vio:#6c3ce9;--vio-d:#5125bd;--vio-s:#f0eafd;--teal:#078571;--teal-s:#e2f3ef;--coral:#e94f2a;
+:root{--bg:#f4f1ea;--surface:#fff;--ink:#111014;--mut:#65636e;--faint:#6d6a76;--line:#e3ded2;
+--vio:#9a3412;--vio-d:#7c2d12;--vio-s:#f8e9e1;--teal:#078571;--teal-s:#e2f3ef;--coral:#e94f2a;
 --coral-s:#fdebe6;--amber:#8a5a00;--amber-s:#fbf0d3;--pink:#cf2a72;--pink-s:#fae7ef;--blue:#2456d6;--blue-s:#e6ecfc}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);
-font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,"Noto Sans",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+font:15px/1.55 "Source Sans 3",-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}svg,img{display:block}button{font:inherit}
 h1,h2,h3{letter-spacing:-.02em;line-height:1.2;margin:0}p{margin:0}
-:focus-visible{outline:3px solid rgba(108,60,233,.4);outline-offset:2px}
+:focus-visible{outline:3px solid rgba(154,52,18,.45);outline-offset:2px}
 .ic{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .ic.sm{width:16px;height:16px}.ic.fill{fill:currentColor;stroke:none}
 .pstrip{background:#17131f;color:#c9c2dc;font-size:12.5px;text-align:center;padding:6px 14px}.pstrip b{color:#fff}
@@ -39,7 +57,7 @@ h1,h2,h3{letter-spacing:-.02em;line-height:1.2;margin:0}p{margin:0}
 .btn:hover{background:var(--vio-d)}.btn.grey{background:#efeff3;color:var(--ink)}.btn.grey:hover{background:#e4e2ea}
 .btn.black{background:#17131f}.btn[disabled]{background:#e8e6ee;color:#8d8a97;cursor:not-allowed}
 .av{width:40px;height:40px;border-radius:50%;flex:none;display:grid;place-items:center;color:#fff;font-weight:800;font-size:13px}
-.av.vio{background:#6c3ce9}.av.teal{background:#078571}.av.coral{background:#e94f2a}.av.pink{background:#cf2a72}
+.av.vio{background:var(--vio)}.av.teal{background:#078571}.av.coral{background:#e94f2a}.av.pink{background:#cf2a72}
 .av.blue{background:#2456d6}.av.dark{background:#17131f}.av.grey{background:#d8d5df;color:#55525f}
 .av.lg{width:84px;height:84px;font-size:26px}.av.sm{width:32px;height:32px;font-size:11px}
 
@@ -89,7 +107,7 @@ h1,h2,h3{letter-spacing:-.02em;line-height:1.2;margin:0}p{margin:0}
 .stories{display:flex;gap:18px;overflow-x:auto;padding:16px 4px 6px;scrollbar-width:none}
 .stories::-webkit-scrollbar{display:none}
 .story{display:grid;justify-items:center;gap:6px;width:72px;flex:none;text-align:center}
-.story .ring{width:66px;height:66px;border-radius:50%;padding:3px;background:#6c3ce9}
+.story .ring{width:66px;height:66px;border-radius:50%;padding:3px;background:var(--vio)}
 .story .ring.plain{background:#d8d5df}
 .story .ring>span{width:100%;height:100%;border-radius:50%;border:3px solid var(--bg);overflow:hidden;display:grid;place-items:center;color:#fff;font-weight:800}
 .story .ring svg{width:100%;height:100%}
@@ -196,7 +214,7 @@ a.row:hover{background:#faf9fd}
 /* profile header (Instagram-shaped) */
 .prof{padding:24px 22px 0}
 .prof .topr{display:flex;gap:26px;align-items:center}
-.prof .ring{width:96px;height:96px;border-radius:50%;padding:3.5px;background:#6c3ce9;flex:none}
+.prof .ring{width:96px;height:96px;border-radius:50%;padding:3.5px;background:var(--vio);flex:none}
 .prof .ring .av{width:100%;height:100%;border:3px solid #fff;font-size:26px}
 .prof h1{font-size:20px}.prof .handle{color:var(--mut);font-size:14px}
 .pstats{display:flex;gap:30px;margin-top:12px}
@@ -334,3 +352,14 @@ button.fchip:hover{background:#e4e0f2}button.fchip.on:hover{background:#17131f}
 .doorpanel .tabs{flex-wrap:wrap;height:auto}
 .doorpanel .tabs a{padding:12px 10px}
 .ghead .tabs{flex-wrap:wrap;height:auto}
+
+/* V6 checker fixes: one restrained chip tone for sidebar icons (kills the pastel-chip template signature);
+   rail step markers become numbered steps, not empty wireframe radios */
+.nic.coral,.nic.amber,.nic.pink,.nic.blue,.nic.teal,.nic.vio,.nic.grey,.nic.dark{background:#ece5d8;color:#7c2d12}
+.rail .check{counter-reset:step}
+.rail .check li{counter-increment:step}
+.rail .check .cbox{background:var(--vio);border-color:var(--vio);display:grid;place-items:center}
+.rail .check .cbox::after{content:counter(step);color:#fff;font-size:11px;font-weight:800;line-height:1}
+
+.btn.grey{background:#ece5d8}
+.btn.grey:hover{background:#e0d5c0}

@@ -1,0 +1,36 @@
+# Ontario Supported Living — LAUNCH robots.txt (DRAFT, prepared Dec 21, 2026 — NOT live)
+# Public layer is crawlable. Member-door shells are disallowed here AND carry
+# noindex in the build; in production they should redirect to Circle / join.
+User-agent: *
+Allow: /
+Disallow: /families
+Disallow: /operators
+Disallow: /family-announcements
+Disallow: /family-ask
+Disallow: /family-events
+Disallow: /family-finding
+Disallow: /family-funding
+Disallow: /family-notifications
+Disallow: /family-profile
+Disallow: /family-search
+Disallow: /family-services
+Disallow: /family-spaces
+Disallow: /family-start
+Disallow: /family-stories
+Disallow: /family-support
+Disallow: /family-watch
+Disallow: /operator-announcements
+Disallow: /operator-start
+Disallow: /spaces
+Disallow: /space-month-end
+Disallow: /search
+Disallow: /members
+Disallow: /profile
+Disallow: /notifications
+Disallow: /thread
+Disallow: /watch
+Disallow: /events
+Disallow: /admin
+
+Sitemap: https://ontario-supported-living-preview.pages.dev/sitemap.xml
+# ^ PLACEHOLDER: replace host with the custom domain at launch (LAUNCH-SWITCH.md Step 1).

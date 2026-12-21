@@ -3,10 +3,30 @@
 Built on the Captain-approved V3 social-app design; architecture in
 ARCHITECTURE.md / CIRCLE-MAP.md, family guides in content/. Operator lessons
 still extracted from ../v2. Rebuild: python3 build.py (style.css hand-kept)."""
-import pathlib, re, calendar, html
+import pathlib, re, calendar, html, sys
 BASE = pathlib.Path(__file__).resolve().parent
 SITE = BASE/"site"; V2 = BASE/"content"/"lessons"  # V5: lesson prose vendored into this repo (was a sibling v2 folder, lost in the repo split)
 SITE.mkdir(parents=True, exist_ok=True)
+
+# ================= V6: launch build mode + form endpoint =================
+# Preview build (default):  python3 build.py           -> site/        (noindex, on-device preview forms)
+# Launch build:             python3 build.py --launch  -> launch-site/ (indexable public layer, SEO applied)
+# Captain approved editing/running this repo's code on Dec 21, 2026: "Go ahead — edit and run the site repo code".
+LAUNCH = "--launch" in sys.argv
+OUT = BASE/"launch-site" if LAUNCH else SITE
+OUT.mkdir(parents=True, exist_ok=True)
+# FORM WIRING (launch build only): set this ONE constant to the Brevo form endpoint URL
+# when wiring applications (LAUNCH-SWITCH.md Step 3). Empty = forms show the honest
+# "applications open at launch" state and save on-device; a submission is never silently lost.
+FORM_ENDPOINT = ""
+# PLACEHOLDER canonical base — swap to the real custom domain at launch, in this one place.
+CANON_BASE = "https://ontario-supported-living-preview.pages.dev"
+CONF_H = "Saved on this device — applications open at launch" if LAUNCH else "Saved on this device — preview only"
+CONF_P = ("Applications are not being received yet: the form endpoint is not connected, so nothing was sent. "
+          "Your answers were saved only in this browser so they are not lost — download a copy below. "
+          "When applications open, this same form will send.") if LAUNCH else (
+          "This form works as a preview: your answers were saved only in this browser (localStorage). "
+          "Nothing was transmitted, no account was created, and applications open for real at launch.")
 
 I = {  # simple stroke icons (24 viewBox)
  "home":'<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/>',
@@ -87,125 +107,38 @@ def _txt(x,y,t,size=17,c="#17131f",w=800,ls=1.6,anchor="start"):
 def _glyph(name,cx,cy,scale,c="#fff",sw=1.9):
     return f'<g transform="translate({cx-12*scale} {cy-12*scale}) scale({scale})" stroke="{c}" stroke-width="{sw}" fill="none" stroke-linecap="round" stroke-linejoin="round">{I[name]}</g>'
 
-def houses_svg(w=1200,h=420,**kw):
-    u,bg=_bg("desk",w,h)
-    # glowing routes between glass home tiles: a network of small homes, not a street scene
-    nodes=[(.13,.62,"#7c3aed"),(.30,.34,"#db2777"),(.47,.66,"#0d9488"),(.63,.30,"#2563eb"),(.79,.60,"#e94f2a"),(.91,.32,"#d97706")]
-    pts=" ".join(f"{w*x},{h*y}" for x,y,c in nodes)
-    tiles=""
-    for x,y,c in nodes:
-        cx,cy=w*x,h*y; s=min(w,h)*.27
-        tiles+=(f'<rect x="{cx-s/2+5}" y="{cy-s/2+12}" width="{s}" height="{s}" rx="{s*.28}" fill="#05030d" opacity=".45" filter="url(#b{u})"/>'
-                f'<rect x="{cx-s/2}" y="{cy-s/2}" width="{s}" height="{s}" rx="{s*.28}" fill="#ffffff" opacity=".96"/>'
-                f'<circle cx="{cx}" cy="{cy}" r="{s*.34}" fill="{c}" opacity=".14"/>'
-                +_glyph("home",cx,cy,s/46,c,2.1))
-    return f"""<svg viewBox="0 0 {w} {h}" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustrative network of small homes connected in one community">{bg}
-    <polyline points="{pts}" fill="none" stroke="#ffffff" stroke-opacity=".28" stroke-width="2.5" stroke-dasharray="3 9" stroke-linecap="round"/>
-    <circle cx="{w*.5}" cy="{h*.48}" r="{h*.42}" fill="none" stroke="#ffffff" stroke-opacity=".12" stroke-width="1.5"/>
-    <circle cx="{w*.5}" cy="{h*.48}" r="{h*.30}" fill="none" stroke="#ffffff" stroke-opacity=".09" stroke-width="1.5"/>
-    {tiles}</svg>"""
+# --- V6 photography: real Pexels photographs (selection + credits: production pack PHOTO-CREDITS.md).
+# Photos are editorial illustration only — never presented as our members, homes or records.
+PHOTO = {  # kind -> (file, alt, credit)
+ "hero": ("hero-toronto-street.jpg","A leafy Toronto residential street of classic brick houses in fall colour","Irina Yankovaya via Pexels"),
+ "desk": ("lesson-month-end.jpg","Hands sorting paperwork on an organised desk","Ron Lach via Pexels"),
+ "binder": ("lesson-qam.jpg","Binders, papers and stationery on a tidy desk","Mikhail Nilov via Pexels"),
+ "phone": ("guide-odsp.jpg","Hands managing paperwork on a desk, close view","kaboompics via Pexels"),
+ "table": ("services-box.jpg","Hands arranging papers and notebooks into a box","cottonbro studio via Pexels"),
+ "joinop": ("directory-toronto.jpg","A red streetcar passing Victorian-style buildings in Toronto","Scott Webb via Pexels"),
+ "joinfam": ("guide-start-here.jpg","A Toronto residential street lined with older homes and leafless trees","Jill Evans via Pexels"),
+ "families": ("door-families.jpg","A two-storey brick house among winter shrubs on a snowy day","Ozge Alpaslan via Pexels"),
+ "operators": ("door-operators.jpg","A historic brick house behind a small wooden fence and front garden in Toronto","Jhonatan C Cely via Pexels"),
+ "door": ("door-operators.jpg","A historic brick house behind a small wooden fence and front garden in Toronto","Jhonatan C Cely via Pexels"),
+}
+def _img(file, alt, w, h, eager=False):
+    load = ' fetchpriority="high"' if eager else ' loading="lazy"'
+    return f'<img class="ph" src="img/{file}" alt="{alt}" width="{w}" height="{h}" style="aspect-ratio:{w}/{h}"{load}>'
+def _typo(big, small, w, h):
+    return f'<div class="typocover" style="aspect-ratio:{w}/{h}" role="img" aria-label="{small}"><span class="tb">{big}</span><span class="ts">{small}</span></div>'
+
+def houses_svg(w=1200,h=420,img="hero",**kw):
+    f,a,c = PHOTO[img]
+    return _img(f,a,w,h,eager=True)
 
 def scene(kind,w=1200,h=675):
-    u,bg=_bg(kind,w,h); a,b,c,d,e=PAL[kind]
-    vert=h>w*1.15; sq=abs(h-w)<w*.2
-    pw=w*(.78 if vert or sq else .66); ph=h*(.62 if vert else .74 if sq else .76)
-    x=(w-pw)/2; y=(h-ph)/2-(h*.04 if vert else 0); pad=pw*.07
-    fs=max(15,min(25,pw*.035))
-    if kind=="desk":
-        body=_panel(u,x,y,pw,ph)
-        body+=_txt(x+pad,y+pad+fs*.4,"MONTH-END",fs,"#17131f",850,2)
-        body+=f'<rect x="{x+pw-pad-92}" y="{y+pad-16}" width="92" height="34" rx="17" fill="{c}" opacity=".13"/>'+_txt(x+pw-pad-46,y+pad+6,"BLANK",fs*.78,c,850,1.8,"middle")
-        body+=f'<line x1="{x+pad}" y1="{y+pad+30}" x2="{x+pw-pad}" y2="{y+pad+30}" stroke="#e2dfee"/>'
-        rows=["Assembly","Missing or late","Duplicates","Chasing hours"]
-        for i,t in enumerate(rows):
-            ry=y+pad+62+i*(ph-pad*2-70)/4
-            body+=_check(x+pad+16,ry+14,15,c if i<3 else "#d6d2e2")
-            body+=_txt(x+pad+48,ry+20,t,fs*1.02,"#24222b",700,.2)
-            body+=_bar(x+pw*.58,ry+8,pw*.30-(i%3)*pw*.055,10,"#d9d5e7")
-        # calendar strip
-        cy=y+ph-pad-8
-        for i in range(7):
-            cx=x+pad+i*(pw-pad*2)/7
-            body+=f'<rect x="{cx}" y="{cy-34}" width="{(pw-pad*2)/7-8}" height="36" rx="9" fill="{"#17131f" if i==4 else "#efedf6"}"/>'
-            body+=f'<circle cx="{cx+((pw-pad*2)/7-8)/2}" cy="{cy-16}" r="4.5" fill="{"#fbbf24" if i==4 else "#b9b3cb"}"/>'
-    elif kind=="binder":
-        layers=[("LAW","#17131f"),("FUNDER","#7c3aed"),("POLICY","#db2777"),("HABIT","#e5e0ef")]
-        body=""
-        lh=ph*.68; lw=pw*.72
-        for i,(t,col) in enumerate(layers):
-            lx=x+i*pw*.085; ly=y+ph*.04+i*ph*.098
-            body+=f'<rect x="{lx+7}" y="{ly+15}" width="{lw}" height="{lh}" rx="22" fill="#05030d" opacity=".38" filter="url(#b{u})"/>'
-            body+=f'<rect x="{lx}" y="{ly}" width="{lw}" height="{lh}" rx="22" fill="#ffffff"/>'
-            body+=f'<path d="M{lx} {ly+22} a22 22 0 0 1 22-22 h{lw-44} a22 22 0 0 1 22 22 v{ph*.10} h-{lw} Z" fill="{col}"/>'
-            body+=_txt(lx+26,ly+ph*.068,t,fs,"#8d84a8" if col=="#e5e0ef" else "#ffffff",850,2.4)
-            if i==3:
-                for j in range(4):
-                    ry=ly+ph*.24+j*ph*.13
-                    body+=_bar(lx+28,ry,lw*.62-(j%2)*lw*.16,11,"#d9d5e7")
-                    body+=f'<circle cx="{lx+lw-42}" cy="{ry+5}" r="9" fill="none" stroke="#c9c5d6" stroke-width="3"/>'
-    elif kind=="clock":
-        body=_panel(u,x,y,pw,ph)
-        cx=x+pw*.30; cy=y+ph*.46; r=min(pw*.20,ph*.30)
-        body+=f'<circle cx="{cx}" cy="{cy}" r="{r+16}" fill="{c}" opacity=".10"/><circle cx="{cx}" cy="{cy}" r="{r}" fill="#ffffff" stroke="#17131f" stroke-width="7"/>'
-        import math
-        for i in range(12):
-            ang=i*math.pi/6
-            body+=f'<circle cx="{cx+math.cos(ang)*r*.82}" cy="{cy+math.sin(ang)*r*.82}" r="{5 if i%3==0 else 3}" fill="#17131f"/>'
-        body+=f'<path d="M{cx} {cy} V{cy-r*.58} M{cx} {cy} l{r*.42} {r*.24}" stroke="#17131f" stroke-width="9" stroke-linecap="round"/><circle cx="{cx}" cy="{cy}" r="10" fill="{c}"/>'
-        for i,(t,s2) in enumerate([("LEVEL 1","within 1 hour"),("LEVEL 2","as soon as possible, ≤ 24 hours")]):
-            ry=y+ph*.26+i*ph*.34; rx=x+pw*.55
-            body+=f'<rect x="{rx}" y="{ry-16}" width="{pw*.37}" height="{ph*.24}" rx="16" fill="#f0eef7"/>'
-            body+=f'<rect x="{rx}" y="{ry-16}" width="7" height="{ph*.24}" rx="3.5" fill="{c if i==0 else "#f59e0b"}"/>'
-            body+=_txt(rx+24,ry+16,t,fs,"#17131f",850,1.8)
-            body+=_txt(rx+24,ry+46,s2,fs*.82,"#65636e",650,.1)
-        body+=_txt(x+pad,y+ph-pad+6,"GENERAL TERMS · CHECK THE CURRENT GUIDANCE",fs*.72,"#6d6a76",800,1.6)
-    elif kind=="phone":
-        ph2=h*(.80 if vert else .88); pw2=min(w*.42,ph2*.50); x2=w/2-pw2/2-(w*.07 if not vert and not sq else 0); y2=(h-ph2)/2
-        body=f'<rect x="{x2+8}" y="{y2+18}" width="{pw2}" height="{ph2}" rx="46" fill="#05030d" opacity=".5" filter="url(#b{u})"/>'
-        body+=f'<rect x="{x2}" y="{y2}" width="{pw2}" height="{ph2}" rx="46" fill="#100d18"/><rect x="{x2+10}" y="{y2+10}" width="{pw2-20}" height="{ph2-20}" rx="38" fill="#f4f2f8"/>'
-        body+=f'<rect x="{x2+pw2*.36}" y="{y2+22}" width="{pw2*.28}" height="18" rx="9" fill="#100d18"/>'
-        body+=_txt(x2+28,y2+82,"Feed",max(18,pw2*.075),"#17131f",850,.2)
-        for i,col in enumerate(["#7c3aed","#0d9488","#db2777"]):
-            ry=y2+104+i*(ph2-170)/3
-            body+=f'<rect x="{x2+22}" y="{ry}" width="{pw2-44}" height="{(ph2-190)/3}" rx="18" fill="#ffffff"/>'
-            body+=f'<circle cx="{x2+54}" cy="{ry+34}" r="17" fill="{col}"/>'
-            body+=_bar(x2+84,ry+22,pw2*.42,10,"#33313c")+_bar(x2+84,ry+42,pw2*.30,8,"#c9c5d6")
-            body+=_bar(x2+38,ry+74,pw2-110,9,"#ddd9e8")+_bar(x2+38,ry+94,pw2-150,9,"#e7e4f0")
-        if not vert and not sq:
-            bx=x2+pw2+36; by=y2+ph2*.24
-            body+=_panel(u,bx,by,w*.26,ph2*.34,22)
-            body+=_txt(bx+26,by+44,"SPACES",fs*.85,"#6d6a76",850,2)
-            for i,col in enumerate(["#7c3aed","#0d9488","#db2777","#2563eb"]):
-                ry=by+72+i*ph2*.065
-                body+=f'<rect x="{bx+26}" y="{ry-16}" width="34" height="34" rx="10" fill="{col}"/>'+_bar(bx+76,ry-4,w*.13-(i%2)*26,10,"#c9c5d6")
-    elif kind=="table":
-        body=_panel(u,x,y,pw,ph)
-        sx=x+pad*.7; sy=y+pad*.7; sw=pw*.62; sh=ph-pad*1.4
-        body+=f'<rect x="{sx}" y="{sy}" width="{sw}" height="{sh}" rx="18" fill="#0b1226"/>'
-        body+=f'<rect x="{sx+20}" y="{sy+18}" width="118" height="32" rx="16" fill="#e02323"/>'+_txt(sx+79,sy+39,"SESSION",14,"#ffffff",850,2,"middle")
-        body+=f'<circle cx="{sx+sw/2}" cy="{sy+sh/2}" r="{min(sw,sh)*.14}" fill="#ffffff"/>'
-        body+=f'<path d="M{sx+sw/2-10} {sy+sh/2-16} v32 l26-16 Z" fill="#17131f"/>'
-        body+=_txt(sx+22,sy+sh-24,"WORKING SESSION · BLANK MATERIAL",fs*.72,"#c7d2fe",800,1.4)
-        ax=x+pw*.72
-        body+=_txt(ax,y+pad+8,"AGENDA",fs*.85,"#6d6a76",850,2)
-        for i,t in enumerate(["Teach","Compare","Close"]):
-            ry=y+pad+46+i*ph*.20
-            body+=_check(ax+14,ry+12,13,c if i==0 else "#d6d2e2")
-            body+=_txt(ax+40,ry+18,t,fs,"#24222b",750,.2)
-    else:  # door / screening
-        body=_panel(u,x,y,pw,ph)
-        cx=x+pw*.27; cy=y+ph*.46; r=min(pw*.16,ph*.26)
-        body+=f'<circle cx="{cx}" cy="{cy}" r="{r+18}" fill="{c}" opacity=".12"/><circle cx="{cx}" cy="{cy}" r="{r}" fill="#17131f"/>'
-        body+=_glyph("shield",cx,cy,r/22,"#fbbf24",1.8)
-        body+=_txt(x+pw*.48,y+pad+10,"SCREENED",fs,"#17131f",850,2)
-        for i,t in enumerate(["Ontario","Adult services","1–15 homes","Operating now"]):
-            ry=y+pad+48+i*(ph-pad*2-56)/4
-            body+=_check(x+pw*.48+14,ry+12,13,"#0d9488")
-            body+=_txt(x+pw*.48+42,ry+18,t,fs*1.02,"#24222b",700,.2)
-    return f'<svg viewBox="0 0 {w} {h}" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustrative community interface artwork, no real home, person or record">{bg}{body}</svg>'
+    if kind=="clock":
+        return _typo("1 hr · 24 hrs","Serious Occurrence clocks, in general terms",w,h)
+    f,a,c = PHOTO.get(kind, PHOTO["desk"])
+    return _img(f,a,w,h)
 
 THUMBS={"month-end":("desk",),"qam":("binder",),"inspection":("door",),"people":("table",),"money":("phone",),"paper":("phone",),"announce":("table",),"start":("door",)}
-def gthumb(kind): return f'<span class="gthumb">{scene(kind,300,300)}</span>'
+def gthumb(kind): return ""  # V6: thumbnails removed — lists are text rows
 
 SPACES=[
  ("month-end","Month-end &amp; logs","desk","Close routines, chase lists, shift-end writing, and where a missing entry first becomes visible."),
@@ -233,25 +166,39 @@ NAV=[("operators.html","Feed","home","vio","feed"),("watch.html","Watch","video"
 # spaces. The preview switcher in the top strip is for judging the preview;
 # a real member holds one private door only.
 def fam_scene(label, kind="desk", w=1200, h=675, steps=()):
-    """Family interface artwork: a guidance panel, never a person or home."""
-    u,bg=_bg(kind,w,h); a,b,c,d,e=PAL[kind]
-    vert=h>w*1.15; sq=abs(h-w)<w*.2
-    pw=w*(.80 if vert or sq else .68); ph=h*(.60 if vert else .76)
-    x=(w-pw)/2; y=(h-ph)/2-(h*.05 if vert else 0); pad=min(pw*.075,ph*.11)
-    fs=max(13,min(26,pw*.038,ph*.078))
-    body=_panel(u,x,y,pw,ph)
-    body+=f'<circle cx="{x+pad+17}" cy="{y+pad+8}" r="17" fill="{c}"/>'+_glyph("compass",x+pad+17,y+pad+8,1.35,"#ffffff",2.0)
-    body+=_txt(x+pad+48,y+pad+16,label.upper()[:26],fs*.92,"#17131f",850,1.6)
-    body+=f'<line x1="{x+pad}" y1="{y+pad+42}" x2="{x+pw-pad}" y2="{y+pad+42}" stroke="#e2dfee"/>'
-    rows=list(steps) or ["The official door","What to gather","Questions to ask","What happens next"]
-    for i,t in enumerate(rows[:4]):
-        ry=y+pad+74+i*(ph-pad*2-80)/4
-        body+=f'<circle cx="{x+pad+16}" cy="{ry+13}" r="15" fill="{c if i==0 else "#efedf6"}"/>'
-        body+=_txt(x+pad+16,ry+19,str(i+1),fs*.85,"#ffffff" if i==0 else "#8d84a8",850,0,"middle")
-        if i<3: body+=f'<line x1="{x+pad+16}" y1="{ry+30}" x2="{x+pad+16}" y2="{ry+(ph-pad*2-80)/4-4}" stroke="#d9d5e7" stroke-width="3" stroke-linecap="round"/>'
-        body+=_txt(x+pad+48,ry+20,t,fs*1.0,"#24222b",700,.2)
-    return f'<svg viewBox="0 0 {w} {h}" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustrative guidance interface artwork, no real person, home or record">{bg}{body}</svg>'
-def fthumb(label,kind): return f'<span class="gthumb">{fam_scene(label,kind,300,300)}</span>'
+    """V6: real photography matched on the label (ordered substring rules, most
+    specific first); typographic cover where no honest photo fits."""
+    lab = label.strip().lower()
+    if "rights" in lab:
+        return _typo("Know the floor","Rights, complaints, and where to go next",w,h)
+    for sub, f, a in FAM_KEYS:
+        if sub in lab:
+            return _img(f, a, w, h)
+    if kind == "clock":
+        return _typo("In order","First things first, in plain language",w,h)
+    f, a, c = PHOTO.get(kind, PHOTO["desk"])
+    return _img(f, a, w, h)
+
+# Ordered: first substring match on the lowercased label wins.
+FAM_KEYS = [
+ ("passport", "guide-odsp.jpg", "Hands managing paperwork in close view, folders and forms on a desk"),
+ ("odsp", "guide-passport.jpg", "A desk with files, a calculator and a small plant, seen from above"),
+ ("start here", "guide-start-here.jpg", "A Toronto residential street lined with older homes and leafless trees"),
+ ("families", "door-families.jpg", "A two-storey brick house among winter shrubs on a snowy day"),
+ ("finding", "guide-finding-home.jpg", "A red-brick Victorian-style house framed by greenery under a blue sky"),
+ ("transition", "guide-transition.jpg", "A neighbourhood path leading toward houses after rainfall in Toronto"),
+ ("turning", "guide-transition.jpg", "A neighbourhood path leading toward houses after rainfall in Toronto"),
+ ("caregiver", "guide-caregiver.jpg", "White hydrangeas in the front garden of a classic Toronto house"),
+ ("care", "guide-caregiver.jpg", "White hydrangeas in the front garden of a classic Toronto house"),
+ ("checklist", "tools-folders.jpg", "Colourful folders and a pen arranged on a wooden table"),
+ ("local", "directory-toronto.jpg", "A red streetcar passing Victorian-style buildings in Toronto"),
+ ("stories", "services-box.jpg", "Hands arranging papers and notebooks into a box"),
+ ("q&a", "door-operators.jpg", "A historic brick house behind a small wooden fence and front garden in Toronto"),
+ ("funding", "guide-passport.jpg", "Files, a calculator and a plant on a neatly arranged desk"),
+ ("guidance", "hero-toronto-street.jpg", "A leafy Toronto residential street of classic brick houses in fall colour"),
+ ("home", "guide-finding-home.jpg", "A red-brick Victorian-style house framed by greenery under a blue sky"),
+]
+def fthumb(label,kind): return ""  # V6: thumbnails removed — lists are text rows
 
 GUIDES=[
  ("guide-start-here.html","01-start-here-developmental-services-dso.md","Start here: finding developmental services in Ontario","DSO is the door — eligibility, the three proofs, the assessor meetings, and what applying does and does not promise.","Start here","desk",("DSO is the door","Three kinds of proof","Assessor meetings","Stay in touch")),
@@ -351,7 +298,7 @@ def rail(door="operator"):
         </aside>'''
     return f'''<aside class="rail">
     <section class="rsec"><h4>Coming up <a href="events.html">Calendar</a></h4>
-      <a class="lrow" href="events.html"><span class="datebox"><span>DATE</span><b>—</b></span>
+      <a class="lrow" href="events.html"><span class="datebox"><span>DATE</span><b>TBC</b></span>
       <span><b>Month-End Without the Chase</b><small>Live working session · 45 min · date set when the founding cohort confirms</small></span></a>
       <p style="font-size:12.5px;color:var(--mut)">No session has run yet, so no attendance is claimed.</p></section>
     <section class="rsec"><h4>Getting started</h4><ul class="check">
@@ -434,7 +381,7 @@ def page(title, active, main, with_rail=True, door="operator",
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title} — {NAME} (preview)</title><meta name="description" content="{desc}">
 <meta name="robots" content="noindex"><meta name="theme-color" content="#17131f"><link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="style.css"></head><body>
-<div class="pstrip"><b>Preview · V5</b> &nbsp;Not launched · name not cleared · nothing can be posted, submitted or bought · examples are labelled<br><span class="pswitch">Preview switcher (real members hold one door): {sw}</span></div>
+<div class="pstrip"><b>Preview · V6</b> &nbsp;Not launched · name not cleared · nothing can be posted, submitted or bought · examples are labelled<br><span class="pswitch">Preview switcher (real members hold one door): {sw}</span></div>
 <header class="top"><div class="topin">
  <a class="logo" href="index.html"><span class="mark"><i>{ic("home")}</i></span>
  <span><span class="nm">{NAME}</span><br><span class="sb">{sb}</span></span></a>
@@ -476,7 +423,8 @@ document.querySelectorAll('[data-preview-form]').forEach(f=>{{
   if(err)err.hidden=true;
   const data={{}};new FormData(f).forEach((v,k)=>{{data[k]=v}});data.saved_at=new Date().toISOString();
   try{{localStorage.setItem('osl-preview-'+f.dataset.previewForm,JSON.stringify(data))}}catch(_){{}}
-  if(conf){{conf.hidden=false;conf.innerHTML='<h3>Saved on this device — preview only</h3><p>This form works as a preview: your answers were saved only in this browser (localStorage). Nothing was transmitted, no account was created, and applications open for real at launch.</p><p style="margin-top:10px"><button type="button" class="btn grey" data-export>Download a copy of my preview application</button></p>';
+  const EP=window.OSL_FORM_ENDPOINT||'';if(EP){{fetch(EP,{{method:'POST',body:new FormData(f)}}).then(r=>{{if(r.ok&&conf){{conf.querySelector('h3').textContent='Received — thank you';conf.querySelector('p').textContent='Your application was sent. Applications are reviewed in batches, and a human replies.'}}}}).catch(()=>{{}});}}
+  if(conf){{conf.hidden=false;conf.innerHTML='<h3>{CONF_H}</h3><p>{CONF_P}</p><p style="margin-top:10px"><button type="button" class="btn grey" data-export>Download a copy of my preview application</button></p>';
    const b=conf.querySelector('[data-export]');if(b)b.addEventListener('click',()=>{{const blob=new Blob([JSON.stringify(data,null,2)],{{type:'application/json'}});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='ontario-supported-living-preview-application.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}});}}
   if(conf)conf.scrollIntoView({{behavior:'smooth',block:'center'}});}});}});
 </script>{swreg}</body></html>'''
@@ -500,14 +448,95 @@ def phead(av,cls,who,meta,tags=""):
     <span><span class="who">{who} {tags}</span><span class="meta">{meta}</span></span>
     <span class="more">{ic("dots")}</span></div></div>'''
 
+# ---- V6 launch SEO layer (from production pack launch-drafts/seo-layer.md) ----
+# page -> (title, meta description, og:type, json-ld kind)
+SEO = {
+ "index.html": ("Ontario Supported Living — One Community for Ontario Families and Small Group-Home Operators","A free Ontario community with two private doors: plain-language guides and peer support for families of adults with developmental disabilities, and a screened room for operators running 1–15 homes.","website","org"),
+ "guidance.html": ("Family Guidance for Developmental Services in Ontario — Ontario Supported Living","Seven free, plain-language guides for Ontario families: DSO applications, Passport funding, ODSP, finding a group home, complaints, turning 18, and caregiver support. Checked against official sources.","website","guides"),
+ "guide-start-here.html": ("How to Apply for DSO in Ontario: Eligibility, the 3 Proofs, and What Happens Next — Ontario Supported Living","Applying to Developmental Services Ontario, step by step: who is eligible, the three proofs you need, what the assessor meetings involve, and a checklist to use before you call.","article","article"),
+ "guide-passport.html": ("Passport Funding in Ontario: $5,665–$45,604, What It Pays For, and How Claims Work — Ontario Supported Living","Ontario's Passport program in plain language: current amounts, what Passport can pay for, how claiming actually works, and the deadlines that make families lose money.","article","article"),
+ "guide-odsp.html": ("ODSP Asset Limits and Basics for Ontario Families ($40,000 / $50,000, Explained Plainly) — Ontario Supported Living","ODSP for families, without the legal language: asset limits, exempt assets, how ODSP fits with DSO and Passport, and when to apply. General information, not legal advice.","article","article"),
+ "guide-finding-home.html": ("Finding a Group Home in Ontario: How Homes Are Offered, and the Questions to Ask on a Visit — Ontario Supported Living","There is no public list of Ontario group homes. Here is how homes are actually offered through DSO, what housing navigators do, and a visit scorecard for judging a home in person.","article","article"),
+ "guide-rights.html": ("How to Complain About a Group Home in Ontario: Agency, Ministry, ReportON — Which Door for Which Problem — Ontario Supported Living","Something wrong at a group home? Which door fits which problem: the agency's own process, Serious Occurrences, ReportON (1-800-575-2222), the ministry, and 911 — and what to write down first.","article","article"),
+ "guide-transition.html": ("Turning 18 in Ontario with a Developmental Disability: The 16-to-18 Timeline — Ontario Supported Living","DSO at 16, ODSP at 17½, Passport at 18 — one dated timeline for the move from children's to adult services in Ontario, plus planning as parents age.","article","article"),
+ "guide-caregiver.html": ("Caregiver Burnout in Ontario: Respite Routes for Families of Adults with Developmental Disabilities — Ontario Supported Living","For the person doing the caring: signs of burnout, funded respite routes in Ontario (Passport, agency respite, 211), and where to get support before you break.","article","article"),
+ "checklists.html": ("Checklists and Glossary for Ontario Developmental Services — Ontario Supported Living","Printable checklists (first month, DSO application, home visit) and a plain-language glossary of the terms Ontario families and operators actually meet.","website","terms"),
+ "directory.html": ("Local Resources for Developmental Services in Ontario — Ontario Supported Living","The real doors, in one place: DSO offices, 211, Ontario Health atHome, the Caregiver Helpline, and the Ombudsman — verified contacts, no listings for sale.","website","none"),
+ "help.html": ("Help and Crisis Routes in Ontario — Ontario Supported Living","Need help now: 911, 988, 811, 211, ReportON and caregiver routes for Ontario developmental-services families. This community is not monitored around the clock and cannot send help.","website","none"),
+ "privacy.html": ("Privacy Policy — Ontario Supported Living","What this community collects (application fields only), why, where it is held, how long unapproved applications are kept, and how to ask for your information or its deletion.","website","none"),
+ "terms.html": ("Terms and Community Rules — Ontario Supported Living","The rules both doors run on: screening, pre-approval, no client or resident information ever, one private door per person, and how moderation works.","website","none"),
+ "join.html": ("Join Ontario Supported Living — Choose Your Door: Families, or Operators","Two doors, one community. Families join for guidance and peer support; operators running 1–15 Ontario homes apply for the screened operator room. One private door per person.","website","none"),
+ "family-join.html": ("Join the Family Door — Ontario Supported Living","Apply for the family door: guidance, peer support, and plain-language answers for Ontario families of adults with developmental disabilities. Light screening; nothing is asked about your loved one.","website","none"),
+ "operator-join.html": ("Request a Seat — Operators of 1–15 Ontario Homes — Ontario Supported Living","A screened, private room for small Ontario operators: QAM paperwork, Serious Occurrence clocks, month-end logs, inspection readiness. Founding cohort of 25 verified operators.","website","none"),
+ "education.html": ("Learn: Lessons for Small Ontario Group-Home Operators — Ontario Supported Living","Short, practical lessons for operators of small Ontario homes: month-end close, QAM and daily logs, Serious Occurrence clocks — written from the paperwork as it actually works.","website","lessons"),
+ "article-month-end.html": ("Month-End Close for Ontario Group Homes: A Checklist for Logs, MARs, SO Reconciliation and Sign-Off — Ontario Supported Living","A month-end you can time, count and fix: the close routine for daily logs, MARs, plan reviews, Serious Occurrence reconciliation, and finance sign-off in a small Ontario home.","article","article"),
+ "article-qam-log.html": ("QAM and Regulation 299/10 in Ontario: What Inspectors Check, and the Daily Log Habits That Build the Evidence — Ontario Supported Living","Four layers sit on every form you use — regulation, funder, policy, habit — and only one is the law. How daily log discipline builds QAM evidence all year.","article","article"),
+ "article-clocks.html": ("Serious Occurrence Reporting in Ontario: The 1-Hour and 24-Hour Clocks, and Who Calls Whom — Ontario Supported Living","Level 1 within one hour, Level 2 within twenty-four: the Serious Occurrence clocks in general terms, the category triggers, and a call order for the middle of the night.","article","article"),
+ "resources.html": ("Files and Blank Tools for Ontario Group-Home Operators — Ontario Supported Living","Free blank tools, built for public download: month-end chase list, law–funder–policy clock map, training expiry tracker, inspection readiness checklist, documentation self-check. Blank by design — no real records, ever.","website","tools"),
+ "services.html": ("Operator Services: Documentation Health Check and Diagnostic — Ontario Supported Living","Free first: a Documentation Health Check for founding operators. Then, when priced and opened by the host, a one-home diagnostic — gap list, clock map, fix order. Nothing is sold to families.","website","none"),
+}
+PUBLIC_PAGES = set(SEO)
+
+def _ld(name, title, desc, url):
+    import json as _json
+    kind = SEO[name][3]
+    if kind == "none": return ""
+    if kind == "org":
+        d = {"@context":"https://schema.org","@type":"Organization","name":NAME,"url":CANON_BASE+"/",
+             "description":desc,"areaServed":"Ontario, Canada"}
+    elif kind == "article":
+        d = {"@context":"https://schema.org","@type":"Article",
+             "headline":title.replace(" — Ontario Supported Living",""),
+             "url":url,"inLanguage":"en-CA",
+             "isPartOf":{"@type":"WebSite","name":NAME,"url":CANON_BASE+"/"},
+             "about":"Developmental services in Ontario"}
+    elif kind == "terms":
+        md = (BASE/"content"/"08-checklists-and-glossary.md").read_text()
+        terms = [t.strip() for t in re.findall(r"^- \*\*(.+?)\*\*", md, re.M)]
+        d = {"@context":"https://schema.org","@type":"DefinedTermSet","name":"Ontario developmental services glossary",
+             "hasDefinedTerm":[{"@type":"DefinedTerm","name":t} for t in terms]}
+    else:
+        items = {"guides": [(g[2], CANON_BASE+"/"+g[0][:-5]) for g in GUIDES],
+                 "lessons": [(a[1], CANON_BASE+"/"+a[0][:-5]) for a in ARTICLES],
+                 "tools": [("Month-end chase list", CANON_BASE+"/resources"),
+                           ("Law–funder–policy clock map", CANON_BASE+"/resources"),
+                           ("Training expiry tracker", CANON_BASE+"/resources"),
+                           ("Inspection readiness checklist", CANON_BASE+"/resources"),
+                           ("Documentation self-check", CANON_BASE+"/resources")]}[kind]
+        d = {"@context":"https://schema.org","@type":"ItemList",
+             "itemListElement":[{"@type":"ListItem","position":i+1,"name":n,"url":u} for i,(n,u) in enumerate(items)]}
+    return _json.dumps(d, ensure_ascii=False)
+
+def launch_transform(name, content):
+    if name in PUBLIC_PAGES:
+        title, desc, ogt, _k = SEO[name]
+        content = re.sub(r"<title>.*?</title>", "<title>"+title+"</title>", content, count=1)
+        content = re.sub(r'<meta name="description" content="[^"]*">', '<meta name="description" content="'+desc+'">', content, count=1)
+        content = content.replace('<meta name="robots" content="noindex">', '', 1)
+        content = re.sub(r'<div class="pstrip">.*?</div>\s*', '', content, count=1, flags=re.S)
+        url = CANON_BASE + ("/" if name == "index.html" else "/" + name[:-5])
+        head = (f'<link rel="canonical" href="{url}">'
+                f'<meta property="og:title" content="{title}"><meta property="og:description" content="{desc}">'
+                f'<meta property="og:type" content="{ogt}"><meta property="og:url" content="{url}">')
+        ld = _ld(name, title, desc, url)
+        if ld: head += f'<script type="application/ld+json">{ld}</script>'
+        content = content.replace('</head>', head + '</head>', 1)
+        content = content.replace("Preview only — not launched. “Ontario Supported Living” is a preview name; clearance is outstanding. Nothing here collects real applications yet.",
+                                  "Ontario Supported Living — a free Ontario community for families and screened operators. Applications are reviewed by a human, in batches.")
+    else:
+        content = re.sub(r"<title>(.*?) — Ontario Supported Living \(preview\)</title>", r"<title>\1 — Ontario Supported Living</title>", content, count=1)
+    content = content.replace('</body>', f'<script>window.OSL_FORM_ENDPOINT="{FORM_ENDPOINT}";</script></body>', 1)
+    return content
+
 def write(name, content):
-    (SITE/name).write_text(content); print(name, len(content))
+    if LAUNCH: content = launch_transform(name, content)
+    (OUT/name).write_text(content); print(name, len(content))
 
 # ---------------- FEED ----------------
 stories_data=[("Start here","door","operator-start.html",1),("Month-end","desk","space-month-end.html",1),
  ("QAM & policy","binder","spaces.html#qam",1),("Watch","phone","watch.html",1),
  ("Live session","table","events.html",0),("Files","clock","resources.html",0),("Learn","binder","education.html",0)]
-stories="".join(f'''<a class="story" href="{h}"><span class="ring {"" if on else "plain"}"><span>{scene(k,240,240)}</span></span><small>{t}</small></a>''' for t,k,h,on in stories_data)
+stories="".join(f'''<a class="story" href="{h}"><span class="ring {"" if on else "plain"}"><span>{t[:1]}</span></span><small>{t}</small></a>''' for t,k,h,on in stories_data)
 
 reels_data=[("Time one home, together","Written explainer · read it now","desk"),
  ("Whose rule is it, really?","Written explainer · read it now","binder"),
@@ -524,11 +553,11 @@ def reel_rail():
 
 index_main=f'''
 <section class="surface ghead">
- <div class="cover">{houses_svg()}<span class="covtag">Illustration · no real home shown</span></div>
+ <div class="cover">{houses_svg(img="operators")}<span class="covtag">Photograph: Jhonatan C Cely via Pexels · illustrative — not a member home</span></div>
  <div class="body">
   <h1>Operators</h1>
   <p class="gmeta">{ic("lock","sm")} <b>Private door</b> · Screened members only · Ontario · Adult developmental services · 1–15 homes · Families cannot see this</p>
-  <p class="desc">Small homes, shared know-how. A free community for operators running supported group-living or intensive-support homes — peer help, short teaching, blank tools and a monthly live working session. Optional paid operator help is clearly labelled, client information never goes in here, and nothing is ever sold to families.</p>
+  <p class="desc">A free community for operators running supported group-living or intensive-support homes — peer help, short teaching, blank tools and a monthly live working session. Optional paid operator help is clearly labelled, client information never goes in here, and nothing is ever sold to families.</p>
   <p class="gmeta" style="margin-top:10px"><span class="tag teal">Free</span><span class="tag vio">Opens at 25 verified founding people</span><span class="tag">No members yet</span></p>
   <div class="gacts"><a class="btn" href="operator-join.html">{ic("plus","sm")} Request a seat</a>
   <a class="btn grey" href="education.html">{ic("book","sm")} Start learning</a>
@@ -537,7 +566,6 @@ index_main=f'''
  </div>
 </section>
 
-<div class="stories" aria-label="Updates">{stories}</div>
 
 <div class="feed">
  <section class="surface composer">
@@ -661,7 +689,7 @@ write("spaces.html", page("Spaces","spaces", sheet(
  <p class="note"><b>Not monitored around the clock.</b> A forum is never an emergency line or a reporting channel. Anything suggesting abuse, neglect, imminent harm or a reportable occurrence gets the fixed escalate-now response, and nobody investigates in public. <a href="help.html" style="color:var(--vio-d);font-weight:750">Help routes</a></p>''')))
 
 write("space-month-end.html", page("Month-end & logs","spaces", f'''
-<section class="surface ghead"><div class="cover" style="height:150px">{scene("desk",1200,400)}<span class="covtag">Illustration</span></div>
+<section class="surface ghead"><div class="cover" style="height:150px">{scene("desk",1200,400)}<span class="covtag">Photograph via Pexels · illustrative</span></div>
  <div class="body"><p class="crumb"><a href="spaces.html">Spaces</a> › Month-end &amp; logs</p>
  <h1>Month-end &amp; logs</h1>
  <p class="gmeta">{ic("lock","sm")} <b>Private space</b> · Systems, counts and hours only · Post approval on</p>
@@ -774,7 +802,7 @@ for h,t,d,c,r,k in ARTICLES:
  <div class="phead" style="margin-top:16px"><span class="av dark">H</span>
  <span><span class="who">Host <span class="tag amber">Draft · host preview &amp; fact check pending</span></span>
  <span class="meta">Ontario · Adult developmental services · {r} · General information · Sources below</span></span></div></div>
- <div class="media" style="margin:0">{scene(k)}<span class="covtag" style="position:absolute;right:12px;bottom:12px;background:rgba(10,8,18,.72);color:#fff;font-size:11px;font-weight:700;padding:5px 10px;border-radius:7px">Illustrative artwork · no real home, person or record</span></div>
+ <div class="media" style="margin:0">{scene(k)}<span class="covtag" style="position:absolute;right:12px;bottom:12px;background:rgba(10,8,18,.72);color:#fff;font-size:11px;font-weight:700;padding:5px 10px;border-radius:7px">Illustrative cover · no real home, person or record</span></div>
  <div class="prose">{body}</div>
  {actions()}
  <div class="comments"><div class="write"><span class="av grey sm">You</span><span class="box">Discuss this lesson… (screened members, at launch)</span></div></div>
@@ -789,7 +817,7 @@ for wk in weeks:
     for d in wk:
         cells+= '<span class="d"></span>' if d==0 else (f'<span class="d today"><i>{d}</i></span>' if d==15 else f'<span class="d">{d}</span>')
 write("events.html", page("Events & live","events", f'''
-<section class="surface ghead"><div class="cover" style="height:170px">{scene("table",1200,440)}<span class="covtag">Illustration · no real home or person</span></div>
+<section class="surface ghead"><div class="cover" style="height:170px">{scene("table",1200,440)}<span class="covtag">Photograph via Pexels · illustrative — not a member home or person</span></div>
  <div class="body"><p class="gmeta"><span class="tag coral">Live working session</span><span class="tag teal">Founding session</span></p>
  <h1>Month-End Without the Chase</h1>
  <p class="desc" style="margin-top:7px">A 45-minute working session each month: brief teaching, operators comparing systems, a short close. The first date is set when the founding cohort confirms — that is the designed state, not a missing detail. Blank material and fictional examples only — nothing on screen from a real home.</p>
@@ -902,9 +930,9 @@ write("services.html", page("Services","services", sheet(
   "No personal health information into consumer AI"])}''')))
 
 write("operator-join.html", page("Request a seat","feed", f'''
-<section class="surface ghead"><div class="cover" style="height:140px">{houses_svg(1200,380)}<span class="covtag">Illustration</span></div>
+<section class="surface ghead"><div class="cover" style="height:140px">{houses_svg(1200,380,img="joinop")}<span class="covtag">Photograph: Scott Webb via Pexels · illustrative</span></div>
  <div class="body" style="padding-bottom:18px"><h1>Request a seat</h1>
- <p class="desc" style="margin-top:7px">Small room, real operators. Screening exists so the room stays one rulebook — Ontario adult developmental services, 1–15 homes, operating now. One private door per person: operator access makes you ineligible for the private family spaces.</p>
+ <p class="desc" style="margin-top:7px">Screening exists so the room stays one rulebook — Ontario adult developmental services, 1–15 homes, operating now. One private door per person: operator access makes you ineligible for the private family spaces.</p>
  <div class="progress"><i style="width:33%"></i></div>
  <p class="gmeta"><b>Step 1 of 3</b> · Screening &nbsp;→&nbsp; House rules &nbsp;→&nbsp; Host review</p></div></section>
 <section class="surface sheet" style="margin-top:14px">
@@ -1069,7 +1097,7 @@ for idx,(h,src,t,d,cat,k,steps) in enumerate(GUIDES):
  <div class="phead" style="margin-top:16px"><span class="av dark">H</span>
  <span><span class="who">Host <span class="tag teal">Checked 2026-12-20</span></span>
  <span class="meta">Ontario · Adult developmental services · General information · Official sources re-checked 2026-12-20, printed in the guide</span></span></div></div>
- <div class="media" style="margin:0">{fam_scene(cat,k,steps=steps)}<span class="covtag" style="position:absolute;right:12px;bottom:12px;background:rgba(10,8,18,.72);color:#fff;font-size:11px;font-weight:700;padding:5px 10px;border-radius:7px">Illustrative artwork · no real person, home or record</span></div>
+ <div class="media" style="margin:0">{fam_scene(t,k,steps=steps)}<span class="covtag" style="position:absolute;right:12px;bottom:12px;background:rgba(10,8,18,.72);color:#fff;font-size:11px;font-weight:700;padding:5px 10px;border-radius:7px">Illustrative cover · no real person, home or record</span></div>
  <div class="prose">{body}</div>
  <div class="pad" style="padding:0 22px 18px">{crisis_block(compact=True)}</div>
 </article>
@@ -1088,7 +1116,7 @@ write("checklists.html", page("Checklists & glossary","checklists", f'''
 <section class="surface sheet" style="margin-top:14px"><p class="sectlabel">The guides behind these lists</p>{guide_rows()}</section>''', door="public"))
 
 write("guidance.html", page("Family guidance","guidance", f'''
-<section class="surface ghead"><div class="cover" style="height:150px">{fam_scene("Guidance","desk",1200,400,steps=("DSO is the door","Funding, plainly","Choosing a home","Your rights"))}<span class="covtag">Illustration · no real person or home</span></div>
+<section class="surface ghead"><div class="cover" style="height:150px">{fam_scene("Guidance","desk",1200,400,steps=("DSO is the door","Funding, plainly","Choosing a home","Your rights"))}<span class="covtag">Photograph via Pexels · illustrative — not a member home</span></div>
  <div class="body" style="padding-bottom:16px"><h1>Family guidance</h1>
  <p class="desc" style="margin-top:7px">The go-to, in order, for people in Ontario supporting an adult loved one with a developmental disability. Official sources named, limits printed in the guide, nothing sold. General information only — programs decide eligibility, and amounts and rules change, so check the official page before acting.</p>
  <div style="display:flex;gap:10px;align-items:center;background:#efeff3;border-radius:99px;padding:4px 8px 4px 18px;margin-top:16px">{ic("search")}
@@ -1166,7 +1194,7 @@ write("directory.html", page("Local resources","directory", f'''
 def door_panel(kind):
     if kind=="family":
         return f'''<section class="surface ghead doorpanel">
- <div class="cover" style="height:132px">{fam_scene("Families","binder",1200,380,steps=("Start here","Ask safely","Finding a home","Caregiver support"))}<span class="covtag">Illustration</span></div>
+ <div class="cover" style="height:132px">{fam_scene("Caregivers","binder",1200,380,steps=("Start here","Ask safely","Finding a home","Caregiver support"))}<span class="covtag">Photograph via Pexels · illustrative</span></div>
  <div class="body" style="padding-bottom:18px">
   <p class="gmeta">{ic("lock","sm")} <b>Private door</b> · Free · Reviewed before anything appears</p>
   <h2 class="doortitle">I'm here for a loved one</h2>
@@ -1177,7 +1205,7 @@ def door_panel(kind):
   <div class="gacts"><a class="btn" href="families.html">Look inside the family door</a><a class="btn grey" href="family-join.html">How joining works</a></div>
  </div></section>'''
     return f'''<section class="surface ghead doorpanel">
- <div class="cover" style="height:132px">{scene("desk",1200,380)}<span class="covtag">Illustration</span></div>
+ <div class="cover" style="height:132px">{scene("desk",1200,380)}<span class="covtag">Photograph via Pexels · illustrative</span></div>
  <div class="body" style="padding-bottom:18px">
   <p class="gmeta">{ic("lock","sm")} <b>Private door</b> · Free · Screened · 1–15 homes, operating now</p>
   <h2 class="doortitle">I run homes</h2>
@@ -1188,7 +1216,7 @@ def door_panel(kind):
   <div class="gacts"><a class="btn" href="operators.html">Look inside the operator door</a><a class="btn grey" href="operator-join.html">Request a seat</a></div>
  </div></section>'''
 
-fam_stories="".join(f'''<a class="story" href="{h}"><span class="ring {"" if on else "plain"}"><span>{fam_scene(lab,k,240,240)}</span></span><small>{t}</small></a>'''
+fam_stories="".join(f'''<a class="story" href="{h}"><span class="ring {"" if on else "plain"}"><span>{t[:1]}</span></span><small>{t}</small></a>'''
   for t,lab,k,h,on in [("Start here","Start","desk","guide-start-here.html",1),("Passport","Funding","clock","guide-passport.html",1),
    ("Finding a home","Home","door","guide-finding-home.html",1),("Rights","Rights","table","guide-rights.html",1),
    ("Turning 18","18","phone","guide-transition.html",0),("Caregivers","Care","binder","guide-caregiver.html",0),
@@ -1206,18 +1234,18 @@ def fam_reel_rail(href="family-watch.html"):
     <div class="reels">{r}</div>
     <p style="font-size:12.5px;color:var(--mut);padding:2px 2px 0">These topics are published as written guides you can read now. No video has been filmed and none is claimed — the artwork is illustrative cover art only.</p></section>'''
 
-write("index.html", page("One community, two doors","feed", f'''
+write("index.html", page("Ontario families and small group-home operators, one community","feed", f'''
 <section class="surface ghead">
- <div class="cover">{houses_svg()}<span class="covtag">Illustration · no real home shown</span></div>
+ <div class="cover">{houses_svg()}<span class="covtag">Photograph: Irina Yankovaya via Pexels · illustrative — not a member home</span></div>
  <div class="body" style="padding-bottom:18px">
-  <h1>One community. Two doors.</h1>
+  <h1>A community for Ontario families and small group-home operators</h1>
   <p class="gmeta"><b>Ontario</b> · Adult developmental services · Families &amp; loved ones · Screened operators</p>
   <p class="desc">Small homes, shared know-how — and a real home for the families who love the people in them. Guidance is public and free. The community itself is private, and the doors are permission walls, not labels: one private door per person, everything member-written reviewed before it appears, and only host announcements and occasional screened events are shared.</p>
   <p class="gmeta" style="margin-top:10px"><span class="tag teal">Free</span><span class="tag vio">In formation — no members yet</span><span class="tag">Never an emergency line</span></p>
+  <div class="btnrow" style="margin-top:14px"><a class="btn" href="family-join.html">I&rsquo;m a family member — join the family door</a><a class="btn grey" href="operator-join.html">I run a home — request a seat</a></div>
   <nav class="tabs"><a class="on" href="index.html">Choose a door</a><a href="guidance.html">Family guidance</a><a href="checklists.html">Checklists</a><a href="directory.html">Local resources</a><a href="help.html">Help now</a><a href="join.html">Join</a></nav>
  </div>
 </section>
-<div class="stories" aria-label="Guidance updates">{fam_stories}</div>
 <div class="feed">
  {door_panel("family")}
  {door_panel("operator")}
@@ -1273,7 +1301,7 @@ FAM_TABS='<nav class="tabs"><a class="{a}" href="families.html">Feed</a><a href=
 
 write("families.html", page("Families & Loved Ones","feed", f'''
 <section class="surface ghead">
- <div class="cover">{houses_svg()}<span class="covtag">Illustration · no real home shown</span></div>
+ <div class="cover">{houses_svg(img="families")}<span class="covtag">Photograph: Ozge Alpaslan via Pexels · illustrative — not a member home</span></div>
  <div class="body">
   <h1>Families &amp; Loved Ones</h1>
   <p class="gmeta">{ic("lock","sm")} <b>Private door</b> · Ontario · Adult developmental services · Operators cannot see this</p>
@@ -1285,7 +1313,6 @@ write("families.html", page("Families & Loved Ones","feed", f'''
   {FAM_TABS.format(a="on")}
  </div>
 </section>
-<div class="stories" aria-label="Updates">{fam_stories}</div>
 <div class="feed">
  {fam_composer()}
  <article class="surface post">
@@ -1344,7 +1371,7 @@ write("families.html", page("Families & Loved Ones","feed", f'''
 def fam_space(file,title,kind,label,desc,rules,links,empty_title,empty_text,extra="",composer=True,active="spaces"):
     linkrows="".join(f'<a class="row" href="{h}">{fthumb(lab,k)}<span class="grow"><b class="t">{t}</b><p>{d}</p></span><span class="chev">{ic("chev")}</span></a>' for h,t,d,lab,k in links)
     write(file, page(title.replace("&amp;","&"),active, f'''
-<section class="surface ghead"><div class="cover" style="height:150px">{fam_scene(label,kind,1200,400)}<span class="covtag">Illustration</span></div>
+<section class="surface ghead"><div class="cover" style="height:150px">{fam_scene(label,kind,1200,400)}<span class="covtag">Photograph via Pexels · illustrative</span></div>
  <div class="body"><p class="crumb"><a href="family-spaces.html">Spaces</a> › {title}</p>
  <h1>{title}</h1>
  <p class="gmeta">{ic("lock","sm")} <b>Private · family door only</b> · Reviewed before anything appears · No identifying detail</p>
@@ -1499,7 +1526,7 @@ announcements("operator-announcements.html","operator","events.html#shared")
 
 # operator start here (the ninth operator space, explicit in V4)
 write("operator-start.html", page("Operator Start Here","spaces", f'''
-<section class="surface ghead"><div class="cover" style="height:150px">{scene("door",1200,400)}<span class="covtag">Illustration</span></div>
+<section class="surface ghead"><div class="cover" style="height:150px">{scene("door",1200,400)}<span class="covtag">Photograph via Pexels · illustrative</span></div>
  <div class="body"><p class="crumb"><a href="spaces.html">Spaces</a> › Operator Start Here</p>
  <h1>Operator Start Here</h1>
  <p class="gmeta">{ic("lock","sm")} <b>Private · operator door only</b> · Screened · Post approval on</p>
@@ -1538,7 +1565,7 @@ write("family-services.html", page("Services","services", sheet(
  <div class="row"><span class="grow"><p style="font-size:14px;color:#33313c">The host's disclosed interest is paid <b>operator</b> services, sold on operator value inside the operator door and on this website — never in family or shared spaces. The documentation diagnostic is not sellable today and CareDocs is gated and can hold no client records. If families ever had reason to suspect this door exists to feed operators, both doors would deserve to die.</p></span></div>'''), door="family"))
 
 write("family-join.html", page("Join the family door","join", f'''
-<section class="surface ghead"><div class="cover" style="height:140px">{houses_svg(1200,380)}<span class="covtag">Illustration</span></div>
+<section class="surface ghead"><div class="cover" style="height:140px">{houses_svg(1200,380,img="joinfam")}<span class="covtag">Photograph: Jill Evans via Pexels · illustrative</span></div>
  <div class="body" style="padding-bottom:18px"><h1>Join the family door</h1>
  <p class="desc" style="margin-top:7px">Light, humane screening. We ask who you are in general terms — never your loved one's name, diagnosis, address, funding status or story. Collecting less is the safety feature.</p>
  <div class="progress"><i style="width:33%"></i></div>
@@ -1686,3 +1713,16 @@ write("terms.html", _legal("Terms &amp; Community Rules",
 print("legal pages added")
 
 print("done")
+
+# ================= V6 launch finalisation =================
+if LAUNCH:
+    import shutil as _sh
+    for _a in ["style.css", "manifest.webmanifest", "sw.js", "icon-192.png", "icon-512.png"]:
+        _sh.copy2(SITE/_a, OUT/_a)
+    for _d in ["downloads", "img", "fonts"]:
+        _sh.copytree(SITE/_d, OUT/_d, dirs_exist_ok=True)
+    (OUT/"_headers").write_text("/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: no-referrer\n")
+    _pack = BASE.parent.parent/"goals"/"managed-care-documentation-service-for-group-homes"/"files"/"production-traffic-pack-2026-12-21"/"launch-drafts"
+    (OUT/"robots.txt").write_text((_pack/"robots.txt").read_text())
+    (OUT/"sitemap.xml").write_text((_pack/"sitemap.xml").read_text())
+    print("launch finalisation: assets copied, _headers/robots/sitemap written")

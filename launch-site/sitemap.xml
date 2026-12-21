@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Ontario Supported Living — LAUNCH sitemap (DRAFT, prepared Dec 21, 2026 — NOT live).
+     Only indexable public pages. No member-door URL belongs in this file.
+     PLACEHOLDER host: replace https://ontario-supported-living-preview.pages.dev
+     with the custom domain at launch, and set <lastmod> to the launch date. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://ontario-supported-living-preview.pages.dev/</loc></url>
+  <url><loc>https://ontario-supported-living-preview.pages.dev/guidance</loc></url>
+  <url><loc>https://ontario-supported-living-preview.pages.dev/guide-start-here</loc></url>
+  <url><loc>https://ontario-supported-living-preview.pages.dev/guide-passport</loc></url>
+  <url><loc>https://ontario-supported-living-preview.pages.dev/guide-odsp</loc></url>
+  <url><loc>https://ontario-supported-living-preview.pages.dev/guide-finding-home</loc></url>
+  <url><loc>https://ontario-supported-living-preview.pages.dev/guide-rights</loc></url>
+  <url><loc>https://ontario-supported-living-preview.pages.dev/guide-transition</loc></url>
+  <url><loc>https://ontario-supported-living-preview.pages.dev/guide-caregiver</loc></url>
+  <url><loc>https://ontario-supported-living-preview.pages.dev/checklists</loc></url>
+  <url><loc>https://ontario-supported-living-preview.pages.dev/directory</loc></url>
+  <url><loc>https://ontario-supported-living-preview.pages.dev/help</loc></url>
+  <url><loc>https://ontario-supported-living-preview.pages.dev/privacy</loc></url>
+  <url><loc>https://ontario-supported-living-preview.pages.dev/terms</loc></url>
+  <url><loc>https://ontario-supported-living-preview.pages.dev/join</loc></url>
+  <url><loc>https://ontario-supported-living-preview.pages.dev/family-join</loc></url>
+  <url><loc>https://ontario-supported-living-preview.pages.dev/operator-join</loc></url>
+  <url><loc>https://ontario-supported-living-preview.pages.dev/education</loc></url>
+  <url><loc>https://ontario-supported-living-preview.pages.dev/article-month-end</loc></url>
+  <url><loc>https://ontario-supported-living-preview.pages.dev/article-qam-log</loc></url>
+  <url><loc>https://ontario-supported-living-preview.pages.dev/article-clocks</loc></url>
+  <url><loc>https://ontario-supported-living-preview.pages.dev/resources</loc></url>
+  <url><loc>https://ontario-supported-living-preview.pages.dev/services</loc></url>
+</urlset>
