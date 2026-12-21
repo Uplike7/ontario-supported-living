@@ -33,3 +33,12 @@ site/style.css (warm ink #2b2521, paper #f7f1e8, terracotta #99482f), strip
 reads "Preview · V7". Preview redeployed and verified live (200, noindex
 intact). Launch build rebuilt locally only, NOT deployed. Full report:
 ~/workspace/goals/managed-care-documentation-service-for-group-homes/files/better-design-v7-2026-12-21/REPORT.md
+
+V8 (2026-12-21, commit 14232e0): full Better Design-directed overhaul via the
+hosted connection — Interior design system (bezel #efeeea, ink #1b1b19,
+Geist + Georgia display tier, nested radii, three-material panels/wells).
+Public pages leave the app shell (15 public / 36 app). Terracotta fills
+326 → 0. Strip reads "Preview · V8". Preview redeployed and verified live
+(200, noindex + robots intact). Launch build rebuilt locally only, NOT
+deployed. Independent benchmark audit 8.1/10, no preview blockers. Full
+report: ~/workspace/goals/managed-care-documentation-service-for-group-homes/files/better-design-v8-2026-12-21/REPORT-RERUN.md
