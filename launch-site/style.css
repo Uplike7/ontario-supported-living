@@ -608,3 +608,20 @@ button.fchip:hover{background:#f1f1ee}button.fchip.on:hover{background:#3a3633}
  .wrow .wth{width:100%;height:158px}
  .reel{width:218px}
 }
+
+/* V15 — micro-tell cleanup (panel survivors from V14).
+   1) The black typo cover read as a video title card. It now gets the
+      editorial treatment its sibling pages got in V13/V14: the recessed
+      well material, ink serif numerals, ruled edges — a ledger card,
+      not a title card. Same words, same facts, print-friendly.
+   2) Tab bars on small screens wrapped mid-word with no scroll cue and
+      read as overflow bugs. They now wrap cleanly, like the door heads
+      already did.
+   3) The operator desk head's action buttons share rows evenly on
+      mobile instead of stranding the last button on its own row. */
+.typocover{background:var(--well);color:var(--ink);border-top:1px solid var(--line2);border-bottom:1px solid var(--line2)}
+.typocover .ts{color:var(--ink2)}
+@media(max-width:760px){
+ .tabs{flex-wrap:wrap;overflow-x:visible;height:auto}
+ .deskhead .gacts .btn{flex:1 1 auto}
+}

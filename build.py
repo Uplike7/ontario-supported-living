@@ -256,13 +256,17 @@ AGING_GUIDES=[
  ("guide-respite-seniors.html","13-respite-and-breaks-caring-for-a-senior.md","Respite and breaks when you care for a senior in Ontario","Planned, regular relief is part of the care plan. Respite and adult day programs, the Caregiver Helpline, peer support, and the tax credit that recognises the caring.","Caregivers","binder",("Breaks are care","Start small","Write the routine","File your taxes")),
  ("guide-home-safety.html","14-making-a-home-safer.md","Making a home safer for aging in place in Ontario","Most falls that put a senior in hospital happen at home, and most falls are preventable. Room by room, the body side of the work, and the Ontario programs that help pay for the bigger changes.","Home safety","home",("Bathroom first","Light and rails","Stronger legs","Apply before work")),
  ("guide-caregiver-90-days.html","15-caregiver-first-90-days.md","A caregiver's first 90 days in Ontario","Nobody plans to become a caregiver. The load-bearing things, in order: one assessment, one helpline, the work and money questions, the paperwork conversation, and the first break — booked.","Caregivers","binder",("Assess first","Helpline saved","Work and money","Book the break")),
+ ("guide-leaving-hospital.html","16-leaving-hospital.md","Leaving hospital in Ontario: discharge, home care, and what happens next","Discharge planning, the atHome coordinator in hospital, what alternate level of care (ALC) means, convalescent and short-stay options, and what official sources say about charges and refusing a bed offer.","Hospital & discharge","phone",("Plan in writing","Home First","Short stays exist","Know the charges"),"2026-12-22"),
+ ("guide-retirement-vs-ltc.html","17-retirement-home-vs-long-term-care.md","Retirement home or long-term care in Ontario: how they actually differ","Different laws, different regulators, different money: RHRA-licensed rental housing with care you buy, versus funded 24-hour nursing care you reach only through Ontario Health atHome.","Choosing care","door",("Different laws","Different money","Apply differently","Check the licence"),"2026-12-22"),
 ]
 def aging_guide_rows(cat_attr=False):
     r=""
-    for n,(h,src,t,d,cat,k,steps) in enumerate(AGING_GUIDES,1):
+    for n,g in enumerate(AGING_GUIDES,1):
+        h,src,t,d,cat,k,steps = g[:7]
+        chk = g[7] if len(g)>7 else "2026-12-21"
         a=find_attr(t,d,cat) if cat_attr else ""
         r+=f'''<a class="row"{a} href="{h}">{fthumb(cat,k)}<span class="grow"><b class="t">{n}. {t}</b><p>{d}</p>
-        <p class="rowmeta"><span class="cat">{cat}</span><span>Free · public</span><span class="srcnote">Checked 2026-12-21 · official sources</span></p></span>
+        <p class="rowmeta"><span class="cat">{cat}</span><span>Free · public</span><span class="srcnote">Checked {chk} · official sources</span></p></span>
         <span class="chev">{ic("chev")}</span></a>'''
     return r
 FAM_SPACES=[
@@ -285,6 +289,22 @@ def crisis_block(compact=False):
     rows="".join(f'<p><b>{t}:</b> {d}</p>' for t,d in (CRISIS_ROWS[:3] if compact else CRISIS_ROWS))
     return f'''<div class="crisis"><p class="ct">{ic("shield","sm")} Need help right now?</p>{rows}
     <p class="cf">This community is not monitored around the clock and cannot send help. <a href="help.html"><b>All help &amp; crisis routes</b></a></p></div>'''
+
+# V15 French phase 1: the crisis block in French. Service names are the
+# OFFICIAL French names, read on the services' own French pages on
+# 2026-12-22 (register, V15 section): Santé à domicile Ontario (not
+# "Santé Ontario à domicile"), 9-8-8 : Ligne d'aide en cas de crise de
+# suicide, Santé811, ligne d'aide aux personnes aidantes de l'Ontario.
+CRISIS_ROWS_FR=[("Danger immédiat","Composez le 9-1-1."),
+ ("Vous pensez au suicide, ou vous vous inquiétez pour quelqu'un","Appelez ou textez le 9-8-8 — la Ligne d'aide en cas de crise de suicide du Canada, 24 heures sur 24, 7 jours sur 7, en français et en anglais."),
+ ("Conseils de santé, sans urgence","Santé811 — composez le 8-1-1, 24 heures sur 24."),
+ ("Services communautaires et sociaux près de chez vous","Composez le 2-1-1."),
+ ("Santé à domicile Ontario","1-833-515-1234."),
+ ("Ligne d'aide aux personnes aidantes de l'Ontario","1-833-416-2273, 24 heures sur 24 — information et orientation; ce n'est ni une ligne de crise ni une ligne de soutien psychologique.")]
+def crisis_block_fr(compact=False):
+    rows="".join(f'<p><b>{t} :</b> {d}</p>' for t,d in (CRISIS_ROWS_FR[:3] if compact else CRISIS_ROWS_FR))
+    return f'''<div class="crisis"><p class="ct">{ic("shield","sm")} Besoin d'aide dès maintenant ?</p>{rows}
+    <p class="cf">Cette communauté n'est pas surveillée jour et nuit et ne peut envoyer d'aide. <a href="fr-help.html"><b>Toutes les ressources d'aide et de crise</b></a></p></div>'''
 
 DOOR_NAV={
  "public":[("index.html","Home","home","vio","feed"),("guidance.html","Family guidance","book","pink","guidance"),
@@ -391,6 +411,19 @@ MENUS={
   ("housing-finder.html","Housing &amp; respite finder","pinloc","teal","finder","Finder structure — no listings yet"),
   ("referrals.html","Referrals policy","shield","teal","referrals","Relevant, disclosed, consent first — or not at all"),
   ("join.html","Join — choose a door","plus","vio","join","Families, or operators. One door")],
+ # V15 French phase 1: the public menu in French for the two French pages.
+ # Labels are translated; destinations stay the English pages except the two
+ # French twins (fr-aging, fr-help), and the rows say so where it matters.
+ "public-fr":[("guidance.html","Guidance pour les familles","book","pink","guidance","Sept guides gratuits, sources officielles (en anglais)"),
+  ("fr-aging.html","Vieillir chez soi et aînés","home","teal","aging","Rester chez soi, répit, aidants naturels"),
+  ("navigator.html","Navigateur des programmes et du financement","compass","blue","navigator","Programmes ontariens et fédéraux, liens officiels (en anglais)"),
+  ("checklists.html","Listes de contrôle et glossaire","file","blue","checklists","Premier mois, DSO, Passeport, visites (en anglais)"),
+  ("directory.html","Ressources locales","pinloc","teal","directory","Structure seulement — aucune inscription pour l'instant"),
+  ("fr-help.html","Aide et ressources d'urgence","shield","coral","help","9-1-1 · 9-8-8 · 8-1-1 · 2-1-1"),
+  ("jobs.html","Emplois de préposés aux services de soutien","brief","amber","jobs","Structure du tableau — aucune offre pour l'instant"),
+  ("housing-finder.html","Recherche de logement et de répit","pinloc","teal","finder","Structure seulement — aucune inscription pour l'instant"),
+  ("referrals.html","Politique de références","shield","teal","referrals","Pertinent, divulgué, consentement d'abord — sinon rien"),
+  ("join.html","Se joindre — choisir une porte","plus","vio","join","Familles ou exploitants. Une seule porte")],
  "family":[("guidance.html","Guidance","book","pink","guidance","Seven guides, official sources"),
   ("checklists.html","Checklists &amp; glossary","file","blue","checklists","Blank, printable order"),
   ("family-events.html","Events &amp; live Q&amp;A","cal","amber","events","Date set with the founding group"),
@@ -418,14 +451,29 @@ MENUS={
   ("operator-join.html","Request a seat","plus","vio","join","Working preview form — saves on this device only")]}
 
 def page(title, active, main, with_rail=True, door="operator", rail_crisis=True,
-         desc="One Ontario community: families and loved ones, screened operators running 1–15 homes, and a public entry point for aging in place, seniors and their caregivers."):
+         desc="One Ontario community: families and loved ones, screened operators running 1–15 homes, and a public entry point for aging in place, seniors and their caregivers.",
+         lang="en", twin=None):
     sb,search_href,search_txt,bell_href,cta_href,cta_txt = DOOR_META[door]
+    # V15: French phase 1 — chrome strings for the two French public pages
+    # (fr-help.html, fr-aging.html). Only the visible chrome is translated;
+    # program names inside the content follow the official French wording.
+    FR = (lang=="fr")
+    if FR and door=="public":
+        sb = "Ontario · Vieillir chez soi, aînés et aidants naturels"
+        search_txt = "Rechercher dans les guides…"
+        bell_href = "fr-help.html"
+        cta_txt = "Se joindre"
     topnav="".join(f'<a class="{"on" if k==active else ""}" href="{h}" aria-label="{t}">{ic(i)}</a>' for h,t,i,k in TOPNAV[door])
     if door=="family":
         bn_items=[("families.html","Feed","home","feed"),("family-watch.html","Lessons","book","watch")]
         bn_center=f'<a class="create" href="family-ask.html" aria-label="Ask for guidance"><i>{ic("plus")}</i>Ask</a>'
         bn_4=f'<a class="{"on" if active=="spaces" else ""}" href="family-spaces.html">{ic("users")}Spaces</a>'
         prof="family-profile.html"
+    elif door=="public" and FR:
+        bn_items=[("index.html","Accueil","home","feed"),("guidance.html","Guides","book","guidance")]
+        bn_center=f'<a class="create" href="join.html" aria-label="Se joindre — choisir une porte"><i>{ic("plus")}</i>Se joindre</a>'
+        bn_4=f'<a class="{"on" if active=="directory" else ""}" href="directory.html">{ic("pinloc")}Local</a>'
+        prof="join.html"
     elif door=="public":
         bn_items=[("index.html","Home","home","feed"),("guidance.html","Guides","book","guidance")]
         bn_center=f'<a class="create" href="join.html" aria-label="Join — choose a door"><i>{ic("plus")}</i>Join</a>'
@@ -439,35 +487,48 @@ def page(title, active, main, with_rail=True, door="operator", rail_crisis=True,
     bn="".join(f'<a class="{"on" if k==active else ""}" href="{h}">{ic(i)}{t}</a>' for h,t,i,k in bn_items)
     bn+=bn_center+bn_4
     bn+=f'<button type="button" id="menu-btn" class="{"on" if active not in ("feed","watch","spaces","guidance","directory") else ""}" aria-expanded="false" aria-controls="mobile-menu">{ic("menu")}Menu</button>'
-    menu_rows="".join(f'<a class="mrow {"on" if k==active else ""}" href="{h}"><span class="nic {c}">{ic(i)}</span><span>{t}<small>{d}</small></span>{ic("chev","sm")}</a>' for h,t,i,c,k,d in MENUS[door])
+    menu_src = MENUS["public-fr"] if (FR and door=="public") else MENUS[door]
+    menu_rows="".join(f'<a class="mrow {"on" if k==active else ""}" href="{h}"><span class="nic {c}">{ic(i)}</span><span>{t}<small>{d}</small></span>{ic("chev","sm")}</a>' for h,t,i,c,k,d in menu_src)
     mobile_menu=f'''<div class="msheet" id="mobile-menu" hidden><div class="mback" data-close></div>
-     <section class="mpanel" aria-label="All sections in this door"><div class="mhead"><b>Menu</b><button type="button" class="iconbtn" data-close aria-label="Close menu">✕</button></div>
-     {menu_rows}<p class="mfoot">Preview only. This menu shows this door only — the other private door is never listed here.</p></section></div>'''
+     <section class="mpanel" aria-label="{"Toutes les sections de cette porte" if FR else "All sections in this door"}"><div class="mhead"><b>Menu</b><button type="button" class="iconbtn" data-close aria-label="{"Fermer le menu" if FR else "Close menu"}">✕</button></div>
+     {menu_rows}<p class="mfoot">{"Aperçu seulement. Ce menu ne montre que cette porte — l'autre porte privée n'y figure jamais." if FR else "Preview only. This menu shows this door only — the other private door is never listed here."}</p></section></div>'''
     sw=" · ".join(f'<a class="{"on" if door==k else ""}" href="{h}">{t}</a>' for k,h,t in
         [("public","index.html","Public"),("family","families.html","Families"),("operator","operators.html","Operators")])
     swreg=('<script>if("serviceWorker" in navigator&&location.protocol.indexOf("http")==0){navigator.serviceWorker.register("sw.js").catch(function(){})}</script>' if door=="public" else "")
-    sitefoot=f'''<footer class="sitefoot"><nav aria-label="Site"><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms &amp; Community Rules</a><a href="help.html">Help &amp; crisis routes</a><a href="referrals.html">Referrals policy</a><a href="join.html">Join</a></nav><p>Preview only — not launched. “{NAME}” is a preview name; clearance is outstanding. Nothing here collects real applications yet.</p></footer>'''
+    langline=""
+    if twin:
+        langline=(f'<br><span class="plang">Langue : <a href="{twin}">English</a> · <b>Français</b></span>' if FR else
+                  f'<br><span class="plang">Language: <b>English</b> · <a href="{twin}">Français</a></span>')
+    if FR:
+        strip=f'''<div class="pstrip"><b>Aperçu · V15</b> &nbsp;Pas encore lancé · nom non approuvé · rien n'a été publié ni acheté<span class="psx"> · les exemples sont identifiés</span><br><span class="pswitch">Aperçu — changer de porte : {sw}</span>{langline}</div>'''
+        sitefoot=f'''<footer class="sitefoot"><nav aria-label="Site"><a href="privacy.html">Confidentialité</a><a href="terms.html">Conditions et règles</a><a href="fr-help.html">Aide et ressources d'urgence</a><a href="referrals.html">Politique de références</a><a href="join.html">Se joindre</a></nav><p>Aperçu seulement — pas encore lancé. « {NAME} » est un nom provisoire; les approbations sont en cours. Ce site ne recueille encore aucune demande réelle. La plupart des pages sont en anglais pour l'instant.</p></footer>'''
+    else:
+        strip=f'''<div class="pstrip"><b>Preview · V15</b> &nbsp;Not launched · name not cleared · nothing posted or bought yet<span class="psx"> · examples are labelled</span><br><span class="pswitch">Preview switcher: {sw}</span>{langline}</div>'''
+        sitefoot=f'''<footer class="sitefoot"><nav aria-label="Site"><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms &amp; Community Rules</a><a href="help.html">Help &amp; crisis routes</a><a href="referrals.html">Referrals policy</a><a href="join.html">Join</a></nav><p>Preview only — not launched. “{NAME}” is a preview name; clearance is outstanding. Nothing here collects real applications yet.</p></footer>'''
     if door=="public":
         body_shell=f'<div class="pubwrap"><main class="pmain" id="main">{main}</main></div>'
     else:
         body_shell=f'<div class="shell">{sidebar(active,door)}<main class="main" id="main">{main}</main>{rail(door, crisis=rail_crisis) if with_rail else ""}</div>'
-    helpstrip=(f'<div class="helpstrip">{ic("shield","sm")}<span><b>Need help now?</b> Immediate danger <b>9-1-1</b> · Suicide crisis <b>9-8-8</b> · <a href="help.html">All help routes</a></span></div>'
+    if FR:
+        helpstrip=f'<div class="helpstrip">{ic("shield","sm")}<span><b>Besoin d\'aide dès maintenant ?</b> Danger immédiat <b>9-1-1</b> · Crise suicidaire <b>9-8-8</b> · <a href="fr-help.html">Toutes les ressources d\'aide</a></span></div>'
+    else:
+        helpstrip=(f'<div class="helpstrip">{ic("shield","sm")}<span><b>Need help now?</b> Immediate danger <b>9-1-1</b> · Suicide crisis <b>9-8-8</b> · <a href="help.html">All help routes</a></span></div>'
                if door!="operator" else
                f'<div class="helpstrip">{ic("shield","sm")}<span>Never an emergency line or a reporting channel, and not monitored around the clock. <a href="help.html">Help &amp; reporting routes</a></span></div>')
-    return f'''<!doctype html><html lang="en-CA"><head><meta charset="utf-8">
+    return f'''<!doctype html><html lang="{"fr-CA" if FR else "en-CA"}"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{title} — {NAME} (preview)</title><meta name="description" content="{desc}">
+<title>{title} — {NAME} ({"aperçu" if FR else "preview"})</title><meta name="description" content="{desc}">
 <meta name="robots" content="noindex"><meta name="theme-color" content="#1b1b19"><link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="style.css"></head><body>
-<a class="skip" href="#main">Skip to main content</a>
-<div class="pstrip"><b>Preview · V14</b> &nbsp;Not launched · name not cleared · nothing posted or bought yet<span class="psx"> · examples are labelled</span><br><span class="pswitch">Preview switcher: {sw}</span></div>
+<a class="skip" href="#main">{"Aller au contenu principal" if FR else "Skip to main content"}</a>
+{strip}
 <header class="top"><div class="topin">
  <a class="logo" href="index.html"><span class="mark"><i>{ic("home")}</i></span>
  <span><span class="nm">{NAME}</span><br><span class="sb">{sb}</span></span></a>
  <a class="searchbar" href="{search_href}">{ic("search","sm")} {search_txt}</a>
  <nav class="topnav" aria-label="Primary">{topnav}</nav>
- <div class="topacts"><a class="iconbtn" href="{bell_href}" aria-label="{"Help and crisis routes" if door=="public" else "Notifications"}">{ic("shield" if door=="public" else "bell")}</a>
+ <div class="topacts"><a class="iconbtn" href="{bell_href}" aria-label="{"Aide et ressources d'urgence" if FR else ("Help and crisis routes" if door=="public" else "Notifications")}">{ic("shield" if door=="public" else "bell")}</a>
  <a class="btn" href="{cta_href}">{cta_txt}</a>
- <a class="av grey" href="{prof}" aria-label="Your profile preview">You</a></div>
+ <a class="av grey" href="{prof}" aria-label="{"Aperçu de votre profil" if FR else "Your profile preview"}">You</a></div>
 </div>{helpstrip}</header>
 {body_shell}{sitefoot}
 <nav class="bottomnav" aria-label="Mobile">{bn}</nav>{mobile_menu}
@@ -572,12 +633,17 @@ SEO = {
  "guide-respite-seniors.html": ("Respite and Breaks When You Care for a Senior in Ontario — Ontario Supported Living","Planned, regular relief is part of the care plan: Ontario Health atHome respite, adult day programs, the Ontario Caregiver Helpline, peer support, and the Canada Caregiver Credit.","article","article"),
  "guide-home-safety.html": ("Making a Home Safer for Aging in Place in Ontario: Falls, Grab Bars, ADP and Home Modifications — Ontario Supported Living","Most falls that put a senior in hospital happen at home, and most falls are preventable. A room-by-room safety pass, the body side of the work, and the Ontario programs that help pay: ADP, the Home and Vehicle Modification Program, and the federal Home Accessibility Tax Credit.","article","article"),
  "guide-caregiver-90-days.html": ("A Caregiver's First 90 Days in Ontario: Assessment, Helpline, EI Caregiving Benefits, Powers of Attorney — Ontario Supported Living","The load-bearing things, in order, for someone who has just become a caregiver in Ontario: the atHome assessment, the Caregiver Helpline, EI caregiving benefits, the Canada Caregiver Credit, powers of attorney, and booking the first break.","article","article"),
+ "guide-leaving-hospital.html": ("Leaving Hospital in Ontario: Discharge Planning, ALC, Convalescent Care and the $400 Fee — Ontario Supported Living","How hospital discharge works in Ontario: the atHome coordinator, Home First, what alternate level of care means, convalescent and short-stay options, the chronic care co-payment, the $400-a-day fee after a discharge order, and the bed-offer rules in hospital versus at home.","article","article"),
+ "guide-retirement-vs-ltc.html": ("Retirement Home vs Long-Term Care in Ontario: RHRA, Costs, Eligibility and How to Apply — Ontario Supported Living","The most confused decision in Ontario senior care, from official sources: retirement homes are private rental housing regulated by the RHRA with no government funding and no eligibility criteria; long-term care is funded 24-hour nursing care reached only through Ontario Health atHome, with capped accommodation charges.","article","article"),
  "region-toronto.html": ("Toronto — Local Seniors & Caregiver Resources — Ontario Supported Living","Toronto's official doors for seniors and caregivers: Ontario Health atHome (Toronto), the Toronto Seniors Helpline, Wheel-Trans, 211 Toronto, the Toronto healthline and Seniors Active Living Centres.","none","none"),
  "region-ottawa.html": ("Ottawa — Local Seniors & Caregiver Resources — Ontario Supported Living","Ottawa's official doors for seniors and caregivers: Ontario Health atHome (Ottawa), the City's older-adults hub and property tax deferrals, Para Transpo, 211 and the Champlain healthline.","none","none"),
  "region-hamilton-niagara.html": ("Hamilton–Niagara — Local Seniors & Caregiver Resources — Ontario Supported Living","Hamilton and Niagara's official doors for seniors and caregivers: Ontario Health atHome (Hamilton Niagara Haldimand Brant), Hamilton's 55+ services, DARTS, Niagara Region seniors and specialized transit, and the HNHB healthline.","none","none"),
  "region-waterloo-wellington.html": ("Waterloo–Wellington — Local Seniors & Caregiver Resources — Ontario Supported Living","Waterloo Region and Wellington County's official doors for seniors and caregivers: Ontario Health atHome (Waterloo Wellington), MobilityPLUS, the Kitchener tax deferral, Guelph and Wellington transit, and the WW healthline.","none","none"),
  "region-london-middlesex.html": ("London–Middlesex — Local Seniors & Caregiver Resources — Ontario Supported Living","London and Middlesex County's official doors for seniors and caregivers: Ontario Health atHome (South West), the City's older-adult services and Dearness Home, specialized transit, London's property-tax rules, and the Southwest healthline.","none","none"),
  "region-york-durham-peel.html": ("York–Durham–Peel — Local Seniors & Caregiver Resources — Ontario Supported Living","York, Durham and Peel's official doors for seniors and caregivers: three Ontario Health atHome branches, YRT Paratransit, DRT Specialized, TransHelp, Whitby's 55+ Recreation Centre, and Brampton's free 65+ recreation membership.","none","none"),
+ "region-northern-ontario.html": ("Northern Ontario — Sudbury & Algoma — Local Seniors & Caregiver Resources — Ontario Supported Living","Northern Ontario's official doors for seniors and caregivers: Ontario Health atHome North East, 211 North, GOVA Plus and Sault Ste. Marie Parabus, the Northern Health Travel Grant, and French-language services across the North East.","none","none"),
+ "region-thunder-bay-northwest.html": ("Thunder Bay & the Northwest — Local Seniors & Caregiver Resources — Ontario Supported Living","Thunder Bay and the Northwest's official doors for seniors and caregivers: Ontario Health atHome North West, 211 North, Lift+ paratransit, the Thunder Bay 55 Plus Centre, and the Northern Health Travel Grant.","none","none"),
+ "region-eastern-ontario.html": ("Eastern Ontario — Kingston & Leeds–Grenville — Local Seniors & Caregiver Resources — Ontario Supported Living","Eastern Ontario's official doors for seniors and caregivers: Ontario Health atHome South East, 211 Eastern Region, Kingston Access Bus, Brockville Para Transit, Kingston's older adult services and the Seniors Association Kingston Region.","none","none"),
  "jobs.html": ("Support Worker Jobs in Ontario — Ontario Supported Living","A careful job board for support work in Ontario: clear roles, regions and hours, safeguarding duties printed for both sides. No listings yet — founding employers first; the board never certifies a worker.","website","none"),
  "housing-finder.html": ("Accessible Housing and Respite Finder for Ontario — Ontario Supported Living","A finder for accessible housing and respite stays in Ontario, with a before-you-commit checklist drawn from official Ontario sources. No listings yet — places appear only after verification.","website","none"),
  "referrals.html": ("Referrals Policy — Ontario Supported Living","How referrals would ever work here: only when relevant, always disclosed, only with consent, and never by automatically sharing anyone's personal information.","website","none"),
@@ -694,7 +760,7 @@ index_main=f'''
   </div>
   <div class="gacts"><a class="btn" href="operator-join.html">{ic("plus","sm")} Request a seat</a>
   <a class="btn grey" href="education.html">{ic("book","sm")} Start learning</a>
-  <a class="btn grey" href="search.html" aria-label="Search the operator door">{ic("search","sm")}</a></div>
+  <a class="btn grey" href="search.html" aria-label="Search the operator door">{ic("search","sm")} Search</a></div>
   <nav class="tabs"><a class="on" href="operators.html">Feed</a><a href="watch.html">Lessons</a><a href="spaces.html">Spaces</a><a href="education.html">Learn</a><a href="events.html">Events</a><a href="resources.html">Files</a><a href="members.html">Membership</a><a href="services.html">Services</a></nav>
  </div>
 </section>
@@ -1474,7 +1540,7 @@ write("help.html", page("Help & crisis routes","help", sheet(
   "<b>Private means access-controlled, not leak-proof.</b> Screenshots cannot be technically prevented; house rules forbid sharing private-door content outside, and a breach is removal.",
   "Moderators may remove content, pause threads and restrict accounts to keep people safe, and will say why in general terms. Nobody here investigates a case."],
   icon="shield", cls="coral")}
- <p class="note">Sources, accessed 2026-12-15: canada.ca suicide prevention · ontario.ca home and community care · ontariocaregiver.ca helpline · MCCSS policy directives · ombudsman.on.ca. No number ships at launch without being re-opened at source by a person who did not write this page.</p>'''), door="public"))
+ <p class="note">Sources, accessed 2026-12-15: canada.ca suicide prevention · ontario.ca home and community care · ontariocaregiver.ca helpline · MCCSS policy directives · ombudsman.on.ca. No number ships at launch without being re-opened at source by a person who did not write this page.</p>'''), door="public", twin="fr-help.html"))
 
 # ---- directory design: categories, filters, empty state, one labelled example ----
 DIR_CATS=[("Start here (official)","DSO offices, Passport agencies, ODSP offices, Ontario Health atHome, 211, Health811, Ombudsman Ontario.","official"),
@@ -1529,7 +1595,9 @@ write("directory.html", page("Local resources","directory", f'''
 # their spaces and their search indexes are untouched. Everything here is public
 # guidance in the shared resource layer. Every program and figure below was
 # verified against its primary source on 2026-12-21 (register: content/00).
-for idx,(h,src,t,d,cat,k,steps) in enumerate(AGING_GUIDES):
+for idx,_g in enumerate(AGING_GUIDES):
+    h,src,t,d,cat,k,steps = _g[:7]
+    chk = _g[7] if len(_g)>7 else "2026-12-21"
     mtitle, body = md_to_html((CONTENT/src).read_text())
     assert mtitle, src
     nxt=AGING_GUIDES[idx+1] if idx+1<len(AGING_GUIDES) else None
@@ -1542,8 +1610,8 @@ for idx,(h,src,t,d,cat,k,steps) in enumerate(AGING_GUIDES):
  <div class="shead"><p class="crumb"><a href="aging.html">Aging in place</a> › {cat} · Guide {idx+1} of {len(AGING_GUIDES)}</p>
  <h1>{mtitle}</h1><p class="desc">{d}</p>
  <div class="phead" style="margin-top:16px"><span class="av dark">H</span>
- <span><span class="who">Host <span class="tag teal">Checked 2026-12-21</span></span>
- <span class="meta">Ontario · Aging in place and senior caregiving · General information · Official sources re-checked 2026-12-21, printed in the guide</span></span></div></div>
+ <span><span class="who">Host <span class="tag teal">Checked {chk}</span></span>
+ <span class="meta">Ontario · Aging in place and senior caregiving · General information · Official sources re-checked {chk}, printed in the guide</span></span></div></div>
  <div class="prose">{body}</div>
  <div class="pad" style="padding:0 22px 18px">{crisis_block(compact=True)}</div>
 </article>
@@ -1793,18 +1861,21 @@ write("aging.html", page("Aging in Place & Seniors","aging", f'''
  <a class="row" href="operator-join.html">{fthumb("Operators","desk")}<span class="grow"><b class="t">I run senior or home-care services</b><p>Operators use the operator door — screened, private, and never able to see the family door. Senior-services operators are welcome in the same room as the roadmap grows.</p></span><span class="chev">{ic("chev")}</span></a>
 </section>
 <section class="bare">
- <div class="secthead"><h2>Four guides for this door</h2><span class="srcnote" style="margin-left:auto">Free · checked 2026-12-21</span></div>
+ <div class="secthead"><h2>Eight guides for this door</h2><span class="srcnote" style="margin-left:auto">Free · checked 2026-12-21–22</span></div>
  {aging_guide_rows()}
 </section>
 <section class="surface sheet" id="regions" style="margin-top:14px">
- <p class="sectlabel">Local doors, by region · official links only · checked 2026-12-21</p>
+ <p class="sectlabel">Local doors, by region · official links only · each page shows its checked date</p>
  <a class="row" href="region-toronto.html">{fthumb("Toronto","pinloc")}<span class="grow"><b class="t">Toronto</b><p>Ontario Health atHome (Toronto), the Toronto Seniors Helpline, Wheel-Trans, 211 Toronto and the Toronto healthline.</p></span><span class="chev">{ic("chev")}</span></a>
  <a class="row" href="region-ottawa.html">{fthumb("Ottawa","pinloc")}<span class="grow"><b class="t">Ottawa</b><p>atHome (Ottawa), the City's older-adults hub and tax deferrals, Para Transpo, 211 and the Champlain healthline.</p></span><span class="chev">{ic("chev")}</span></a>
  <a class="row" href="region-hamilton-niagara.html">{fthumb("Hamilton–Niagara","pinloc")}<span class="grow"><b class="t">Hamilton–Niagara</b><p>atHome (Hamilton Niagara Haldimand Brant), Hamilton's 55+ services, DARTS, Niagara Region seniors and specialized transit, the HNHB healthline.</p></span><span class="chev">{ic("chev")}</span></a>
  <a class="row" href="region-waterloo-wellington.html">{fthumb("Waterloo–Wellington","pinloc")}<span class="grow"><b class="t">Waterloo–Wellington</b><p>atHome (Waterloo Wellington), MobilityPLUS, the Kitchener tax deferral, Guelph and Wellington transit, the WW healthline.</p></span><span class="chev">{ic("chev")}</span></a>
  <a class="row" href="region-london-middlesex.html">{fthumb("London–Middlesex","pinloc")}<span class="grow"><b class="t">London–Middlesex</b><p>atHome (South West), the City's older-adult services and the Dearness Home, specialized transit, London's tax rules stated plainly, the Southwest healthline.</p></span><span class="chev">{ic("chev")}</span></a>
  <a class="row" href="region-york-durham-peel.html">{fthumb("York–Durham–Peel","pinloc")}<span class="grow"><b class="t">York–Durham–Peel</b><p>Three atHome branches, YRT Paratransit, DRT Specialized, TransHelp, Whitby's 55+ centre, Brampton's free 65+ membership.</p></span><span class="chev">{ic("chev")}</span></a>
- <p class="note">Every regional page links only to official government, health-system or municipal pages, each checked on 2026-12-21. No private providers are listed — verified listings belong to the directory, and none exists yet.</p>
+ <a class="row" href="region-northern-ontario.html">{fthumb("Northern Ontario","pinloc")}<span class="grow"><b class="t">Northern Ontario — Sudbury &amp; Algoma</b><p>atHome North East, 211 North, GOVA Plus, Sault Ste. Marie Parabus, the Northern Health Travel Grant, French-language services.</p></span><span class="chev">{ic("chev")}</span></a>
+ <a class="row" href="region-thunder-bay-northwest.html">{fthumb("Thunder Bay &amp; the Northwest","pinloc")}<span class="grow"><b class="t">Thunder Bay &amp; the Northwest</b><p>atHome North West, 211 North, Lift+ paratransit, the 55 Plus Centre, the Northern Health Travel Grant.</p></span><span class="chev">{ic("chev")}</span></a>
+ <a class="row" href="region-eastern-ontario.html">{fthumb("Eastern Ontario","pinloc")}<span class="grow"><b class="t">Eastern Ontario — Kingston &amp; Leeds–Grenville</b><p>atHome South East, 211 Eastern Region, Kingston Access Bus, Brockville Para Transit, Kingston's older adult services.</p></span><span class="chev">{ic("chev")}</span></a>
+ <p class="note">Every regional page links only to official government, health-system or municipal pages — or to 211 and the regional healthline, the designated directories — each with its checked date shown on the page (2026-12-21 for the first six regions, 2026-12-22 for the three added in V15). No private providers are listed — verified listings belong to the directory, and none exists yet.</p>
 </section>
 <section class="surface sheet" style="margin-top:14px">
  <p class="sectlabel">The community part — honestly</p>
@@ -1814,7 +1885,7 @@ write("aging.html", page("Aging in Place & Seniors","aging", f'''
  <p style="font-size:14.5px;color:#2a2a27;margin-top:10px">For organisations: the Ontario <b>Seniors Community Grant Program</b> funds local projects for older adults (grants of $1,000–$25,000 to not-for-profit groups, municipalities and Indigenous governing bodies). Its 2027–28 applications closed on December 17, 2026 — details on the <a href="https://www.ontario.ca/page/seniors-community-grant-program" rel="noopener" style="color:var(--vio-d);font-weight:750">official page</a>. It is a grant for organisations, not a benefit an individual can claim.</p>
  </div>
  <div class="pad" style="padding:0 22px 18px">{crisis_block(compact=True)}</div>
-</section>''', door="public"))
+</section>''', door="public", twin="fr-aging.html"))
 
 # ---- public entry: the door choice ----
 def door_panel(kind):
@@ -1949,7 +2020,7 @@ write("families.html", page("Families & Loved Ones","feed", f'''
   <div class="metaline"><span><b>Free</b></span><span><b>Reviewed</b> before anything appears</span><span><b>No members yet</b></span></div>
   <div class="gacts"><a class="btn" href="family-start.html">{ic("compass","sm")} Start here</a>
   <a class="btn grey" href="guidance.html">{ic("book","sm")} The guides</a>
-  <a class="btn grey" href="family-search.html" aria-label="Search your spaces and guides">{ic("search","sm")}</a></div>
+  <a class="btn grey" href="family-search.html" aria-label="Search your spaces and guides">{ic("search","sm")} Search</a></div>
   {FAM_TABS.format(a="on")}
 </section>
 <div class="feed">
@@ -2312,8 +2383,10 @@ fam_find += [("Announcements","Shared, host-led. House rules and what changed.",
  ("Respite and breaks when you care for a senior","atHome respite, adult day programs, the Caregiver Helpline, the caregiver credit.","Guide · Caregivers","guide-respite-seniors.html","Caregivers","binder"),
  ("Making a home safer for aging in place","Falls prevention room by room, grab bars, lighting, ADP and home modification funding.","Guide · Home safety","guide-home-safety.html","Safety","home"),
  ("A caregiver's first 90 days","The assessment call, the helpline, EI caregiving benefits, powers of attorney, the first break.","Guide · Caregivers","guide-caregiver-90-days.html","Caregivers","binder"),
+ ("Leaving hospital: discharge, home care, and what happens next","Discharge planning, the atHome coordinator, ALC, convalescent and short-stay options, charges and bed-offer rules.","Guide · Hospital & discharge","guide-leaving-hospital.html","Hospital","phone"),
+ ("Retirement home or long-term care: how they actually differ","RHRA versus LTC licensing, who pays for what, eligibility, official finders, current LTC charges.","Guide · Choosing care","guide-retirement-vs-ltc.html","Choosing care","door"),
  ("Funding & service navigator","Ontario and federal programs, official links, checked 2026-12-21.","Navigator","navigator.html","Navigator","door"),
- ("Local resources by region","Toronto, Ottawa, Hamilton–Niagara, Waterloo–Wellington, London–Middlesex, York–Durham–Peel — official atHome, 211, healthline, seniors centres, accessible transit.","Local","aging.html#regions","Local","pinloc"),
+ ("Local resources by region","Nine regions: Toronto, Ottawa, Hamilton–Niagara, Waterloo–Wellington, London–Middlesex, York–Durham–Peel, Northern Ontario, Thunder Bay & the Northwest, Eastern Ontario — official atHome, 211, healthline, seniors centres, accessible transit.","Local","aging.html#regions","Local","pinloc"),
  ("Seniors & caregivers community","Phase 2 preview: a dedicated room set for people caring for a senior — peer support, ask safely, breaks and respite planning. Family door only; reviewed before anything appears.","Space · family door","caregiver-community.html","Community","users"),
  ("Caregiver Start Here — seniors & caregivers","House rules, anti-scam protections, escalation routes, and what this room can never be.","Space · family door","caregiver-start.html","Community","shield"),
  ("Caregiver Peer Support","Peer support for the strain of caring for a senior. Not counselling, not crisis care.","Space · family door","caregiver-peer.html","Community","users"),
@@ -2746,13 +2819,13 @@ REGION_PHOTOS={
  "region-london-middlesex.html": ("main-street.jpg","Storefronts along King Street in London, Ontario"),
  "region-york-durham-peel.html": ("snow-shovel.jpg","A man clearing snow with a snowblower outside a Toronto-area home at dusk"),
 }
-def region_page(fname, rname, intro, groups, photo=None):
+def region_page(fname, rname, intro, groups, photo=None, checked="2026-12-21"):
     photo = photo or REGION_PHOTOS.get(fname)
     secs=""
     for gtitle, rows in groups:
         secs+=f'<section class="surface sheet" style="margin-top:14px">\n <p class="sectlabel">{gtitle}</p>\n'
         for label, desc, url, src in rows:
-            secs+=f' <div class="row"><span class="grow"><b class="t">{label}</b><p>{desc}</p><p class="note" style="margin-top:4px">Checked 2026-12-21 · {src}</p></span><span style="flex:none"><a class="btn grey" href="{url}" rel="noopener">Official page</a></span></div>\n'
+            secs+=f' <div class="row"><span class="grow"><b class="t">{label}</b><p>{desc}</p><p class="note" style="margin-top:4px">Checked {checked} · {src}</p></span><span style="flex:none"><a class="btn grey" href="{url}" rel="noopener">Official page</a></span></div>\n'
         secs+='</section>\n'
     body=(shead(rname+" — local doors for seniors &amp; caregivers", intro,
                 '<a href="aging.html">Aging in place</a> › <a href="aging.html#regions">Local doors, by region</a>')
@@ -2760,7 +2833,7 @@ def region_page(fname, rname, intro, groups, photo=None):
       + secs
       + f'''<section class="surface sheet" style="margin-top:14px">
  <p class="sectlabel">What this page is — and is not</p>
- <div class="pad" style="padding:2px 22px 18px"><p style="font-size:14.5px;color:#2a2a27">Every link on this page goes to an official government, health-system or municipal page — or to 211 and the regional healthline, the designated community-service directories — each checked on 2026-12-21. This page lists no private providers and takes no referrals. For one-to-one help finding local services, call <b>211</b> — free, confidential, 24 hours a day. Money and benefits live in the <a href="navigator.html" style="color:var(--vio-d);font-weight:750">funding &amp; service navigator</a>; verified local listings, when they exist, will live in the <a href="directory.html" style="color:var(--vio-d);font-weight:750">directory</a>.</p></div>
+ <div class="pad" style="padding:2px 22px 18px"><p style="font-size:14.5px;color:#2a2a27">Every link on this page goes to an official government, health-system or municipal page — or to 211 and the regional healthline, the designated community-service directories — each checked on {checked}. This page lists no private providers and takes no referrals. For one-to-one help finding local services, call <b>211</b> — free, confidential, 24 hours a day. Money and benefits live in the <a href="navigator.html" style="color:var(--vio-d);font-weight:750">funding &amp; service navigator</a>; verified local listings, when they exist, will live in the <a href="directory.html" style="color:var(--vio-d);font-weight:750">directory</a>.</p></div>
  <div class="pad" style="padding:0 22px 18px">{crisis_block(compact=True)}</div>
 </section>''')
     write(fname, page(rname, "aging", body, door="public"))
@@ -2960,6 +3033,195 @@ region_page("region-york-durham-peel.html","York–Durham–Peel",
     "Five municipal programs are listed in the navigator, each with its official page: Mississauga's $601 rebate; Vaughan's $406 credit and its deferral; Brampton's $590 rebate; Markham's assistance and deferral programs; and Durham Region's reassessment deferral.",
     "navigator.html","This site · funding &amp; service navigator")])])
 print("V12 regional pages part 2 added")
+
+# ================= V15: regional round 2 =================
+# Every link below was verified live at its official source on 2026-12-22 and
+# is recorded in content/00-source-register.md (V15 regional section). No
+# private providers. Exclusions are named in the register: no separate "211
+# Northwest" (211 North, run by the Lakehead Social Planning Council, covers
+# all of Northern Ontario); no United Way Thunder Bay 211 claim; no NHTG
+# phone (none published on the program page); no Thunder Bay 55 Plus phone
+# (none published on the city page read).
+region_page("region-northern-ontario.html","Northern Ontario — Sudbury & Algoma",
+ "Distance is the first fact of care in the North. Sudbury to Sault Ste. Marie is a long drive, and many communities are hours from the nearest specialist. Three of the doors below exist precisely because of that: a travel grant for medical trips, a single northern 211, and home-care offices spread across the region. Every service here is an official one. Where a route is by phone or by appointment only, the page says so.",
+ [("Care and help at home",[
+   ("Ontario Health atHome — North East",
+    "The single door for home and community care assessment across the North East — Sudbury, Algoma, North Bay, Timmins and Parry Sound: nursing and personal support at home, respite, and long-term care placement coordination. Offices include Sudbury (40 Elm St, Suite 41-C) and Sault Ste. Marie; Parry Sound is by appointment only. Information and referral: 1-833-515-1234.",
+    "https://ontariohealthathome.ca/region/north-east/","Ontario Health atHome"),
+   ("North East healthline",
+    "The North East healthline: a searchable directory of health and community services across the North East — the same network the atHome page links to. Individual Ontario Health atHome locations across Sudbury, Sault Ste. Marie, Timmins, North Bay and smaller communities are listed there with their own numbers.",
+    "https://www.northeasthealthline.ca/listservices.aspx?id=10121","North East healthline"),
+   ("211 North — one number for the whole North",
+    "Dial 2-1-1 anywhere in Northern Ontario: free, confidential, answered by real people 24/7, in 150+ languages. The North's 211 is 211 North, operated by the Lakehead Social Planning Council in Thunder Bay as the Northern Region partner — one service for Algoma, Sudbury, Manitoulin, Cochrane, Nipissing, Kenora and Rainy River alike. Northern Region office: 1-866-624-1729.",
+    "https://www.211north.ca","211 Ontario North · Lakehead Social Planning Council"),
+   ("Services in French — North East",
+    "French is a working language of care in the North East, not an afterthought: the North East healthline's French-language services listing shows every Ontario Health atHome North East location — including Sudbury, Sault Ste. Marie, Timmins, Hearst and Kapuskasing — designated for the provision of French language services.",
+    "https://www.northeasthealthline.ca/listFrenchServices.aspx?id=10121","North East healthline"),
+   SALC_ROW]),
+  ("Getting around",[
+   ("GOVA Plus — Greater Sudbury",
+    "Greater Sudbury's specialized transit for registered users, running every day of the year between 7 a.m. and midnight. Book by the GOVA Plus app, by email to booking@govaplus.ca, or by phone at 705-670-2300 (7 a.m.–9 p.m. for bookings). For outlying areas beyond conventional bus routes, GOVA Zone (formerly TransCab) connects riders to a local mobility hub — book at 705-805-1300.",
+    "https://www.greatersudbury.ca/live/transit/gova-plus-specialized-transit/riding-gova-plus/booking-your-trip/","City of Greater Sudbury"),
+   ("Parabus — Sault Ste. Marie",
+    "Sault Ste. Marie's specialized, curb-to-curb transit for persons with physical disabilities and vision loss — including people who use a mobility device, receive hemodialysis, or cannot walk 175 metres. A health professional completes the application; processing takes about 5–10 days. Bookings up to two weeks ahead: 705-942-1404. Cash fare $3.50 each way, exact cash.",
+    "https://saultstemarie.ca/live/transit/parabus-transit/","City of Sault Ste. Marie")]),
+  ("Travel for care",[
+   ("Northern Health Travel Grant",
+    "Ontario's grant for northern residents who must travel long distances for specialized medical care that is not available locally. You must have travelled at least 100 km one-way to the nearest specialist or ministry-funded facility (in Ontario or Manitoba). Grants are paid at 41 cents per kilometre on the round-trip distance, plus an accommodation allowance for medically necessary nights — for service dates on or after December 1, 2024, from $175 for one night to $1,150 for eight or more. It partially covers costs — not meals or taxis — and you apply within 12 months of treatment. Algoma and Sudbury districts are both eligible.",
+    "https://www.ontario.ca/page/northern-health-travel-grant-program","Ontario · Ministry of Health")]),
+  ("City & community",[
+   ("City of Greater Sudbury — Older Adult Services",
+    "Sudbury's hub for older adults: staying active, community and social services (including community paramedicine, housing and transportation), long-term care and Pioneer Manor, accessibility, and how to get involved. City services are reached through 311.",
+    "https://www.greatersudbury.ca/live/older-adult-services/","City of Greater Sudbury")])], photo=None, checked="2026-12-22")
+
+region_page("region-thunder-bay-northwest.html","Thunder Bay & the Northwest",
+ "The Northwest is the most spread-out part of Ontario: one city, and communities scattered across a region larger than many provinces. Ontario Health atHome's North West offices outside Thunder Bay are by appointment only, and the travel grant below exists because specialist care often means a flight or a very long drive. What is here is what official sources actually offer — including help that works by phone, from anywhere.",
+ [("Care and help at home",[
+   ("Ontario Health atHome — North West",
+    "The single door for home and community care assessment across the Northwest: nursing and personal support at home, respite, and long-term care placement coordination. The Thunder Bay office is at 961 Alloy Drive; Kenora, Dryden and Fort Frances are by appointment only. Information and referral: 1-833-515-1234.",
+    "https://ontariohealthathome.ca/region/north-west/","Ontario Health atHome"),
+   ("North West healthline",
+    "The North West healthline: a searchable directory of health and community services across Thunder Bay and the Northwest — the same network the atHome page links to.",
+    "https://www.northwesthealthline.ca/listservices.aspx?id=10366","North West healthline"),
+   ("211 North — the Northwest's 211 too",
+    "There is no separate northwestern 211: the City of Thunder Bay's own services page states that the Lakehead Social Planning Council in Thunder Bay operates 211 North as one of Ontario's regional partners. Dial 2-1-1 — free, confidential, 24/7, in over 150 languages — or use 211north.ca, email or online chat. Northern Region toll-free: 1-866-624-1729.",
+    "https://www.211north.ca","211 Ontario North · Lakehead Social Planning Council"),
+   SALC_ROW]),
+  ("Getting around",[
+   ("Lift+ — Thunder Bay",
+    "Thunder Bay's door-to-door paratransit for residents and visitors who, due to a disability, cannot use Thunder Bay Transit for all or part of a trip. You apply and are approved at one of three levels — unconditional, conditional, or temporary. Service runs Monday–Saturday 6 a.m.–midnight and Sundays and holidays 8 a.m.–10:30 p.m., booked up to seven days ahead — and the City stresses you do not need a smartphone or email address to book. Booking line: 807-345-0777; transit customer service 807-684-3744.",
+    "https://www.thunderbay.ca/city-services/transit/liftplus-specialized-transit/","City of Thunder Bay")]),
+  ("Travel for care",[
+   ("Northern Health Travel Grant",
+    "Thunder Bay district is one of the ten eligible districts for Ontario's travel grant for northern residents travelling long distances to specialized medical care not available locally: at least 100 km one-way to the nearest specialist or ministry-funded facility, paid at 41 cents per kilometre on the round-trip distance, plus an accommodation allowance for medically necessary nights ($175 for one night to $1,150 for eight or more, for service dates on or after December 1, 2024). It partially covers costs — not meals or taxis — and you apply within 12 months of treatment.",
+    "https://www.ontario.ca/page/northern-health-travel-grant-program","Ontario · Ministry of Health")]),
+  ("City & community",[
+   ("Thunder Bay 55 Plus Centre",
+    "The City's centre for adults 55 and older: recreational programs, activities and services, with no membership fee required — everyone 55 plus is welcome. Open Monday–Thursday 8:30 a.m.–9 p.m., Friday to 4:30 p.m., Saturday 9 a.m.–3 p.m. and Sunday noon–5 p.m. (No phone number is published on the City page for the centre; reach the City through its main services pages.)",
+    "https://www.thunderbay.ca/city-services/older-adults/thunder-bay-55-plus-centre/","City of Thunder Bay")])], photo=None, checked="2026-12-22")
+
+region_page("region-eastern-ontario.html","Eastern Ontario — Kingston & Leeds–Grenville",
+ "Kingston is the care hub of the South East — the hospital city for a wide rural catchment — with Brockville and the Leeds–Grenville towns down the St. Lawrence. Ontario Health atHome's South East branch covers all of it from offices in Kingston and Brockville, and a long-established seniors association runs hundreds of programs from The Seniors Centre in Kingston. Every link here is official, and each service is labelled for what it actually is.",
+ [("Care and help at home",[
+   ("Ontario Health atHome — South East",
+    "The single door for home and community care assessment across Kingston, Frontenac, Lennox & Addington and Leeds–Grenville: nursing and personal support at home, respite, and long-term care placement coordination. Offices include Kingston (200-1471 John Counter Blvd.) and Brockville (555 California Ave., Unit 1). Information and referral: 1-833-515-1234; South East offices toll-free: 1-800-869-8828.",
+    "https://ontariohealthathome.ca/region/south-east/","Ontario Health atHome"),
+   ("South East healthline",
+    "The South East healthline: a searchable directory of health and community services across Kingston, Brockville and the South East — hospitals, clinics, support groups, home care and more.",
+    "https://www.southeasthealthline.ca/listservices.aspx?id=10078&region=SouthEast","South East healthline"),
+   ("211 — Eastern Region",
+    "Dial or text 2-1-1 for community, social, health and government services across the region — free, confidential, 24/7, in 150+ languages. The City of Kingston's own older adult services page points residents to 211 the same way. Eastern Region office: 613-761-9076, toll-free 1-877-761-9076.",
+    "https://on.211.ca/about-us/regional-service-partners","211 Ontario"),
+   ("City of Kingston — Older Adult Services",
+    "Kingston's hub for older adults — in a city where about 21 per cent of residents are 65 or older: the Senior Property Tax Credit ($100 for older adults receiving the Guaranteed Income Supplement), a tax deferral program (defer up to $1,000), home help, the Snow Angels program, recreation, and community supports. City Hall: 613-546-0000.",
+    "https://www.cityofkingston.ca/community-supports/older-adult-services/","City of Kingston"),
+   ("Seniors Association Kingston Region",
+    "A not-for-profit, charitable, volunteer-run organisation — not a city service — dedicated to keeping seniors active, involved, connected and supported, with more than 250 programs at The Seniors Centre, 56 Francis St, Kingston, for adults 50 and older. The City collaborates with the Association and lists its home-maintenance, shopping and cleaning help at 613-548-7810.",
+    "https://www.southeasthealthline.ca/mobile/displayService.aspx?id=73949","Seniors Association Kingston Region · via South East healthline"),
+   SALC_ROW]),
+  ("Getting around",[
+   ("Kingston Access Bus",
+    "Kingston's specialized transit for persons whose disabilities impair their use of Kingston Transit — over 80,000 trips a year for more than 4,000 registered passengers. It is run by Kingston Access Bus Services, a charitable non-profit organisation funded by the City of Kingston — not operated by the City or by Kingston Transit. You qualify if you live in, or are visiting, Kingston and have a disability that prevents using conventional transit. 613-542-2512.",
+    "https://www.kingstonaccessbus.net/","Kingston Access Bus Services"),
+   ("Brockville Para Transit",
+    "Brockville Transit's accessible para transit for eligible residents unable to use conventional transit due to a mobility or cognitive disability — across Brockville, and to St. Lawrence Lodge and Sherwood Park Manor. Registered passengers only (support persons and companions may ride along). Monday–Friday 7 a.m.–9 p.m., Saturday 9 a.m.–6 p.m.; no Sunday or holiday service. Part of the application is completed by a physician or medical professional, processed within 14 days. Applications: 613-341-2279.",
+    "https://brockville.com/city-services/transit/","City of Brockville")])], photo=None, checked="2026-12-22")
+print("V15 regional pages added")
+
+# ================= V15: French layer, phase 1 =================
+# Per the V12 readiness note's order: safety/crisis copy first, then the
+# aging hub. Two pages only — fr-help.html and fr-aging.html. Program names,
+# eligibility lines and service descriptions follow the OFFICIAL French
+# wording of the source programs, read on their own French pages on
+# 2026-12-22 (register, V15 section). Site-written connective copy is
+# translated by Muse and is PENDING BILINGUAL HUMAN REVIEW — that review
+# is a named launch gate; these pages are not launch-final French.
+# Untranslated pages carry no FR link and no machine-translated placeholder.
+FR_REGION_ROWS=[
+ ("region-toronto.html","Toronto","Santé à domicile Ontario (Toronto), la ligne d'aide aux aînés de Toronto, Wheel-Trans, 211 et la ligne santé de Toronto. (Page en anglais.)"),
+ ("region-ottawa.html","Ottawa","Santé à domicile Ontario (Ottawa), le carrefour des aînés de la Ville et ses reports d'impôt foncier, Para Transpo, 211 et la ligne santé de Champlain. (Page en anglais.)"),
+ ("region-hamilton-niagara.html","Hamilton–Niagara","Santé à domicile Ontario (Hamilton Niagara Haldimand Brant), les services 55 ans et plus de Hamilton, DARTS, les services aux aînés de Niagara. (Page en anglais.)"),
+ ("region-waterloo-wellington.html","Waterloo–Wellington","Santé à domicile Ontario (Waterloo Wellington), MobilityPLUS, le report d'impôt de Kitchener, les transports de Guelph et Wellington. (Page en anglais.)"),
+ ("region-london-middlesex.html","London–Middlesex","Santé à domicile Ontario (Sud-Ouest), les services municipaux aux aînés et la maison Dearness, le transport spécialisé, les règles d'impôt foncier de London dites clairement. (Page en anglais.)"),
+ ("region-york-durham-peel.html","York–Durham–Peel","Trois directions de Santé à domicile Ontario, YRT Paratransit, DRT Specialized, TransHelp, le centre 55 ans et plus de Whitby. (Page en anglais.)"),
+ ("region-northern-ontario.html","Nord de l'Ontario — Sudbury et Algoma","Santé à domicile Ontario (Nord-Est), 211 Nord, GOVA Plus à Sudbury, la Subvention pour frais de déplacement dans le Nord. (Page en anglais.)"),
+ ("region-thunder-bay-northwest.html","Thunder Bay et le Nord-Ouest","Santé à domicile Ontario (Nord-Ouest), 211 Nord, Lift+ et le centre 55 Plus de Thunder Bay. (Page en anglais.)"),
+ ("region-eastern-ontario.html","Est de l'Ontario — Kingston et Leeds–Grenville","Santé à domicile Ontario (Sud-Est), 211, Kingston Access Bus et les services aux aînés de Kingston. (Page en anglais.)")]
+FR_REGION_HTML=''.join(f'<a class="row" href="{h}">{fthumb("Local","pinloc")}<span class="grow"><b class="t">{t}</b><p>{d}</p></span><span class="chev">{ic("chev")}</span></a>' for h,t,d in FR_REGION_ROWS)
+write("fr-aging.html", page("Vieillir chez soi, aînés et aidants naturels","aging", f'''
+<section class="numhead">
+ <p class="gmeta">{ic("home","sm")} <b>Nouvelle porte d'entrée</b> · Public · Gratuit · Aucun compte nécessaire pour les guides et le navigateur</p>
+ <h1>Vieillir chez soi, aînés et aidants naturels</h1>
+</section>
+<section class="ledger" style="margin-top:0;border-top:none">
+ <h2>Pourquoi cette porte existe — les chiffres, avec leurs sources</h2>
+ <div class="lrow2">
+  <figure><div class="fig">3,1 M → 4,6 M</div><figcaption>Ontariennes et Ontariens de 65 ans et plus en 2025, en hausse jusqu'en 2051 — 18,9 % de la population en 2025, puis 22,7 %.</figcaption></figure>
+  <figure><div class="fig">+84,3 %</div><figcaption>Croissance du groupe des 75 ans et plus entre 2025 et 2044, de 1,37 million à 2,52 millions. Ce sont les âges où l'aide à domicile devient le plus souvent nécessaire — et ceux qui croissent le plus vite.</figcaption></figure>
+  <figure><div class="fig">50 000+</div><figcaption>Personnes en attente d'une place en soins de longue durée en Ontario — voilà pourquoi rester chez soi, bien, plus longtemps, compte pour tant de familles.</figcaption></figure>
+  <figure><div class="fig">48,2 %</div><figcaption>Des clients des soins à domicile en Ontario, en 2024–2025, avaient un aidant naturel non rémunéré en détresse — 67 116 aidants sur 127 557. Avoir besoin d'un répit n'est pas un échec personnel; c'est la norme mesurée, et c'est pourquoi le répit fait partie de ce site dès la première page.</figcaption></figure>
+ </div>
+ <div class="foot">
+  <span>Sources : ministère des Finances de l'Ontario, <i>Projections démographiques pour l'Ontario, 2025–2051</i> (publié à l'été 2026) · Institut canadien d'information sur la santé (ICIS), <i>Série sur le contexte du système de santé — Soins de longue durée — Ontario</i> (novembre 2025) · Ontario Long Term Care Association, citant la base de données des profils des clients du ministère des Soins de longue durée de l'Ontario (mars 2026) · ICIS, tableau de données sur la détresse des aidants naturels (créé le 2026-10-28). Le tout vérifié le 2026-12-21.</span>
+  <span>Chaque chiffre sur cette page est publié avec sa source et la date de vérification. Un chiffre que nous ne pouvons pas confirmer à sa source première n'est pas publié.</span>
+ </div>
+</section>
+<section class="bare" style="padding-top:16px">
+ <p class="desc" style="font-size:15.5px;color:var(--mut);max-width:720px">Pour les Ontariennes et Ontariens qui veulent rester chez eux en vieillissant, et pour les membres de la famille et les amis qui les aident à y arriver. Des explications en langage simple et un navigateur des programmes et du financement, vérifiés auprès des sources officielles. Derrière la porte des familles, un soutien par les pairs de personnes qui font le même travail. Ceci est un projet communautaire, pas un service gouvernemental, et il n'est affilié à aucun des programmes vers lesquels il mène.</p>
+ <div class="gacts" style="margin-top:12px"><a class="btn" href="navigator.html">Ouvrir le navigateur des programmes (en anglais)</a><a class="btn grey" href="guide-aging-home.html">Commencer par les guides (en anglais)</a></div>
+</section>
+<div class="photoband">{_img("snow-shovel.jpg","Un homme qui dégage la neige à la souffleuse devant une maison de la région de Toronto, au crépuscule",1200,420)}<span class="covtag">Photographie illustrative — pas un domicile de membre</span></div>
+<section class="surface sheet" style="margin-top:14px">
+ <p class="sectlabel">Commencez là où vous êtes</p>
+ <a class="row" href="guide-aging-home.html">{fthumb("Aging","home")}<span class="grow"><b class="t">Je suis une personne aînée et je prévois rester chez moi</b><p>Les portes, dans l'ordre : évaluation, aide à domicile, équipement, modifications à la maison, rester en contact. (Guide en anglais.)</p></span><span class="chev">{ic("chev")}</span></a>
+ <a class="row" href="guide-respite-seniors.html">{fthumb("Caregivers","binder")}<span class="grow"><b class="t">J'aide un parent, un conjoint ou un ami</b><p>Répit et programmes de jour pour adultes, la ligne d'aide aux personnes aidantes, le soutien par les pairs — et le crédit d'impôt qui reconnaît ce travail. (Guide en anglais.)</p></span><span class="chev">{ic("chev")}</span></a>
+ <a class="row" href="navigator.html">{fthumb("Navigator","door")}<span class="grow"><b class="t">Je veux savoir quelle aide et quel argent existent</b><p>Le navigateur des programmes et du financement : programmes ontariens et fédéraux, admissibilité en langage simple, liens officiels, filtres par région. (En anglais.)</p></span><span class="chev">{ic("chev")}</span></a>
+ <a class="row" href="directory.html">{fthumb("Local","door")}<span class="grow"><b class="t">Je cherche des services près de chez moi</b><p>Le répertoire des ressources locales. Les inscriptions n'apparaissent qu'après vérification; il n'y en a encore aucune. (En anglais.)</p></span><span class="chev">{ic("chev")}</span></a>
+ <a class="row" href="operator-join.html">{fthumb("Operators","desk")}<span class="grow"><b class="t">J'offre des services aux aînés ou des soins à domicile</b><p>Les exploitants passent par la porte des exploitants — filtrée, privée, et sans aucun accès à la porte des familles. (En anglais.)</p></span><span class="chev">{ic("chev")}</span></a>
+</section>
+<section class="bare">
+ <div class="secthead"><h2>Six guides pour cette porte (en anglais pour l'instant)</h2><span class="srcnote" style="margin-left:auto">Gratuits · vérifiés les 2026-12-21 et 2026-12-22</span></div>
+ {aging_guide_rows()}
+</section>
+<section class="surface sheet" id="regions" style="margin-top:14px">
+ <p class="sectlabel">Les portes locales, par région · liens officiels seulement · chaque page indique sa date de vérification</p>
+ {FR_REGION_HTML}
+ <p class="note">Chaque page régionale ne mène qu'à des pages officielles du gouvernement, du système de santé ou des municipalités. Aucun fournisseur privé n'y figure — les inscriptions vérifiées appartiennent au répertoire, et il n'y en a encore aucune.</p>
+</section>
+<section class="surface sheet" style="margin-top:14px">
+ <p class="sectlabel">Le français sur ce site — première étape</p>
+ <div class="pad" style="padding:2px 22px 18px">
+ <p style="font-size:14.5px;color:#2a2a27">Cette page et la page <a href="fr-help.html" style="color:var(--vio-d);font-weight:750">Aide et ressources d'urgence</a> sont les deux premières pages en français du site. Les noms des programmes et les descriptions des services suivent le libellé français officiel de chaque programme; le reste du texte a été traduit par Muse et <b>attend une révision par une personne bilingue avant le lancement</b> — cette révision est une condition du lancement, pas une formalité. Le reste du site est en anglais pour l'instant, et les liens ci-dessus le disent chaque fois.</p>
+ <p style="font-size:14.5px;color:#2a2a27;margin-top:10px">Les services officiels, eux, servent déjà en français : Santé à domicile Ontario, Santé811 et le 211 offrent leurs services en français, et la ligne d'aide aux personnes aidantes de l'Ontario répond en français et en anglais.</p>
+ </div>
+ <div class="pad" style="padding:0 22px 18px">{crisis_block_fr(compact=True)}</div>
+</section>''', door="public", lang="fr", twin="aging.html",
+ desc="Pour les Ontariennes et Ontariens qui restent chez eux en vieillissant, et les personnes qui les aident : guides en langage simple, répit, et un navigateur des programmes vérifié auprès des sources officielles."))
+
+write("fr-help.html", page("Aide et ressources d'urgence","help", sheet(
+ shead("Aide et ressources d'urgence","Cette communauté n'est ni un service de crise, ni un service clinique, ni un service d'urgence. Elle n'est pas surveillée jour et nuit et ne peut envoyer d'aide. Les personnes ci-dessous le peuvent. Numéros vérifiés le 2026-12-22 sur les pages officielles françaises."),
+ f'''<div class="pad" style="padding:2px 22px 18px">{crisis_block_fr()}</div>
+ <p style="font-size:14.5px;color:#2a2a27;padding:2px 22px 6px">Cette page et la page <a href="fr-aging.html" style="color:var(--vio-d);font-weight:750">Vieillir chez soi, aînés et aidants naturels</a> sont les deux premières pages en français du site. Les noms des programmes et les descriptions des services suivent le libellé français officiel de chaque programme; le reste du texte a été traduit par Muse et <b>attend une révision par une personne bilingue avant le lancement</b> — cette révision est une condition du lancement, pas une formalité.</p>
+ <p class="sectlabel">Mauvais traitements, négligence ou inquiétude pour la sécurité d'un service</p>
+ <div class="row"><span class="grow"><p style="font-size:14.5px;color:#2a2a27">Si une personne peut être en danger immédiat ou si un crime peut avoir été commis, composez le <b>9-1-1</b> ou appelez votre police locale. Pour signaler des cas soupçonnés ou constatés de mauvais traitements d'adultes ayant une déficience intellectuelle, <b>Stop aux abus</b> (ReportON) est la ligne téléphonique et le service de courriel de l'Ontario, accessibles 24 heures sur 24, 7 jours sur 7 : <b>1-800-575-2222</b>. Le service Stop aux abus n'est pas un service d'intervention d'urgence — en cas d'urgence, composez le 9-1-1.</p>
+ <p style="font-size:14.5px;color:#2a2a27;margin-top:10px">Vous pouvez aussi passer par le processus de plaintes de l'organisme — les organismes financés doivent en avoir un, doivent vous remettre leur politique écrite sur demande, et ne peuvent pas mettre vos services en péril parce que vous avez porté plainte. Si cela ne règle rien, le bureau régional du ministère peut travailler avec l'organisme. L'<b>Ombudsman de l'Ontario</b> (<b>1-800-263-1830</b> en Ontario) peut aider avec certaines plaintes liées aux services sociaux, gratuitement et en toute confidentialité, et vous dira qui peut aider s'il ne le peut pas.</p>
+ <p style="font-size:14.5px;color:#2a2a27;margin-top:10px">Ne publiez jamais, dans la communauté, de noms, de photos, d'adresses ou de documents qui identifient une personne recevant des services — les modérateurs les retireront pour protéger la personne et vous dirigeront vers les routes ci-dessus. <a href="guide-rights.html" style="color:var(--vio-d);font-weight:750">Lire le guide sur les droits et les plaintes (en anglais)</a></p></span></div>
+ <p class="sectlabel">Jeunesse, J'écoute · Ligne d'écoute d'espoir pour le mieux-être</p>
+ <div class="row"><span class="grow"><p style="font-size:14.5px;color:#2a2a27"><b>Jeunesse, J'écoute :</b> 1-800-668-6868 — gratuit, 24 heures sur 24, 7 jours sur 7, confidentiel et anonyme, en français ou en anglais. <b>Ligne d'écoute d'espoir pour le mieux-être</b> (pour tous les peuples autochtones au Canada) : 1-855-242-3310. Les inquiétudes concernant un enfant qui pourrait avoir besoin de protection appartiennent à la société d'aide à l'enfance locale ou à l'organisme autochtone de bien-être de l'enfance et de la famille et, en cas de danger immédiat, au 9-1-1 — jamais à un fil de discussion communautaire.</p></span></div>
+ <p class="sectlabel">Comment la communauté elle-même se protège</p>
+ {listrows([
+  "<b>Protégez la personne que vous soutenez.</b> Aucun nom complet, aucune photo, aucune adresse, aucun nom d'école ou de domicile, aucun dossier de santé, aucune évaluation, aucune lettre de prestations, aucune histoire qui identifie une autre personne. Racontez votre expérience, pas son dossier.",
+  "<b>Tout ce que les membres écrivent est relu avant de paraître</b> au lancement — publications et commentaires, aux deux portes. Aucun salon de clavardage, les messages privés entre membres sont fermés, les questions en direct sont soumises et filtrées d'abord.",
+  "<b>Aucun conseil médical, clinique, juridique ou financier.</b> « Ce qui s'est passé pour nous » est bienvenu; « vous devriez prendre / signer / transférer » ne l'est pas.",
+  "<b>Aucun soutien de crise par les membres.</b> Répondez avec gentillesse et avec les numéros épinglés; prévenez un modérateur.",
+  "<b>Aucune vente dans la porte des familles.</b> Ni domiciles, ni travailleurs, ni produits, ni offres du type « écrivez-moi en privé ». Un répertoire vérifié seulement, quand il existera.",
+  "<b>Aucun harcèlement, aucune discrimination, aucune divulgation.</b> Dans les espaces partagés, animés par l'hôte, les deux portes se rencontrent comme des personnes; les différends au sujet d'un organisme précis passent par les routes de plaintes, pas par les attaques en groupe.",
+  "<b>Privé veut dire à accès contrôlé, pas à l'épreuve des fuites.</b> Les captures d'écran ne peuvent pas être empêchées techniquement; les règles de la maison interdisent de partager le contenu d'une porte privée à l'extérieur, et un manquement entraîne le retrait.",
+  "Les modérateurs peuvent retirer du contenu, suspendre des fils et restreindre des comptes pour protéger les personnes, et diront pourquoi en termes généraux. Personne ici n'enquête sur un cas."],
+  icon="shield", cls="coral")}
+ <p class="note">Sources, consultées le 2026-12-22 : 988.ca (page française) · ontario.ca/fr (soins à domicile et en milieu communautaire; Stop aux abus) · Santé811 · aidantsontario.ca (ligne d'aide) · jeunessejecoute.ca · Services aux Autochtones Canada (ligne d'écoute). Aucun numéro ne part au lancement sans être rouvert à la source par une personne qui n'a pas écrit cette page. Version anglaise complète : <a href="help.html">Help &amp; crisis routes</a>.</p>'''), door="public", lang="fr", twin="help.html",
+ desc="Besoin d'aide dès maintenant : 9-1-1, 9-8-8, 8-1-1, 2-1-1, Stop aux abus et les ressources pour aidants naturels en Ontario. Cette communauté n'est pas surveillée jour et nuit et ne peut envoyer d'aide."))
+print("V15 French phase 1 added")
 
 # ================= V14: 404 — in-system error page (both builds) =================
 write("404.html", page("Page not found","", f'''

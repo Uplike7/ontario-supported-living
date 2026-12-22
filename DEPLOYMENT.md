@@ -227,3 +227,25 @@ vault-token wrangler wrapper with explicit --branch main, project
 Better Design hosted calls this build: 7 (cumulative December ≤85 of
 300). Full report:
 ~/workspace/goals/managed-care-documentation-service-for-group-homes/files/community-v14-build-2026-12-22/REPORT.md
+
+V15 (2026-12-22): regional round 2 (Northern Ontario — Sudbury & Algoma,
+Thunder Bay & the Northwest, Eastern Ontario — Kingston & Leeds–Grenville;
+nine regions total), guides 16 (leaving hospital) and 17 (retirement home
+vs long-term care), French phase 1 (fr-help.html, fr-aging.html —
+Muse-translated from official French source wording, PENDING bilingual
+human review, a named launch gate in LAUNCH-FLIP.md; French pages keep
+noindex and stay out of the launch sitemap until that review passes), and
+the V14 micro-tell cleanup (mobile tabs wrap cleanly at ≤760px, labelled
+Search buttons in both desk heads, .typocover black panel restyled to the
+editorial well treatment). Strip reads "Preview · V15" (FR: "Aperçu · V15").
+QA: full Playwright regression — 94 pages × 1280/390, one H1, noindex,
+V15 strip, 0 overflow, 0 JS errors, 0 broken internal links; leak
+baselines exact (operator "passport" 0, "month-end" 3; family
+"diagnostic" 0, "passport" 4). Independent audit: 8.5/10
+SHIP-WITH-FIXES; its one serious finding (fr-help missing its own
+pending-review note) and minors were fixed in this build. Launch sitemap
+43 URLs; launch build rebuilt to parity locally, NOT deployed. Domain:
+DEFERRED by Captain's call 2026-12-22 — nothing registered. Better Design
+hosted calls this build: 4 (list-tools + 2 check-comprehension + 1 failed
+validation retry; cumulative December ≤89 of 300). Full report:
+~/workspace/goals/managed-care-documentation-service-for-group-homes/files/community-v15-build-2026-12-22/REPORT.md

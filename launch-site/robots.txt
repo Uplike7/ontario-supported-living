@@ -29,6 +29,8 @@ Disallow: /family-stories
 Disallow: /family-support
 Disallow: /family-watch
 Disallow: /family-welcome
+Disallow: /fr-aging
+Disallow: /fr-help
 Disallow: /housing-detail
 Disallow: /job-detail
 Disallow: /job-post
