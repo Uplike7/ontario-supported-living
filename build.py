@@ -2053,6 +2053,10 @@ write("index.html", page("Ontario families and small group-home operators, one c
   <p style="margin-top:16px"><a class="btn" href="join.html">Choose your door</a></p></section>
 </div>''', door="public"))
 
+# V19 community-first public homepage (preview only; launch gates unchanged).
+if not LAUNCH:
+    (OUT / "index.html").write_text((__import__("pathlib").Path(__file__).resolve().parent / "community-home-v19.html").read_text(encoding="utf-8"), encoding="utf-8")
+
 write("join.html", page("Join — choose a door","join", f'''
 <section class="surface sheet">{shead("Which door is yours?","Two plain doors, and one private door per person. If you are both — an operator who is also a caregiver — you choose one door in writing. Switching means losing the other door first, with host review. Posts are reviewed before they appear, and this is never an emergency or reporting channel.","Joining · step 1")}
  <div class="pad" style="padding:0 22px 18px">{crisis_block(compact=True)}</div></section>
