@@ -32,5 +32,17 @@ Disallow: /watch
 Disallow: /events
 Disallow: /admin
 
+Disallow: /caregiver-community
+Disallow: /caregiver-start
+Disallow: /caregiver-peer
+Disallow: /caregiver-ask
+Disallow: /caregiver-respite
+Disallow: /caregiver-report
+Disallow: /operator-resources
+Disallow: /job-detail
+Disallow: /job-post
+Disallow: /housing-detail
+Disallow: /reports
+
 Sitemap: https://ontario-supported-living-preview.pages.dev/sitemap.xml
 # ^ PLACEHOLDER: replace host with the custom domain at launch (LAUNCH-SWITCH.md Step 1).

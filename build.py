@@ -259,11 +259,13 @@ DOOR_NAV={
  "public":[("index.html","Home","home","vio","feed"),("guidance.html","Family guidance","book","pink","guidance"),
   ("aging.html","Aging in place","home","teal","aging"),("navigator.html","Funding navigator","compass","blue","navigator"),
   ("checklists.html","Checklists &amp; glossary","file","blue","checklists"),("directory.html","Local resources","pinloc","teal","directory"),
-  ("help.html","Help &amp; crisis routes","shield","coral","help"),("join.html","Join — choose a door","plus","vio","join")],
+  ("jobs.html","Support worker jobs","brief","amber","jobs"),("housing-finder.html","Housing &amp; respite finder","pinloc","teal","finder"),
+ ("help.html","Help &amp; crisis routes","shield","coral","help"),("join.html","Join — choose a door","plus","vio","join")],
  "family":[("families.html","Feed","home","vio","feed"),("family-watch.html","Watch","video","coral","watch"),
   ("family-spaces.html","Spaces","users","teal","spaces"),("guidance.html","Guidance","book","pink","guidance"),
   ("family-events.html","Events &amp; live Q&amp;A","cal","amber","events"),("directory.html","Local resources","pinloc","blue","directory"),
-  ("family-services.html","Services","brief","dark","services"),("family-search.html","Discover","compass","grey","search")],
+  ("family-services.html","Services","brief","dark","services"),("caregiver-community.html","Caregiver community","users","pink","caregiver"),
+ ("family-search.html","Discover","compass","grey","search")],
  "operator":NAV}
 DOOR_META={
  "public":("Ontario · Adult developmental services","guidance.html","Search the family guides…","help.html","join.html","Join"),
@@ -354,6 +356,9 @@ MENUS={
   ("checklists.html","Checklists &amp; glossary","file","blue","checklists","First month, DSO, Passport, visits"),
   ("directory.html","Local resources","pinloc","teal","directory","Design only — no listings yet"),
   ("help.html","Help &amp; crisis routes","shield","coral","help","9-1-1 · 9-8-8 · 8-1-1 · 2-1-1"),
+  ("jobs.html","Support worker jobs","brief","amber","jobs","Board structure — no listings yet"),
+  ("housing-finder.html","Housing &amp; respite finder","pinloc","teal","finder","Finder structure — no listings yet"),
+  ("referrals.html","Referrals policy","shield","teal","referrals","Relevant, disclosed, consent first — or not at all"),
   ("join.html","Join — choose a door","plus","vio","join","Families, or operators. One door")],
  "family":[("guidance.html","Guidance","book","pink","guidance","Seven guides, official sources"),
   ("checklists.html","Checklists &amp; glossary","file","blue","checklists","Blank, printable order"),
@@ -361,6 +366,9 @@ MENUS={
   ("family-announcements.html","Announcements","bell","vio","announce","Shared, host-led"),
   ("directory.html","Local resources","pinloc","teal","directory","Verified listings only — none yet"),
   ("family-services.html","Services","brief","dark","services","Free guidance; nothing sold to families"),
+  ("caregiver-community.html","Caregiver community","users","pink","caregiver","Seniors &amp; caregivers room — preview simulation"),
+  ("jobs.html","Support worker jobs","brief","amber","jobs","Board structure — no listings yet"),
+  ("housing-finder.html","Housing &amp; respite finder","pinloc","teal","finder","Finder structure — no listings yet"),
   ("family-search.html","Discover","compass","grey","search","Your door and the guides only"),
   ("family-notifications.html","Notifications","bell","coral","notifications","Examples only"),
   ("family-profile.html","Your profile","users","teal","profile","Preview; no account exists"),
@@ -368,6 +376,8 @@ MENUS={
  "operator":[("education.html","Learn","book","pink","learn","Lessons, shorts and the classroom"),
   ("resources.html","Files &amp; tools","folder","blue","files","Blank tools that download"),
   ("services.html","Services","brief","dark","services","Gated and labelled; nothing buyable"),
+  ("operator-resources.html","Resources &amp; integrations","folder","blue","opres","What exists, what is planned — CareDocs stated plainly"),
+  ("jobs.html","Support worker jobs","brief","amber","jobs","Board structure — founding employers first"),
   ("events.html","Events &amp; live","cal","amber","events","Date set with the founding group"),
   ("operator-announcements.html","Announcements","bell","vio","announce","Shared, host-led"),
   ("members.html","Membership","users","vio","members","No members yet; no global directory"),
@@ -405,7 +415,7 @@ def page(title, active, main, with_rail=True, door="operator", rail_crisis=True,
     sw=" · ".join(f'<a class="{"on" if door==k else ""}" href="{h}">{t}</a>' for k,h,t in
         [("public","index.html","Public"),("family","families.html","Families"),("operator","operators.html","Operators")])
     swreg=('<script>if("serviceWorker" in navigator&&location.protocol.indexOf("http")==0){navigator.serviceWorker.register("sw.js").catch(function(){})}</script>' if door=="public" else "")
-    sitefoot=f'''<footer class="sitefoot"><nav aria-label="Site"><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms &amp; Community Rules</a><a href="help.html">Help &amp; crisis routes</a><a href="join.html">Join</a></nav><p>Preview only — not launched. “{NAME}” is a preview name; clearance is outstanding. Nothing here collects real applications yet.</p></footer>'''
+    sitefoot=f'''<footer class="sitefoot"><nav aria-label="Site"><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms &amp; Community Rules</a><a href="help.html">Help &amp; crisis routes</a><a href="referrals.html">Referrals policy</a><a href="join.html">Join</a></nav><p>Preview only — not launched. “{NAME}” is a preview name; clearance is outstanding. Nothing here collects real applications yet.</p></footer>'''
     if door=="public":
         body_shell=f'<div class="pubwrap"><main class="pmain" id="main">{main}</main></div>'
     else:
@@ -418,7 +428,7 @@ def page(title, active, main, with_rail=True, door="operator", rail_crisis=True,
 <title>{title} — {NAME} (preview)</title><meta name="description" content="{desc}">
 <meta name="robots" content="noindex"><meta name="theme-color" content="#1b1b19"><link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="style.css"></head><body>
 <a class="skip" href="#main">Skip to main content</a>
-<div class="pstrip"><b>Preview · V10</b> &nbsp;Not launched · name not cleared · nothing posted or bought yet<span class="psx"> · examples are labelled</span><br><span class="pswitch">Preview switcher: {sw}</span></div>
+<div class="pstrip"><b>Preview · V11</b> &nbsp;Not launched · name not cleared · nothing posted or bought yet<span class="psx"> · examples are labelled</span><br><span class="pswitch">Preview switcher: {sw}</span></div>
 <header class="top"><div class="topin">
  <a class="logo" href="index.html"><span class="mark"><i>{ic("home")}</i></span>
  <span><span class="nm">{NAME}</span><br><span class="sb">{sb}</span></span></a>
@@ -529,6 +539,9 @@ SEO = {
  "navigator.html": ("Ontario Funding & Service Navigator for Seniors and Caregivers — Ontario Supported Living","Ontario and federal programs for home care, respite, accessibility, mobility and benefits — plain-language eligibility, official links, region filters, and the date each entry was checked. Programs decide eligibility; this navigator never promises it.","website","none"),
  "guide-aging-home.html": ("Aging in Place at Home in Ontario: Ontario Health atHome, Equipment, Home Modifications — Ontario Supported Living","The doors in order for staying home longer in Ontario: the atHome assessment, community support services, the Assistive Devices Program, the Home and Vehicle Modification Program, and the federal renovation credits.","article","article"),
  "guide-respite-seniors.html": ("Respite and Breaks When You Care for a Senior in Ontario — Ontario Supported Living","Planned, regular relief is part of the care plan: Ontario Health atHome respite, adult day programs, the Ontario Caregiver Helpline, peer support, and the Canada Caregiver Credit.","article","article"),
+ "jobs.html": ("Support Worker Jobs in Ontario — Ontario Supported Living","A careful job board for support work in Ontario: clear roles, regions and hours, safeguarding duties printed for both sides. No listings yet — founding employers first; the board never certifies a worker.","website","none"),
+ "housing-finder.html": ("Accessible Housing and Respite Finder for Ontario — Ontario Supported Living","A finder for accessible housing and respite stays in Ontario, with a before-you-commit checklist drawn from official Ontario sources. No listings yet — places appear only after verification.","website","none"),
+ "referrals.html": ("Referrals Policy — Ontario Supported Living","How referrals would ever work here: only when relevant, always disclosed, only with consent, and never by automatically sharing anyone's personal information.","website","none"),
 }
 PUBLIC_PAGES = set(SEO)
 
@@ -1185,6 +1198,7 @@ find_items += [("Month-End Without the Chase","45-minute live working session. D
  ("Membership","No members yet. Opens at 25 verified founding people.","Membership","members.html","table"),
  ("Operator Start Here","Screening, house rules, the first month.","Space","operator-start.html","door"),
  ("Announcements","Shared, host-led. House rules and what changed.","Shared","operator-announcements.html","table"),
+ ("Resources & integrations","What exists today, what is planned, and the honest CareDocs position — no client records, no pilot deposit.","Services","operator-resources.html","folder"),
  ("Shared Events","Occasional joint sessions, questions screened first. None scheduled.","Shared","events.html#shared","table")]
 srows="".join(f'''<a class="row" href="{h}"{find_attr(t,d,c)}>{gthumb(k)}
  <span class="grow"><b class="t">{t}</b><p>{d}</p></span><span class="tag">{c}</span></a>''' for t,d,c,h,k in find_items)
@@ -1363,6 +1377,12 @@ write("guidance.html", page("Family guidance","guidance", f'''
  <a class="row" data-find="Aging in place seniors caregivers entry point staying home" href="aging.html">{fthumb("Seniors","home")}<span class="grow"><b class="t">Aging in Place &amp; Seniors — the entry point</b><p>Routes for seniors, families, caregivers and operators, with the numbers behind the door.</p></span><span class="chev">{ic("chev")}</span></a>
  {aging_guide_rows(cat_attr=True)}
  <a class="row" data-find="Funding service navigator programs benefits OAS GIS drug dental respite equipment Ontario federal" href="navigator.html">{fthumb("Navigator","door")}<span class="grow"><b class="t">Funding &amp; service navigator</b><p>Ontario and federal programs with official links and checked dates. Programs decide eligibility — the navigator never promises it.</p></span><span class="chev">{ic("chev")}</span></a>
+</section>
+<section class="surface sheet" style="margin-top:14px">
+ <p class="sectlabel">Phase 2 · built as preview — finding work, housing and respite</p>
+ <a class="row" data-find="Support worker jobs board PSW personal support respite companion employment founding employers" href="jobs.html">{fthumb("Jobs","brief")}<span class="grow"><b class="t">Support worker jobs</b><p>A careful board for support work — roles, regions, hours, safeguarding duties on both sides. No listings yet.</p></span><span class="chev">{ic("chev")}</span></a>
+ <a class="row" data-find="Accessible housing respite finder step-free roll-in shower short stay verify before you commit" href="housing-finder.html">{fthumb("Finder","pinloc")}<span class="grow"><b class="t">Accessible housing &amp; respite finder</b><p>Search by region, type and accessibility features — and a before-you-commit checklist from official Ontario sources. No listings yet.</p></span><span class="chev">{ic("chev")}</span></a>
+ <a class="row" data-find="Referrals policy consent disclosure no automatic sharing personal information" href="referrals.html">{fthumb("Policy","shield")}<span class="grow"><b class="t">Referrals policy</b><p>Only when relevant, disclosed, and with consent — never automatic sharing of anyone's personal information.</p></span><span class="chev">{ic("chev")}</span></a>
 </section>''', door="public"))
 
 # ---- help / crisis / safeguarding ----
@@ -1398,6 +1418,8 @@ DIR_CATS=[("Start here (official)","DSO offices, Passport agencies, ODSP offices
  ("Accessible housing","Housing built or adapted for accessibility — separate from funded group living, and labelled as housing, not care.","access"),
  ("Home modifications","Ramps, lifts, bathroom and kitchen changes, widened doors. The funding routes (modification program, tax credits) are in the navigator.","mods"),
  ("Assistive technology","Mobility aids, hearing and communication technology, monitoring and safety devices — and the programs that help pay for them.","tech"),
+ ("Equipment rental","Wheelchairs, hospital beds, lifts and daily-living equipment rented by the day, week or month — delivery, pickup and sanitising terms printed on the listing, or it does not run.","equip rental"),
+ ("Equipment sales &amp; repair","New and refurbished equipment sales, fitting, service and repair. Warranty and return terms printed on the listing; a sale is never presented as a clinical recommendation.","equip sales"),
  ("Health and home care","Home care, therapies, dental and vision routes, mental-health and dual-diagnosis supports. Information only.","health"),
  ("Planning and rights","Person-directed planning, legal information clinics, advocacy, complaints routes.","rights"),
  ("Money and benefits","ODSP, Passport and RDSP information. Official links only; no advisers sold as vetted.","money"),
@@ -1410,7 +1432,7 @@ write("directory.html", page("Local resources","directory", f'''
 <section class="surface sheet">
  {shead("Local resources","A signpost, not an inspector, referrer, booking service or guarantee. 211 Ontario and DSO already do province-wide referral; this adds curation and plain language without pretending to replace them. <b>No listing exists yet</b> — listings appear only after verification, and none is invented to fill the page.")}
  <div class="pad" style="padding:0 22px 16px">{crisis_block(compact=True)}</div>
- {filterbar([("All categories",""),("Official","official"),("Housing","housing"),("Senior support","senior"),("Modifications","mods"),("Caregiver","caregiver"),("Rights","rights"),("Crisis","crisis")])}
+ {filterbar([("All categories",""),("Official","official"),("Housing","housing"),("Senior support","senior"),("Modifications","mods"),("Equipment","equip"),("Caregiver","caregiver"),("Rights","rights"),("Crisis","crisis")])}
  <p class="note" style="border:0;background:#fff;padding-top:0">At launch: region, category, funded vs private, language, age served and accessibility filters. No star ratings, and no vacancy claims unless a provider updates them on a stated date and accepts responsibility in writing. The chips above filter the category list on this device.</p>
  {dir_rows}
  <p class="sectlabel">Official doors you can use today</p>
@@ -1426,7 +1448,7 @@ write("directory.html", page("Local resources","directory", f'''
  <p style="font-size:14.5px;color:#2a2a27;margin-top:8px"><span class="tag ex">Sponsored</span> Paid placement, if it is ever offered, will carry this label on the listing itself. Sponsorship never changes the order of unpaid results, never appears in the Crisis or Start-here categories, and never buys a "verified" label. No sponsored listing exists today.</p></span></div>
  <p class="sectlabel">Wrong, out of date, or unsafe?</p>
  <div class="row"><span class="grow"><b class="t">Corrections and reports</b>
- <p>Every listing will carry a "Report a problem with this listing" route. Corrections go to the host, who checks them against the source and fixes or hides the listing — safety-related reports first, before routine updates. A complaint about a service itself belongs with the agency, the ministry or the Ombudsman (routes in <a href="help.html" style="color:var(--vio-d);font-weight:750">Help &amp; crisis routes</a>); this directory does not adjudicate, but a verified serious concern can pause a listing pending review. In this preview the route is described, not wired — nothing here collects reports yet.</p></span></div>
+ <p>Every listing will carry a "Report a problem with this listing" route. Corrections go to the host, who checks them against the source and fixes or hides the listing — safety-related reports first, before routine updates. A complaint about a service itself belongs with the agency, the ministry or the Ombudsman (routes in <a href="help.html" style="color:var(--vio-d);font-weight:750">Help &amp; crisis routes</a>); this directory does not adjudicate, but a verified serious concern can pause a listing pending review. In this preview the route is a working on-device form — <a href="reports.html" style="color:var(--vio-d);font-weight:750">Report a listing or concern</a> — which saves only in your browser and transmits nothing until launch wiring exists.</p></span></div>
  <p class="sectlabel">How a listing will look</p>
  <div class="row"><span class="av grey">EX</span><span class="grow"><b class="t">Example listing — not a real organisation</b>
   <p>Category · area served · funded / private / charity status · what they do in two plain sentences · who it is for · how to access · languages · fees as published · source · <b>verified on [date] by [method]</b> · next review date.</p>
@@ -1634,7 +1656,8 @@ write("aging.html", page("Aging in Place & Seniors","aging", f'''
 <section class="surface sheet" style="margin-top:14px">
  <p class="sectlabel">The community part — honestly</p>
  <div class="pad" style="padding:2px 22px 18px">
- <p style="font-size:14.5px;color:#2a2a27">Today, seniors and their caregivers join through the <a href="family-join.html" style="color:var(--vio-d);font-weight:750">family door</a>. Caregiver support and peer help already live there. The guides and navigator above stay public and free whether you join or not. A dedicated seniors and caregivers room — with its own moderation, reporting and anti-scam protections — is Phase 2 of this community's roadmap. It opens only after the need is validated, and nothing about it is promised or sold in advance.</p>
+ <p style="font-size:14.5px;color:#2a2a27">Today, seniors and their caregivers join through the <a href="family-join.html" style="color:var(--vio-d);font-weight:750">family door</a>. Caregiver support and peer help already live there. The guides and navigator above stay public and free whether you join or not.</p>
+ <p style="font-size:14.5px;color:#2a2a27;margin-top:10px"><b>Phase 2 is now built as a preview</b> (December 21, 2026, at the owner's direction): a dedicated <a href="caregiver-community.html" style="color:var(--vio-d);font-weight:750">seniors &amp; caregivers community</a> inside the family door — peer support, ask safely, and respite planning, with moderation, reporting and anti-scam protections designed into every surface — plus a <a href="jobs.html" style="color:var(--vio-d);font-weight:750">support worker job board</a> and an <a href="housing-finder.html" style="color:var(--vio-d);font-weight:750">accessible housing &amp; respite finder</a>. All three are simulations and structures: no members, no jobs and no places exist yet, and launch, listings and any transaction still wait for validation and the standing gates. Nothing is promised or sold in advance. One honest note: the Ontario Caregiver Organization already runs free caregiver peer support today — this community's case rests on the family-and-operator combination, not on being first.</p>
  <p style="font-size:14.5px;color:#2a2a27;margin-top:10px">For organisations: the Ontario <b>Seniors Community Grant Program</b> funds local projects for older adults (grants of $1,000–$25,000 to not-for-profit groups, municipalities and Indigenous governing bodies). Its 2027–28 applications closed on December 17, 2026 — details on the <a href="https://www.ontario.ca/page/seniors-community-grant-program" rel="noopener" style="color:var(--vio-d);font-weight:750">official page</a>. It is a grant for organisations, not a benefit an individual can claim.</p>
  </div>
  <div class="pad" style="padding:0 22px 18px">{crisis_block(compact=True)}</div>
@@ -1660,7 +1683,7 @@ def door_panel(kind):
  <div class="body" style="padding-bottom:18px">
   <p class="gmeta">{ic("home","sm")} <b>Public entry point</b> · Free · New — from the 2027 roadmap</p>
   <h2 class="doortitle">I'm aging in place — or caring for a senior</h2>
-  <p class="desc">For Ontarians staying in their own home as they age, and the family and friends who help them. Plain-language guides on getting help at home, equipment and home changes, respite, and the money programs underneath — plus a funding &amp; service navigator checked against official sources. Caregivers join through the family door today; a dedicated seniors room is Phase 2, after validation.</p>
+  <p class="desc">For Ontarians staying in their own home as they age, and the family and friends who help them. Plain-language guides on getting help at home, equipment and home changes, respite, and the money programs underneath — plus a funding &amp; service navigator checked against official sources. Caregivers join through the family door today; the dedicated seniors &amp; caregivers room is built as a Phase 2 preview inside that door, and opens only when the launch gates clear.</p>
   <ul class="ticklist"><li>{ic("check")}<span>Guides and navigator are public and free — no account needed</span></li>
   <li>{ic("check")}<span>Every program links to its official source, with the date it was checked</span></li>
   <li>{ic("check")}<span>Not a government service, and no program here promises eligibility</span></li></ul>
@@ -1901,6 +1924,7 @@ fam_space("family-support.html","Caregiver Support","binder","Caregivers",
   "This space is reviewed first and with extra care. Pre-approval never relaxes here.",
   "Tell your own health care provider what caregiving actually involves. Many caregivers never do, so nobody adjusts anything."],
  [("guide-caregiver.html","Getting help before you break","Helpline, respite, Ontario Health atHome.","Care","binder"),
+  ("caregiver-community.html","Seniors &amp; caregivers community — Phase 2 preview","A dedicated room set for people caring for a senior: peer support, ask safely, respite planning, anti-scam rules on every surface.","Community","users"),
   ("help.html","Help & crisis routes","9-8-8 any time. People there can stay with you.","Help","table")],
  "No members yet","No support is faked to fill a room. The helplines above are real today; this room opens only with named moderator cover.")
 fam_space("family-stories.html","Stories","table","Stories",
@@ -2132,7 +2156,15 @@ fam_find += [("Announcements","Shared, host-led. House rules and what changed.",
  ("Aging in Place & Seniors","The public entry point for seniors and their caregivers — guides, navigator, local resources.","Aging in place","aging.html","Seniors","home"),
  ("Aging in place at home: the doors, in order","Ontario Health atHome, community supports, equipment, home changes, money.","Guide · Aging in place","guide-aging-home.html","Aging","home"),
  ("Respite and breaks when you care for a senior","atHome respite, adult day programs, the Caregiver Helpline, the caregiver credit.","Guide · Caregivers","guide-respite-seniors.html","Caregivers","binder"),
- ("Funding & service navigator","Ontario and federal programs, official links, checked 2026-12-21.","Navigator","navigator.html","Navigator","door")]
+ ("Funding & service navigator","Ontario and federal programs, official links, checked 2026-12-21.","Navigator","navigator.html","Navigator","door"),
+ ("Seniors & caregivers community","Phase 2 preview: a dedicated room set for people caring for a senior — peer support, ask safely, breaks and respite planning. Family door only; reviewed before anything appears.","Space · family door","caregiver-community.html","Community","users"),
+ ("Caregiver Start Here — seniors & caregivers","House rules, anti-scam protections, escalation routes, and what this room can never be.","Space · family door","caregiver-start.html","Community","shield"),
+ ("Caregiver Peer Support","Peer support for the strain of caring for a senior. Not counselling, not crisis care.","Space · family door","caregiver-peer.html","Community","users"),
+ ("Ask Safely — seniors & caregivers","General questions about senior care systems and next steps. No medical advice, ever.","Space · family door","caregiver-ask.html","Community","phone"),
+ ("Breaks & Respite Planning","Planning real breaks together — adult day programs, in-home respite, short stays.","Space · family door","caregiver-respite.html","Community","binder"),
+ ("Support worker jobs","Board structure for support work: roles, regions, hours. No listings yet — founding employers first.","Jobs","jobs.html","Jobs","brief"),
+ ("Accessible housing & respite finder","Finder structure with a before-you-commit checklist from official sources. No listings yet.","Finder","housing-finder.html","Finder","pinloc"),
+ ("Referrals policy","Only when relevant, disclosed, and with consent. Never automatic sharing of personal information.","Policy","referrals.html","Policy","shield")]
 fsrows="".join(f'''<a class="row" href="{h}"{find_attr(t,d,c)}>{fthumb(lab,k)}
  <span class="grow"><b class="t">{t}</b><p>{d}</p></span><span class="tag">{c}</span></a>''' for t,d,c,h,lab,k in fam_find)
 write("family-search.html", page("Discover","search", f'''
@@ -2170,6 +2202,381 @@ write("admin.html", page("Moderation","feed", sheet(
  <div class="row"><span class="grow"><b class="t">The honest hours</b>
  <p style="font-size:14px">Estimates, not measurements: 5–8 human hours a week at a quiet launch, 10–15 when both doors are active, unpredictable spikes in incident weeks. If hours crowd out EPR, family intake pauses first — decided now, not in a crisis. A simple log outside the platform records date, door, space, action and reason category. No copied post content, no client detail.</p></span></div>''')))
 
+
+# ================= V11: Phase 2 (Issue #1) — built as preview at Captain's direction, Dec 21, 2026 ==========
+# Captain ordered "Phase 2 now", overriding the roadmap's "after validation"
+# sequencing for the BUILD only. Validation still governs launch, listings,
+# transactions and billing: everything below is structure and simulation.
+# No jobs, employers, places, vendors, members or posts exist. Empty states
+# are the honest state. No referral mechanics, affiliate links or tracking.
+
+CG_SCAM = '''
+ <section class="surface sheet"><p class="sectlabel">Anti-scam — read before you post or reply</p>
+  <div class="row"><span class="nic coral" style="width:40px;height:40px;border-radius:50%;display:grid;place-items:center">''' + ic("shield") + '''</span>
+  <span class="grow"><b class="t">Money requests are the red flag</b><p>Anyone asking for gift cards, e-transfers, crypto, a fee to “release” funding, or a deposit to hold a worker, a home or a respite spot gets reported — never paid. Real Ontario programs do not collect money through community posts or private messages.</p></span></div>
+  <div class="row"><span class="grow"><b class="t">Never share, with anyone you met here</b><p>Social Insurance Number (SIN), banking or card details, passwords or one-time codes, health card numbers, home addresses, or any document about the person you care for. No real helper, worker or program needs them in a chat.</p></span></div>
+  <div class="row"><span class="grow"><b class="t">Too-good offers are bait</b><p>Guaranteed funding approval, an instant placement, a worker with no interview, a “senior benefits” caller asking for banking details — report it. Verify any service by calling the number on its official page (ontario.ca, canada.ca, or dial 2-1-1), never a number inside a post.</p></span></div>
+  <div class="row"><span class="grow"><b class="t">Report it — the route is always here</b><p>Reports go to the host and moderators, not into the room. <a href="caregiver-report.html" style="color:var(--vio-d);font-weight:750">Report a post, person or scam</a> — in this preview the form saves on your device only.</p></span></div>
+ </section>'''
+
+CG_ESCALATION = '''
+ <section class="surface sheet"><p class="sectlabel">When it is bigger than this room — escalation</p>
+  <div class="pad" style="padding:2px 22px 18px">''' + crisis_block() + '''</div>
+  <div class="row"><span class="grow"><p style="font-size:14px;color:#3d3d38">Concerns about a service itself go through the agency's own complaints process first, then the ministry or Ombudsman Ontario (1-800-263-1830) — full routes on the <a href="help.html" style="color:var(--vio-d);font-weight:750">help page</a>. This room never investigates a case, never contacts a named home to “check”, and never counsels in private messages. A moderator who sees danger acts on the fixed safeguarding reply, not on discussion.</p></span></div>
+ </section>'''
+
+def cg_report_strip():
+    return '''<div class="row" style="margin-top:14px"><span class="nic coral" style="width:40px;height:40px;border-radius:50%;display:grid;place-items:center">''' + ic("shield") + '''</span>
+ <span class="grow"><b class="t">Something wrong on this surface?</b><p>Report a post, a person, a money request or anything unsafe. Reports go to the host, not the room — and nothing here is monitored around the clock, so danger goes to 9-1-1 first.</p></span>
+ <span style="flex:none"><a class="btn grey" href="caregiver-report.html">Report</a></span></div>'''
+
+def cg_space(file, title, kind, label, desc, rules, links, empty_title, empty_text, extra=""):
+    linkrows = "".join(f'<a class="row" href="{h}">{fthumb(lab,k)}<span class="grow"><b class="t">{t}</b><p>{d}</p></span><span class="chev">{ic("chev")}</span></a>' for h,t,d,lab,k in links)
+    write(file, page(title, "caregiver", f'''
+<section class="surface ghead"><div class="cover" style="height:150px">{fam_scene(label,kind,1200,400)}<span class="covtag">Photograph via Pexels · illustrative</span></div>
+ <div class="body"><p class="crumb"><a href="caregiver-community.html">Seniors &amp; caregivers community</a> › {title}</p>
+ <h1>{title}</h1>
+ <p class="gmeta">{ic("lock","sm")} <b>Private · family door only</b> · Phase 2 preview simulation · Reviewed before anything appears · No identifying detail</p>
+ <p class="desc">{desc}</p>
+ <nav class="tabs"><a class="on" href="{file}">Discussion</a><a href="caregiver-community.html">All rooms</a><a href="guide-respite-seniors.html">Respite guide</a><a href="caregiver-report.html">Report</a><a href="help.html">Help now</a></nav></div></section>
+<div class="feed">
+ {fam_composer("Write for this room… (reviewed before it appears)")}
+ {cg_report_strip()}
+ <article class="surface post"><div class="pinbar">{ic("pin","sm")} Pinned by the host</div>
+  {phead("H","dark","Host",title+" · preview wording",'<span class="tag vio">House rules</span>')}
+  <div class="pad"><div class="txt">{''.join(f"<p>{r}</p>" for r in rules)}</div>
+  <div style="margin-top:13px">{crisis_block(compact=True)}</div></div></article>
+ {extra}
+ <section class="surface sheet"><p class="sectlabel">Start with these</p>{linkrows}
+  <div class="empty"><span class="nic vio">{ic("comment")}</span><h3>{empty_title}</h3><p>{empty_text}</p></div>
+ </section>
+ {CG_SCAM}
+</div>''', door="family"))
+
+write("caregiver-community.html", page("Seniors & caregivers community", "caregiver", f'''
+<section class="surface ghead"><div class="cover" style="height:150px">{fam_scene("Caregivers","binder",1200,400)}<span class="covtag">Photograph via Pexels · illustrative — not a member home</span></div>
+ <div class="body"><p class="crumb"><a href="aging.html">Aging in place</a> › Community</p>
+ <h1>Seniors &amp; caregivers community</h1>
+ <p class="gmeta">{ic("lock","sm")} <b>Private · inside the family door</b> · Phase 2 preview simulation · Reviewed before anything appears</p>
+ <p class="desc">A dedicated room set for Ontarians caring for a senior — a parent, a spouse, a friend — and for seniors supporting each other. <b>There are no members and no posts yet</b>, and the room opens only when the launch gates clear. It follows the same walls as the family door: operators can never see it, and it can never see them.</p>
+ <div class="gacts"><a class="btn" href="caregiver-start.html">Start here — rules &amp; safety</a><a class="btn grey" href="family-join.html">How joining works</a></div>
+ <nav class="tabs"><a class="on" href="caregiver-community.html">Rooms</a><a href="aging.html">Aging in place</a><a href="guide-respite-seniors.html">Respite guide</a><a href="navigator.html">Navigator</a><a href="help.html">Help now</a></nav></div></section>
+<section class="surface sheet" style="margin-top:14px">
+ <p class="sectlabel">The rooms · four · private to this community</p>
+ {''.join(f'<a class="row" href="{h}">{fthumb(lab,k)}<span class="grow"><b class="t">{t}</b><p>{d}</p><p style="margin-top:6px"><span class="tag">Private · family door</span> <span class="tag">Reviewed first</span> <span class="tag">Report route on the page</span></p></span><span class="end"><span class="tag">Empty</span></span><span class="chev">{ic("chev")}</span></a>' for h,t,lab,k,d in [
+  ("caregiver-start.html","Start Here — Seniors &amp; Caregivers","Start","shield","House rules, how review works, anti-scam protections and escalation routes. Land here first."),
+  ("caregiver-peer.html","Caregiver Peer Support","Care","users","Peer support for the strain of caring for a senior. Not counselling, not crisis care."),
+  ("caregiver-ask.html","Ask Safely — Seniors &amp; Caregivers","Ask","phone","General questions about senior-care systems, choices and next steps. No medical advice, ever."),
+  ("caregiver-respite.html","Breaks &amp; Respite Planning","Breaks","binder","Planning real breaks together: adult day programs, in-home respite, short stays — and asking before you break.")])}
+ <p class="note"><b>How this differs from the family door's Caregiver Support room:</b> that room serves families of adults with developmental disabilities. This set serves senior caregivers specifically — different programs, different pressures, same protections. Nobody is moved; people join the room that fits, through the one family door.</p>
+</section>
+<section class="surface sheet" style="margin-top:14px">
+ <p class="sectlabel">The protections, designed in — not bolted on</p>
+ {listrows([
+  "<b>Everything is reviewed before it appears.</b> Posts and comments are held for a human. There is no chat and there are no member direct messages — surfaces that cannot be reviewed first do not exist here.",
+  "<b>A report route on every post surface.</b> Every room carries the same Report button, going to the host — for a post, a person, a money request or anything unsafe.",
+  "<b>Anti-scam rules on every room.</b> The money-request red flags and the never-share list are printed in each room, not buried in a policy page.",
+  "<b>No medical advice. No diagnoses. No client records.</b> “What happened for us” is welcome; “you should take / stop / sign” is not. Nothing about the person you care for that could identify them — ever.",
+  "<b>Escalation is a route, not a thread.</b> Danger goes to 9-1-1, suicidal distress to 9-8-8, service concerns to the agency, ministry and Ombudsman routes. This room never investigates.",
+  "<b>Honest company:</b> the Ontario Caregiver Organization already runs free, province-funded peer support and a 24/7 helpline (1-833-416-2273). If that serves you today, use it today — it is real and this room is a preview."],
+  icon="shield", cls="coral")}
+ {cg_report_strip()}
+</section>
+{CG_ESCALATION}''', door="family"))
+
+cg_space("caregiver-start.html","Start Here — Seniors &amp; Caregivers","binder","Start here",
+ "Welcome, house rules, how review works, anti-scam protections and escalation routes — the map for this room set, in one page.",
+ ["<b>General information and peer support — not advice for one person.</b> Programs decide eligibility; clinicians, lawyers and caseworkers decide cases. Nobody here gives medical advice, and nobody repeats a diagnosis story about another person.",
+  "<b>Not monitored around the clock.</b> Never an emergency line, a reporting channel or an investigator. The crisis block below is the real doors.",
+  "<b>How to post safely:</b> the system, the step and the general situation — never a name, town plus date, photo, document, address or rare detail that points at a person. A human reviews everything first and will help you rewrite, kindly.",
+  "<b>One private door per person.</b> This room set lives inside the family door. Operators cannot see it — not the room names, posts, search results or notifications."],
+ [("caregiver-peer.html","Caregiver Peer Support","Peer support for the strain of caring.","Care","users"),
+  ("caregiver-ask.html","Ask Safely","General questions, answered with official doors.","Ask","phone"),
+  ("guide-respite-seniors.html","Respite and breaks — the guide","Planned, regular relief is part of the care plan.","Guide","binder"),
+  ("caregiver-report.html","Report a post, person or scam","The route is the same on every surface.","Report","shield")],
+ "No member posts yet","Host-led by design. Nothing here is a real member, count or story.")
+
+cg_space("caregiver-peer.html","Caregiver Peer Support","binder","Caregivers",
+ "Peer support for the strain of caring for a senior — the room where “we are coping” does not have to be the record.",
+ ["<b>Peer support is not counselling or crisis care — and it is never medical advice.</b> Distress gets warmth and real routes, never a diagnosis and never a private message. This room is reviewed first, with extra care, and pre-approval never relaxes here.",
+  "<b>Your story is yours; theirs is protected.</b> Talk about what caring costs you. Do not post the other person's health details, routines that identify them, or photos of them.",
+  "Tell your own health care provider what caregiving actually involves. Many caregivers never do, so nobody adjusts anything."],
+ [("guide-respite-seniors.html","Respite and breaks — the guide","Helpline, adult day programs, Ontario Health atHome.","Guide","binder"),
+  ("guide-caregiver.html","Caregiver support — the family guide","Real doors for the person doing the caring.","Care","binder"),
+  ("help.html","Help & crisis routes","9-8-8 any time. People there can stay with you.","Help","table")],
+ "No members yet","No support is faked to fill a room. The Ontario Caregiver Helpline (1-833-416-2273, 24/7) is real today; this room opens only with named moderator cover.")
+
+cg_space("caregiver-ask.html","Ask Safely — Seniors &amp; Caregivers","phone","Ask safely",
+ "General questions about senior-care systems, choices and next steps — answered with official doors and lived experience, never a determination about your situation.",
+ ["<b>No medical advice — for anyone, about anyone.</b> Medication, treatment, capacity and diagnosis questions go to clinicians and official routes. “What happened for us” is welcome; “you should take / stop / sign” is not.",
+  "<b>No identifying detail</b> about the person you care for, a home, a residence or a worker. In a small community, town plus date plus a rare circumstance is a name.",
+  "<b>No individual eligibility determinations.</b> Ontario Health atHome assesses; programs decide. This room helps you ask better questions, sooner."],
+ [("navigator.html","Funding &amp; service navigator","Every program, with official links and checked dates.","Navigator","door"),
+  ("guide-aging-home.html","Aging in place at home: the doors, in order","Assessment first, then supports, equipment, home changes, money.","Guide","home"),
+  ("housing-finder.html","Housing &amp; respite finder","Structure and the before-you-commit checklist. No listings yet.","Finder","pinloc")],
+ "No real questions yet","One fictional example below shows the shape. It is not a question anyone asked, and it comes out before opening.",
+ extra='''<section class="surface sheet"><p class="sectlabel">Topics</p>
+  <div class="row"><span class="av teal">EX</span><span class="grow"><b class="t">The first Ontario Health atHome assessment call is booked. What do people wish they had written down?</b>
+  <p>Fictional layout example · no person, family, date or case behind it · no reply or view counts invented</p></span><span class="tag ex">Example</span></div>
+  <div class="row"><span class="grow"><p style="font-size:14px;color:#3d3d38">See something that breaks the rules — or a money request dressed as help? <a href="caregiver-report.html" style="color:var(--vio-d);font-weight:750">Report it here</a>.</p></span></div></section>''')
+
+cg_space("caregiver-respite.html","Breaks &amp; Respite Planning","binder","Caregivers",
+ "Planning real breaks together — adult day programs, in-home respite and short stays — before exhaustion makes the decision for you.",
+ ["<b>No medical advice — for anyone, about anyone.</b> Medication, treatment and care-plan questions go to clinicians and official routes, not this room.",
+  "<b>Breaks are part of the care plan, not a reward for collapsing.</b> Plan them while there is energy to choose well.",
+  "<b>No listings, bookings or introductions in this room.</b> Finding actual respite goes through Ontario Health atHome, 2-1-1 and the finder — this room is for planning and peer experience, in general terms.",
+  "<b>No worker recommendations by name.</b> Hiring help is done through the job board's safeguarding route or an agency — never through a thread or a private message."],
+ [("guide-respite-seniors.html","Respite and breaks — the guide","atHome respite, adult day programs, the helpline, the caregiver credit.","Guide","binder"),
+  ("housing-finder.html","Housing &amp; respite finder","Short-stay respite is a finder category — structure only, no listings yet.","Finder","pinloc"),
+  ("navigator.html","Programs that help pay","Respite and caregiver support in the navigator, checked 2026-12-21.","Navigator","door")],
+ "No plans posted yet","Nothing is booked, listed or promised here. Real respite starts with an Ontario Health atHome assessment (1-833-515-1234) or a 2-1-1 call — both real today.")
+
+write("caregiver-report.html", page("Report a concern", "caregiver", f'''
+<section class="surface sheet">
+ {shead("Report a post, person or scam","Reports go to the host and moderators — never into the room, and never to the person reported. Reporting is how this community stays safe; there is no penalty for a good-faith report that turns out to be a misunderstanding.")}
+ <div class="row"><span class="nic coral" style="width:44px;height:44px;border-radius:12px;display:grid;place-items:center">{ic("shield")}</span>
+ <span class="grow"><b class="t">Danger first, forms second</b><p>If someone may be in immediate danger, call <b>9-1-1</b> now. If you are thinking about suicide, call or text <b>9-8-8</b>. Do not wait for this form — it is not monitored around the clock.</p></span></div>
+ <div class="row"><span class="grow"><b class="t">Reporting a scam or money request?</b><p>The red flags: gift cards, e-transfers, crypto, a fee to “release” funding, or a deposit to hold a worker, a home or a respite spot. Never pay, and never share a Social Insurance Number (SIN), banking details, passwords or codes, a health card number, or documents about the person you care for. The full anti-scam rules live in <a href="caregiver-start.html" style="color:var(--vio-d);font-weight:750">Start Here</a>.</p></span></div>
+ <p class="note" style="border:0"><b>Working preview form:</b> it saves on this device only — nothing is transmitted, and no report is received by anyone in this preview. At launch this form sends to the host's moderation queue. Read the <a href="privacy.html"><b>Privacy Policy</b></a>.</p>
+ <div class="formpad"><form data-preview-form="caregiver-report" novalidate>
+  <label class="f">What are you reporting?<select name="kind" required><option value="">Choose one</option><option>A post or comment</option><option>A person or account</option><option>A scam or money request</option><option>Identifying information about someone</option><option>Something unsafe</option><option>Other</option></select></label>
+  <label class="f">Where did you see it?<select name="where" required><option value="">Choose one</option><option>Start Here — Seniors &amp; Caregivers</option><option>Caregiver Peer Support</option><option>Ask Safely — Seniors &amp; Caregivers</option><option>Breaks &amp; Respite Planning</option><option>Another family-door space</option><option>Outside the community (message, call, email)</option></select></label>
+  <label class="f">What happened, in general terms<textarea rows="4" name="detail" required></textarea><small>Describe the behaviour, not the person. Do not paste private messages, documents, health details or anyone's address — moderators will ask if they need more, through the launch contact route.</small></label>
+  <label class="f" style="display:flex;gap:11px;align-items:flex-start;font-weight:600"><input type="checkbox" name="agree" required style="width:24px;height:24px;flex:none"> I understand this preview saves on my device only, and that danger goes to 9-1-1 first.</label>
+  <p class="ferr" data-err role="alert" hidden></p>
+  <button class="btn" type="submit" style="width:100%;justify-content:center;padding:14px">Save my preview report</button></form>
+  <div class="confirm" data-confirm hidden></div></div>
+ <p class="sectlabel">What happens after a real report</p>
+ {listrows([
+  "A human reads it. Safety-related reports are handled before routine moderation, on the same working day they are seen.",
+  "Content that breaks the rules is held or removed; a money request is removed and the account restricted while it is checked.",
+  "Anything suggesting abuse, neglect or imminent harm gets the fixed safeguarding reply with real routes — the community does not investigate, and does not contact a named home to “check”.",
+  "The moderation log records the date, room, action and reason category only — no copied post content, no client detail."],
+  icon="shield", cls="coral")}
+ <div class="pad" style="padding:16px 22px 20px">{crisis_block(compact=True)}</div>
+</section>''', door="family"))
+
+# ---- public report route (listings, jobs, directory) ----
+write("reports.html", page("Report a listing or concern", "directory", f'''
+<section class="surface sheet">
+ {shead("Report a listing, job or concern","One route for problems with anything public here: a directory listing, a job post, a housing or respite listing, or a scam using this site's name. Reports go to the host, who checks them against the source — safety-related reports first.")}
+ <p class="note" style="border:0"><b>Working preview form:</b> it saves on this device only — nothing is transmitted in this preview. At launch this form sends to the host. A complaint about a service itself belongs with the agency, the ministry or Ombudsman Ontario (1-800-263-1830); this route can pause a listing, it does not adjudicate the service.</p>
+ <div class="formpad"><form data-preview-form="report" novalidate>
+  <label class="f">What is the problem with?<select name="kind" required><option value="">Choose one</option><option>A directory listing</option><option>A job post</option><option>A housing or respite listing</option><option>Wrong or out-of-date information</option><option>A scam or money request</option><option>Something unsafe</option><option>Other</option></select></label>
+  <label class="f">Which page or listing?<input name="where" required><small>A page name or link is enough. Do not include anyone's private information.</small></label>
+  <label class="f">What is wrong, in general terms<textarea rows="4" name="detail" required></textarea><small>Do not paste documents, health details or addresses.</small></label>
+  <label class="f" style="display:flex;gap:11px;align-items:flex-start;font-weight:600"><input type="checkbox" name="agree" required style="width:24px;height:24px;flex:none"> I understand this preview saves on my device only, and that immediate danger goes to 9-1-1.</label>
+  <p class="ferr" data-err role="alert" hidden></p>
+  <button class="btn" type="submit" style="width:100%;justify-content:center;padding:14px">Save my preview report</button></form>
+  <div class="confirm" data-confirm hidden></div></div>
+ <div class="pad" style="padding:16px 22px 20px">{crisis_block(compact=True)}</div>
+</section>''', door="public"))
+
+# ---- support worker job board ----
+JOB_LANES = [
+ ("personal-support","Personal support worker (PSW)","Full-time · part-time · casual","Province-wide templates","Bathing, dressing, mobility help, meals and daily living — in a home, a residence or the community. Employers set duties and required credentials on the real post."),
+ ("respite","Respite worker","Part-time · casual · weekends","Province-wide templates","Planned relief for a caregiver: companionship, supervision and routine care while the caregiver rests. Short, regular shifts are the shape of this work."),
+ ("companionship","Companion / homemaker","Part-time · casual","Province-wide templates","Company, light housekeeping, meal preparation, errands and rides. No personal care unless the real post says so and the worker is qualified."),
+ ("overnight","Overnight support","Nights · casual","Province-wide templates","Awake or sleep-in overnight presence so a caregiver can sleep. The real post must say which — they are different jobs."),
+ ("driver","Driver / community outings","Casual · part-time","Province-wide templates","Rides to appointments and programs, and help getting in and out safely. Vehicle, insurance and licence duties belong on the real post."),
+]
+job_lane_rows = "".join(f'''<div class="row" data-jrole="{r}" data-row><span class="nic amber" style="width:44px;height:44px;border-radius:12px;display:grid;place-items:center">{ic("brief")}</span>
+ <span class="grow"><b class="t">{t}</b><p>{d}</p>
+ <p style="margin-top:6px"><span class="tag">{hrs}</span> <span class="tag">{reg}</span> <span class="tag ex">Role template — not an opening</span></p></span>
+ <span style="flex:none"><a class="btn grey" href="job-detail.html">See the post template</a></span></div>''' for r,t,hrs,reg,d in JOB_LANES)
+write("jobs.html", page("Support worker jobs", "jobs", f'''
+<section class="surface sheet">
+ {shead("Support worker jobs","A careful board for support work in Ontario — personal support, respite, companionship and overnight help. <b>There are no listings yet.</b> Founding employers post first, after the launch gates clear, and every post is reviewed before it appears.")}
+ <div class="pad" style="padding:0 22px 4px">
+  <div style="display:flex;gap:10px;align-items:center;background:#f0efec;border-radius:99px;padding:4px 8px 4px 18px">{ic("search")}
+  <input id="jq" type="search" aria-label="Search job role templates" placeholder="Search roles — try “respite”, “overnight”, “driver”…" style="border:0;background:transparent;padding:11px 4px;color:var(--ink)"></div>
+  <p class="sectlabel" style="padding-left:0">Role</p>
+  {_chips("jrolebar",[("All roles","all"),("Personal support","personal-support"),("Respite","respite"),("Companion","companionship"),("Overnight","overnight"),("Driver","driver")])}
+  <p class="note" style="border:0;background:#fff;padding-left:0">Region and hours filters switch on with real listings — a filter over an empty board would only pretend to find something. Today every search ends at the same honest place: <b>0 openings</b>.</p>
+ </div>
+ {job_lane_rows}
+ <div class="empty" id="jores" style="display:none"><span class="nic vio">{ic("search")}</span><h3>No role template matches</h3><p>Try a shorter word — or clear the search. Openings themselves: there are none yet, under any filter.</p></div>
+ <div class="empty"><span class="nic amber">{ic("brief")}</span><h3>No openings yet — founding employers first</h3>
+ <p>The board opens to a small set of founding employers whose posts can be reviewed properly. No job is invented to make the board look busy, and no employer is listed who has not posted.</p>
+ <p style="margin-top:14px"><a class="btn" href="job-post.html">Post a job — employer flow</a></p></div>
+ <p class="sectlabel">Safeguarding — both sides, in plain language</p>
+ <div class="row"><span class="grow"><b class="t">The board does not certify workers</b>
+ <p>Vetting is the employer's duty, and it stays the employer's duty. Before anyone works in a home, the employer interviews them, checks references, and runs the checks the role requires — including a police or vulnerable-sector check where the role calls for one. A post appearing here means it passed a wording and completeness review, nothing more. Employers also carry their own obligations under Ontario's Employment Standards Act, 2000 (ESA) — the official guide is linked below.</p></span></div>
+ <div class="row"><span class="grow"><b class="t">Workers: the rules that protect you</b>
+ <p>Never pay a fee to get a job, never send banking details, your Social Insurance Number (SIN) or ID photos to someone you met through a post, and meet a new employer in a public place or with someone who knows where you are, first. A real employer explains duties, pay and hours in writing before you start. If a post asks for money or documents up front, <a href="reports.html" style="color:var(--vio-d);font-weight:750">report it</a>.</p></span></div>
+ <div class="row"><span class="grow"><b class="t">Families hiring directly</b>
+ <p>Hiring a worker yourself makes you an employer, with an employer's duties — pay, hours, records and safety. Ontario Health atHome (1-833-515-1234) and agencies exist precisely because that is real work. The <a href="housing-finder.html" style="color:var(--vio-d);font-weight:750">before-you-commit checklist</a> habits apply here too: get it in writing, check the official source, and never pay in advance for care that has not happened.</p>
+ <p style="margin-top:7px"><a class="btn grey" href="https://www.ontario.ca/document/your-guide-employment-standards-act-0/small-business" rel="noopener">Ontario's official ESA guide for employers</a></p></span></div>
+</section>
+<script>
+(function(){{
+ var rows=[].slice.call(document.querySelectorAll('[data-jrole]'));
+ var role='all', q='';
+ function apply(){{ var n=0; rows.forEach(function(r){{ var ok=(role==='all'||r.dataset.jrole===role)&&(!q||r.textContent.toLowerCase().indexOf(q)>-1); r.style.display=ok?'':'none'; if(ok)n++; }});
+  var nr=document.getElementById('jores'); if(nr)nr.style.display=n?'none':''; }}
+ var bar=document.getElementById('jrolebar');
+ if(bar)bar.querySelectorAll('button').forEach(function(b){{ b.addEventListener('click',function(){{ bar.querySelectorAll('button').forEach(function(x){{x.classList.remove('on');x.setAttribute('aria-pressed','false');}}); b.classList.add('on'); b.setAttribute('aria-pressed','true'); role=b.dataset.nv; apply(); }}); }});
+ var inp=document.getElementById('jq'); if(inp)inp.addEventListener('input',function(){{ q=inp.value.toLowerCase().trim(); apply(); }});
+ apply();
+}})();
+</script>''', door="public"))
+
+write("job-detail.html", page("Job post — template", "jobs", f'''
+<section class="surface sheet">
+ {shead("Job post — template","This page is the template every real post will follow. The brackets are fields, not a job: no employer has posted, nobody is hiring through this page, and the Apply button does not exist until a real, reviewed post does.")}
+ <div class="row"><span class="grow"><b class="t">[Role — set by the employer]</b>
+ <p>[Region — city or area only, never a home address] · [Hours — full-time / part-time / casual, days and times] · [Pay — range or rate, set by the employer and printed here; a post without pay does not run at launch]</p>
+ <p style="margin-top:6px"><span class="tag ex">Template — not an opening</span> <span class="tag">Reviewed before it appears</span></p></span></div>
+ <p class="sectlabel">The work</p>
+ <div class="row"><span class="grow"><p style="font-size:14.5px;color:#2a2a27">[Duties in plain language: the actual tasks, the setting, who the worker reports to, and what a normal shift looks like. No duties are implied beyond this list.]</p></span></div>
+ <p class="sectlabel">What the employer requires</p>
+ <div class="row"><span class="grow"><p style="font-size:14.5px;color:#2a2a27">[Credentials, experience, language, driver's licence or vehicle — only what the role genuinely requires. The employer verifies every one of them; the board does not.]</p></span></div>
+ <p class="sectlabel">Before you apply — read this</p>
+ {listrows([
+  "<b>The board does not certify workers, and a post is not a reference.</b> The employer interviews, checks references and runs the checks the role requires.",
+  "<b>Never pay to apply, and never send banking details, your Social Insurance Number (SIN) or ID photos through a post.</b> A real employer asks for those only after a real offer, through their own process.",
+  "<b>Meet safely first:</b> a public place, or tell someone where you are going. Duties, pay and hours belong in writing before the first shift."],
+  icon="shield", cls="coral")}
+ <p class="sectlabel">Something wrong with a post?</p>
+ <div class="row"><span class="grow"><p style="font-size:14.5px;color:#2a2a27">Wrong details, a fee request, or anything unsafe: <a href="reports.html" style="color:var(--vio-d);font-weight:750">report it here</a>. Safety-related reports are handled first, and a reported post can be paused pending review.</p></span></div>
+ <p style="padding:4px 22px 20px"><a class="btn grey" href="jobs.html">Back to the board</a></p>
+</section>''', door="public"))
+
+write("job-post.html", page("Post a job — employers", "jobs", f'''
+<section class="surface sheet">
+ {shead("Post a job — the employer flow","Employers post; a human reviews; then — at launch — the post appears. Nothing posts itself, nothing is charged in this preview, and job-post pricing from the roadmap is an untested hypothesis, not a fee: no price is quoted here because none has been validated or approved.")}
+ <p class="note" style="border:0"><b>Working preview form:</b> it saves on this device only — nothing is transmitted, no post is created, and the board is not open. At launch this form enters the review queue described below.</p>
+ <div class="formpad"><form data-preview-form="job-post" novalidate>
+  <label class="f">Organisation or employer name<input name="org" required autocomplete="organization"></label>
+  <label class="f">Work email<input type="email" name="email" required autocomplete="email"><small>Applications and review questions go here at launch — never a personal inbox you cannot secure.</small></label>
+  <label class="f">Role<select name="role" required><option value="">Choose one</option><option>Personal support worker (PSW)</option><option>Respite worker</option><option>Companion / homemaker</option><option>Overnight support</option><option>Driver / community outings</option><option>Other support role</option></select></label>
+  <label class="f">Region<input name="region" required><small>City or area only. Never a home address — the worker learns the exact location from you, after your own checks.</small></label>
+  <label class="f">Hours<select name="hours" required><option value="">Choose one</option><option>Full-time</option><option>Part-time</option><option>Casual / on-call</option><option>Weekends</option><option>Nights</option></select></label>
+  <label class="f">Pay — range or rate<input name="pay" required><small>Printed on the post. A post without pay does not run at launch.</small></label>
+  <label class="f">Duties, in plain language<textarea rows="4" name="duties" required></textarea><small>The actual tasks and setting. No resident or client information, ever — describe the work, not the person.</small></label>
+  <label class="f">What you require<textarea rows="3" name="requires"></textarea><small>Credentials and experience the role genuinely requires. You verify them; the board does not.</small></label>
+  <label class="f" style="display:flex;gap:11px;align-items:flex-start;font-weight:600"><input type="checkbox" name="vetting" required style="width:24px;height:24px;flex:none"> I understand vetting is my duty as the employer — interviews, references, and the checks the role requires — and that this board does not certify workers.</label>
+  <label class="f" style="display:flex;gap:11px;align-items:flex-start;font-weight:600"><input type="checkbox" name="agree" required style="width:24px;height:24px;flex:none"> I understand this preview saves on my device only, the board is not open, and no fee is charged or quoted today.</label>
+  <p class="ferr" data-err role="alert" hidden></p>
+  <button class="btn" type="submit" style="width:100%;justify-content:center;padding:14px">Save my preview post</button></form>
+  <div class="confirm" data-confirm hidden></div></div>
+ <p class="sectlabel">What review checks</p>
+ {listrows([
+  "Completeness: role, region, hours and pay are all present, in plain language.",
+  "Safety: no client information, no home address, no request that workers pay or send documents up front.",
+  "Honesty: duties match the title, and requirements match the role. Anything else is sent back with a specific reason, not a form letter."])}
+</section>''', door="public"))
+
+# ---- accessible housing + respite finder ----
+FINDER_CHECKLIST = [
+ ("Get the care picture first","If care is part of the move, start with Ontario Health atHome. It assesses needs, decides eligibility for funded home care and builds the care plan — before you fall in love with a building. Call 1-833-515-1234.","https://www.ontario.ca/page/home-community-care","ontario.ca — Home and community care"),
+ ("Know which kind of place it is","Long-term care homes, retirement homes and supportive housing are different products with different care, costs and oversight. Ontario's own comparison lays them side by side — read it before comparing prices.","https://www.ontario.ca/page/supportive-housing-options","ontario.ca — Supportive housing options"),
+ ("For a rental, get the standard lease","Most private residential tenancies in Ontario must use the standard form of lease, and a lease cannot take away rights under the Residential Tenancies Act. (Care homes and most social and supportive housing are exceptions — another reason to know which kind of place it is.)","http://www.ontario.ca/page/guide-ontarios-standard-lease","ontario.ca — Guide to Ontario's standard lease"),
+ ("Check fire safety like it matters — it does","For rental homes, the Ontario Fire Code puts working smoke alarms on every storey and outside all sleeping areas, and carbon monoxide alarms where the home has a fuel-burning appliance, fireplace or attached garage. Ask who tests them, and when they were last tested.","http://www.ontario.ca/document/fire-safety-guidebook/rental-home-fire-safety","ontario.ca — Rental home fire safety"),
+ ("Walk the route the person will actually live","Step-free entry is a claim; the lived route is the test: door widths, bathroom access, the roll-in shower or tub transfer, elevator reliability, lighting, and the distance to meals, laundry and outdoors — at the person's pace, with their equipment.","",""),
+ ("Get every cost and every exit term in writing","Rent or fees, what care is included, what costs extra, what happens as needs grow, and what it takes to leave. If a term cannot be written down, it does not exist.","",""),
+ ("Cross-check locally with 2-1-1","211 Ontario is the live, local register of community services — if a place or program is real and local, 211 usually knows it, free and in 150+ languages.","https://on.211.ca","on.211.ca"),
+]
+finder_check_rows = "".join(f'''<div class="row"><span class="nic teal" style="width:40px;height:40px;border-radius:50%;display:grid;place-items:center">{ic("check","sm")}</span>
+ <span class="grow"><b class="t">{t}</b><p>{d}</p>{f'<p style="margin-top:5px"><a href="{u}" rel="noopener" style="color:var(--vio-d);font-weight:700">Official source: {src}</a></p>' if u else ''}</span></div>''' for t,d,u,src in FINDER_CHECKLIST)
+write("housing-finder.html", page("Housing & respite finder", "finder", f'''
+<section class="surface sheet">
+ {shead("Accessible housing &amp; respite finder","One finder for two searches families actually make: an accessible place to live, and a short respite stay that gives a caregiver a real break. Search by region, type and accessibility features below. <b>There are no listings yet.</b> Places appear only after verification — and the checklist under the search is the part worth using today.")}
+ <div class="pad" style="padding:0 22px 4px">
+  <p class="sectlabel" style="padding-left:0">Type</p>
+  {_chips("ftypebar",[("Accessible housing","housing"),("Respite stay","respite")])}
+  <p class="sectlabel" style="padding-left:0">Region</p>
+  {_chips("fregbar",[("All Ontario","all"),("Toronto &amp; GTA","gta"),("Ottawa &amp; East","east"),("Hamilton &amp; Niagara","hamilton"),("Southwest","southwest"),("Central","central"),("North","north")])}
+  <p class="sectlabel" style="padding-left:0">Accessibility &amp; stay features</p>
+  {_chips("ffeatbar",[("Any features","all"),("Step-free entry","stepfree"),("Roll-in shower","rollin"),("Elevator access","elevator"),("24-hour support","support"),("Meals included","meals"),("Short stay / trial","shortstay")])}
+  <p id="fcount" class="note" style="border:0;background:#fff;padding-left:0" role="status"></p>
+ </div>
+ <div class="empty"><span class="nic teal">{ic("pinloc")}</span><h3>No places listed yet — under every filter</h3>
+ <p>That is the honest result today, whichever combination you choose above. Founding supply comes first: verified operators and providers, checked the directory way — confirmed directly, dated, re-verified on a schedule, hidden when expired. No place is invented to make the finder look useful.</p>
+ <p style="margin-top:14px;display:flex;gap:9px;flex-wrap:wrap;justify-content:center"><a class="btn grey" href="directory.html">The directory — official doors today</a><a class="btn grey" href="housing-detail.html">See the listing template</a></p></div>
+ <p class="sectlabel">Before you commit — the checklist</p>
+ <p class="note" style="border:0;background:#fff">Drawn from official Ontario sources only, checked 2026-12-21. It works for a listing found anywhere — here, through 211, or on a fridge-door recommendation.</p>
+ {finder_check_rows}
+ <p class="note">If an official page ever disagrees with this checklist, the official page is right. Found a problem with this page itself? <a href="reports.html" style="color:var(--vio-d);font-weight:700">Report it here</a>.</p>
+</section>
+<script>
+(function(){{
+ var type='housing', reg='all', feat='all';
+ function apply(){{ var cnt=document.getElementById('fcount'); if(cnt)cnt.textContent='0 places match — no places are listed yet. The checklist below is the working part of this page today.'; }}
+ function wire(id,set){{ var bar=document.getElementById(id); if(!bar)return;
+  bar.querySelectorAll('button').forEach(function(b){{ b.addEventListener('click',function(){{ bar.querySelectorAll('button').forEach(function(x){{x.classList.remove('on');x.setAttribute('aria-pressed','false');}}); b.classList.add('on'); b.setAttribute('aria-pressed','true'); set(b.dataset.nv); apply(); }}); }}); }}
+ wire('ftypebar',function(v){{type=v;}}); wire('fregbar',function(v){{reg=v;}}); wire('ffeatbar',function(v){{feat=v;}});
+ apply();
+}})();
+</script>''', door="public"))
+
+write("housing-detail.html", page("Housing listing — template", "finder", f'''
+<section class="surface sheet">
+ {shead("Housing / respite listing — template","This page is the template every real listing will follow. The brackets are fields, not a place: nothing here is for rent, no stay can be booked, and no provider stands behind this page.")}
+ <div class="row"><span class="grow"><b class="t">[Place name — verified before it ever appears]</b>
+ <p>[Type: accessible housing / respite stay] · [Region — area only] · <span class="tag teal">Verified [date] by [method]</span> or <span class="tag">Self-reported — not independently confirmed</span> · Sponsored listings, if ever offered, carry the label on the listing itself.</p>
+ <p style="margin-top:6px"><span class="tag ex">Template — not a place</span></p></span></div>
+ <p class="sectlabel">The lived route</p>
+ <div class="row"><span class="grow"><p style="font-size:14.5px;color:#2a2a27">[Step-free entry, door widths, bathroom set-up, elevator, lighting, distances — described as measured or as reported, and labelled which. Marketing words like “accessible” never appear without the specifics underneath them.]</p></span></div>
+ <p class="sectlabel">Care, cost and leaving</p>
+ <div class="row"><span class="grow"><p style="font-size:14.5px;color:#2a2a27">[Who provides care, if anyone — housing is not care unless a named provider says so. Full cost, what is extra, what happens as needs grow, and the exit terms, in writing.]</p></span></div>
+ <p class="sectlabel">Before you commit</p>
+ <div class="row"><span class="grow"><p style="font-size:14.5px;color:#2a2a27">Run the finder's <a href="housing-finder.html" style="color:var(--vio-d);font-weight:750">before-you-commit checklist</a> against any real place — assessment first, kind of place, standard lease, fire safety, the lived route, everything in writing, and a 2-1-1 cross-check.</p></span></div>
+ <p class="sectlabel">Something wrong with a listing?</p>
+ <div class="row"><span class="grow"><p style="font-size:14.5px;color:#2a2a27"><a href="reports.html" style="color:var(--vio-d);font-weight:750">Report it here</a> — corrections are checked against the source, safety reports go first, and a verified serious concern can pause a listing pending review.</p></span></div>
+ <p style="padding:4px 22px 20px"><a class="btn grey" href="housing-finder.html">Back to the finder</a></p>
+</section>''', door="public"))
+
+# ---- referrals policy ----
+write("referrals.html", page("Referrals policy", "referrals", f'''
+<section class="surface sheet">
+ {shead("Referrals policy","How a referral would ever happen here — written down before any referral exists, so the rule is older than the temptation. Today there are no referral mechanics on this site: no affiliate links, no referral codes, no tracking, and no sharing of anyone's information with any provider.")}
+ <div class="prose">
+ <h2>The rule, in one paragraph</h2>
+ <p>A referral is made only when it is genuinely relevant to the person asking, the relationship behind it is disclosed in plain language at the moment of the referral, and the person consents first. Personal information is never shared automatically, never sold, and never sent anywhere because a form was filled in for another purpose.</p>
+ <h2>What that means in practice</h2>
+ <p><b>Relevant, or not at all.</b> A referral answers the need in front of us — a program, a service, a next step. It is never a slot to fill or a partner to feed.</p>
+ <p><b>Disclosed, every time.</b> If this community could ever receive money, credit or any other benefit from a referral, that fact is stated on the referral itself, before anyone acts on it. An undisclosed benefit makes the referral a breach of this policy, full stop.</p>
+ <p><b>Consent first, per referral.</b> Passing someone's name, contact details or situation to a provider needs that person's explicit consent for that specific referral. Consent to join the community is not consent to be referred. Consent given once is not consent forever, and it can be withdrawn.</p>
+ <p><b>No automatic sharing.</b> Nothing a member posts, asks or saves is used to source clients for anyone. Private family-door and caregiver content is never mined for referrals — the moment families suspect a door exists to feed providers, both doors die.</p>
+ <p><b>Safety outranks placement.</b> Paid placement never changes the order of unpaid results, never buys a “verified” label, and never appears in crisis routes. No payment of any kind touches the placement of a vulnerable person without explicit legal advice first.</p>
+ <p><b>Providers are verified the directory way.</b> Confirmed against an official source or directly with the provider, dated, re-verified on a schedule, and labelled verified, self-reported or sponsored — the same labels as the <a href="directory.html">directory</a>.</p>
+ <h2>What exists today</h2>
+ <p>Links to official programs (the <a href="navigator.html">navigator</a>) and official doors (the <a href="directory.html">directory</a>) are information, not referrals: nobody pays for them, nobody is tracked through them, and no personal information travels with them. If a true referral service is ever proposed, it needs its own owner review, legal advice, and a change to this page — published before the service starts, not after.</p>
+ <h2>Questions or a problem?</h2>
+ <p>If you believe a referral broke this policy, <a href="reports.html">report it here</a>. The policy itself is part of the community's <a href="terms.html">Terms &amp; Community Rules</a> at launch.</p>
+ </div>
+</section>''', door="public"))
+
+# ---- operator resources & integrations ----
+write("operator-resources.html", page("Resources & integrations", "opres", f'''
+<section class="surface sheet">
+ {shead("Resources &amp; integrations","What an operator actually has here today, what is honestly planned, and what is not coming. Nothing on this page is for sale, and nothing here touches a client record.")}
+ <p class="sectlabel">Exists today</p>
+ {''.join(f'<a class="row" href="{h}"><span class="nic {c}" style="width:44px;height:44px;border-radius:12px;display:grid;place-items:center">{ic(i)}</span><span class="grow"><b class="t">{t}</b><p>{d}</p></span><span class="chev">{ic("chev")}</span></a>' for i,c,t,d,h in [
+  ("book","pink","Lessons, with sources and limits printed in them","Month-end, QAM and the daily log, Serious Occurrence clocks — written from the paperwork as it actually works.","education.html"),
+  ("folder","blue","Blank tools that download","Chase list, clock map, training-expiry tracker, inspection checklist, documentation self-check. Blank by design.","resources.html"),
+  ("users","vio","The screened operator room — the design","Spaces for systems, counts and hours, reviewed before anything appears — a labelled simulation today. The real room opens only when 25 verified founding operators are committed.","spaces.html"),
+  ("brief","dark","Services, stated plainly","The diagnostic is not sellable today; the triage call is capped and free. Nothing is buyable here.","services.html"),
+  ("brief","amber","The job board — as an employer","Founding employers first. Vetting stays the employer's duty; the board does not certify workers.","jobs.html")])}
+ <p class="sectlabel">CareDocs — the honest position</p>
+ <div class="row"><span class="nic coral" style="width:44px;height:44px;border-radius:12px;display:grid;place-items:center">{ic("shield")}</span>
+ <span class="grow"><b class="t">CareDocs cannot hold client records today</b>
+ <p>Its data flow, PIN-only sign-in and unproven hosting, backups and retention were reviewed and found short of that use. So: no pilot deposit is invited, no records pilot is sold, and the community never becomes a workaround for client data. A records pilot would need functionality, hosting, access controls, backups and an independent security review verified for that use — plus contract, privacy, insurance and funder gates. That hardening is its own scoped project, never hidden inside a pilot price.</p></span><span class="tag ex">Gated</span></div>
+ <p class="sectlabel">Planned — ideas under evaluation, none built, none promised</p>
+ {listrows([
+  "<b>Calendar exports of your own deadlines</b> — the clock map's dates, out to the calendar your team already uses. Your dates, your file; no client information involved.",
+  "<b>Spreadsheet round-trips for the blank tools</b> — fill the chase list or expiry tracker in the tool you have, bring it back without retyping. Blank-structure only.",
+  "<b>A digest of your own door's activity</b> — replies and session reminders, per-type opt-in, never bundled with screening.",
+  "Each of these ships only if it survives the same gates as everything else: useful to a real operator, safe by design, and honest about what it does not do."])}
+ <p class="sectlabel">Not coming</p>
+ {listrows([
+  "No client records in the community, the tools or any integration — not now, not as a “temporary” upload.",
+  "No software that files, signs or decides anything for an operator. Determinations stay with operators, funders, clinicians and lawyers.",
+  "No selling to families, and no access to family-door content, demand or posts — in any integration, ever."],
+  icon="shield", cls="coral")}
+</section>'''))
+print("V11 pages added")
 
 # ================= V5: Privacy Policy + Terms / Community Rules (public pages) =================
 def _legal(title, tagline, body):

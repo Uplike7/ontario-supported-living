@@ -100,3 +100,24 @@ redeployed and verified live (200, noindex + robots intact). Launch build
 rebuilt locally only, NOT deployed (sitemap now 27 public URLs). Full
 report + competitor/demand note:
 ~/workspace/goals/managed-care-documentation-service-for-group-homes/files/community-v10-build-2026-12-21/
+
+---
+
+# Preview deployment — V11, 2026-12-21 (Phase 2 of Issue #1)
+
+V11 builds Phase 2 of the 2027 roadmap (GitHub Issue #1) into the preview, at
+the owner's direction ("Phase 2 now" — build sequencing overridden; launch,
+listings, transactions and billing remain validation-gated).
+
+New pages (14; 78 total): caregiver community hub + 4 rooms + report form
+(family door), public reports form, support worker job board + detail template
++ employer post flow, accessible housing & respite finder + listing template,
+referrals policy, operator resources & integrations. Directory gained
+equipment rental / sales & repair categories (zero invented vendors).
+Public sitemap draft: 30 URLs. Service worker cache: osl-public-v11.
+
+Honesty state unchanged: no jobs, listings, providers, members or posts exist;
+empty states are the honest state; no analytics, tracking, referral mechanics,
+affiliate links, signups or payments anywhere. Launch build rebuilt to parity
+locally, NOT deployed. Preview deploy only, via the vault-token wrangler
+wrapper, project `ontario-supported-living-preview`.
