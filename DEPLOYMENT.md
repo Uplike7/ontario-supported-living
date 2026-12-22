@@ -54,3 +54,22 @@ reasoning. Strip reads "Preview · V8.1". Preview redeployed and verified
 live (200, noindex + robots intact). Launch build rebuilt locally only,
 NOT deployed. Full report:
 ~/workspace/goals/managed-care-documentation-service-for-group-homes/files/community-v81-build-2026-12-21/REPORT.md
+
+## V9 — 2026-12-21 (commit 899e125)
+
+World-class platform build-out: onboarding completed (operator/family
+welcome pages with first-week checklists), full pages for all operator
+discussion spaces, event detail pages with on-device RSVP states,
+notification preference toggles, richer search zero-result states,
+skip link + reduced-motion + print CSS, image variant routing
+(480w/800w) cutting page weight ~40-50%. 60 pages. Better Design
+hosted review of new surfaces: 0 critical, long sentences fixed,
+word/action-count adjudicated (56 hosted calls cumulative for
+December). Independent audit: SHIP for preview, 60/80, no critical;
+its one serious finding (page weight) fixed before deploy. Strip
+reads "Preview · V9". Preview redeployed and verified live (200,
+noindex + robots intact). Launch build rebuilt locally only, NOT
+deployed. Full report:
+~/workspace/goals/managed-care-documentation-service-for-group-homes/files/community-v9-build-2026-12-21/REPORT.md
+Circle readiness pack (documents only, no signup):
+~/workspace/goals/managed-care-documentation-service-for-group-homes/files/circle-readiness-2026-12-21/
