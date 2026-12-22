@@ -154,3 +154,24 @@ vault-token wrangler wrapper with explicit --branch main, project
 `ontario-supported-living-preview`. Verified live by page titles + version
 strip (not status codes). Full report:
 ~/workspace/goals/managed-care-documentation-service-for-group-homes/files/community-v12-build-2026-12-21/
+
+V13 (2026-12-21, commit 98ba5a4): anti-AI-look overhaul at the owner's order
+("I need the site to not look like AI built it"). Interior system kept;
+identity attacked at rhythm and photography: 10 new Pexels frames, per-guide
+covers, Passport/ODSP photo-matcher swap fixed, aging stats rebuilt as a
+ruled editorial ledger, homepage doors as a numbered index + ruled meta line
+(hero pill chips gone), navigator rebuilt as a bare numbered index with
+footnote-style source lines, guides open photo-first, cover pills de-branded
+("Illustrative photograph — not a member home"; credits in the production
+pack PHOTO-CREDITS.md). A drop-cap experiment was reverted after the
+independent panel caught it mangling guide first lines. Two independent
+panels: round 1 rated one tell still "obvious" (identical page openings);
+round 2 re-panel moved it to "noticeable" and confirmed a clear improvement
+over V12, with guidance/aging hub openings and the member-door template named
+as what survives. Regression: 0 overflow at 1280/390, 0 JS errors, 0 broken
+internal links, member pages changed only in the version strip. Preview
+deploy only, via the vault-token wrangler wrapper with explicit
+--branch main, project `ontario-supported-living-preview`; verified live by
+page titles + "Preview · V13" strip + noindex header. Launch build rebuilt
+to parity locally, NOT deployed. Full report:
+~/workspace/goals/managed-care-documentation-service-for-group-homes/files/community-v13-build-2026-12-21/REPORT.md
