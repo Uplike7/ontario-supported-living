@@ -273,9 +273,9 @@ French navigator numbering matched to EN; Milton access+ Sunday
 inconsistency surfaced on-page). Better Design hosted check-comprehension
 on region-halton + guide 18: 0 critical on both; serious items fixed
 (HNHB spelled out, two long sentences split) or accepted as the standing
-directory/guide word-count class; calls this build: 5 (2 check-comprehension
-+ 1 validation retry + 2 re-checks/extraction calls not counted — see
-report; cumulative December ≤94 of 300). Launch build rebuilt to parity
+directory/guide word-count class; hosted calls this build: 3
+(2 check-comprehension + 1 validation-error retry; cumulative December
+≤92 of 300). Launch build rebuilt to parity
 locally, NOT deployed. Domain: DEFERRED by Captain's call 2026-12-22 —
 parked, nothing registered. Full report:
 ~/workspace/goals/managed-care-documentation-service-for-group-homes/files/community-v16-build-2026-12-22/REPORT.md
