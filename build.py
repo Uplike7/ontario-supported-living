@@ -121,6 +121,16 @@ PHOTO = {  # kind -> (file, alt, credit)
  "desk": ("lesson-month-end.jpg","Hands sorting paperwork on an organised desk","Ron Lach via Pexels"),
  "binder": ("lesson-qam.jpg","Binders, papers and stationery on a tidy desk","Mikhail Nilov via Pexels"),
  "phone": ("guide-odsp.jpg","Hands managing paperwork on a desk, close view","kaboompics via Pexels"),
+ "snow-shovel": ("snow-shovel.jpg","A man clearing snow with a snowblower outside a Toronto-area home at dusk","Anurag Jamwal via Pexels"),
+ "snow-walk": ("snow-walk.jpg","A person in a yellow jacket walking a snowy Toronto sidewalk in winter","Deep B. via Pexels"),
+ "snow-house": ("snow-house.jpg","A snow-covered house on a Toronto residential street","Anurag Jamwal via Pexels"),
+ "garden-hands": ("garden-hands.jpg","Older hands working in a garden, seen in partial profile","Greta Hoffman via Pexels"),
+ "main-street": ("main-street.jpg","Storefronts along King Street in London, Ontario","Scott Webb via Pexels"),
+ "ottawa-street": ("ottawa-street.jpg","A busy downtown Ottawa street with pedestrians crossing","Josh Eleazar via Pexels"),
+ "hamilton-street": ("hamilton-street.jpg","A residential street in Hamilton, Ontario","Armando Ascorve Morales via Pexels"),
+ "winter-couple": ("winter-couple.jpg","An older couple walking together on a wet Toronto sidewalk","Edward Lizada via Pexels"),
+ "bills-couple": ("bills-couple.jpg","A couple at a kitchen table going over household bills with a calculator","Mikhail Nilov via Pexels"),
+ "desk-papers": ("desk-papers.jpg","Paperwork, a calculator and pens spread across a working desk, seen from above","Skylar Kang via Pexels"),
  "table": ("services-box.jpg","Hands arranging papers and notebooks into a box","cottonbro studio via Pexels"),
  "joinop": ("directory-toronto.jpg","A red streetcar passing Victorian-style buildings in Toronto","Scott Webb via Pexels"),
  "joinfam": ("guide-start-here.jpg","A Toronto residential street lined with older homes and leafless trees","Jill Evans via Pexels"),
@@ -192,24 +202,40 @@ def fam_scene(label, kind="desk", w=1200, h=675, steps=()):
 
 # Ordered: first substring match on the lowercased label wins.
 FAM_KEYS = [
- ("passport", "guide-odsp.jpg", "Hands managing paperwork in close view, folders and forms on a desk"),
- ("odsp", "guide-passport.jpg", "A desk with files, a calculator and a small plant, seen from above"),
+ ("passport", "guide-passport.jpg", "Files, a calculator and a plant on a neatly arranged desk"),
+ ("odsp", "guide-odsp.jpg", "Hands managing paperwork in close view, folders and forms on a desk"),
  ("start here", "guide-start-here.jpg", "A Toronto residential street lined with older homes and leafless trees"),
  ("families", "door-families.jpg", "A two-storey brick house among winter shrubs on a snowy day"),
  ("finding", "guide-finding-home.jpg", "A red-brick Victorian-style house framed by greenery under a blue sky"),
  ("transition", "guide-transition.jpg", "A neighbourhood path leading toward houses after rainfall in Toronto"),
  ("turning", "guide-transition.jpg", "A neighbourhood path leading toward houses after rainfall in Toronto"),
  ("caregiver", "guide-caregiver.jpg", "White hydrangeas in the front garden of a classic Toronto house"),
- ("care", "guide-caregiver.jpg", "White hydrangeas in the front garden of a classic Toronto house"),
+ ("care", "garden-hands.jpg", "Older hands working in a garden, seen in partial profile"),
  ("checklist", "tools-folders.jpg", "Colourful folders and a pen arranged on a wooden table"),
  ("local", "directory-toronto.jpg", "A red streetcar passing Victorian-style buildings in Toronto"),
  ("stories", "services-box.jpg", "Hands arranging papers and notebooks into a box"),
- ("q&a", "door-operators.jpg", "A historic brick house behind a small wooden fence and front garden in Toronto"),
+ ("q&a", "door-families.jpg", "A two-storey brick house among winter shrubs on a snowy day"),
  ("funding", "guide-passport.jpg", "Files, a calculator and a plant on a neatly arranged desk"),
  ("guidance", "hero-toronto-street.jpg", "A leafy Toronto residential street of classic brick houses in fall colour"),
  ("home", "guide-finding-home.jpg", "A red-brick Victorian-style house framed by greenery under a blue sky"),
 ]
 def fthumb(label,kind): return ""  # V6: thumbnails removed — lists are text rows
+
+# V13: per-guide cover overrides — the label-matching in fam_scene put the same
+# photograph on most guide heroes. Each guide gets its own frame; covers stay
+# illustrative, never a real person, home or record.
+GUIDE_COVER={
+ "guide-passport.html": ("desk-papers.jpg","Paperwork, a calculator and pens spread across a working desk, seen from above"),
+ "guide-odsp.html": ("bills-couple.jpg","A couple at a kitchen table going over household bills with a calculator"),
+ "guide-aging-home.html": ("snow-house.jpg","A snow-covered house on a Toronto residential street"),
+ "guide-respite-seniors.html": ("garden-hands.jpg","Older hands working in a garden, seen in partial profile"),
+ "guide-home-safety.html": ("guide-finding-home.jpg","A red-brick Victorian-style house framed by greenery under a blue sky"),
+ "guide-caregiver-90-days.html": ("desk-papers.jpg","Paperwork, a calculator and pens spread across a working desk, seen from above"),
+}
+def guide_cover(fname,t,k,steps=()):
+    ov=GUIDE_COVER.get(fname)
+    if ov: return _img(ov[0],ov[1],1200,560)
+    return fam_scene(t,k,w=1200,h=560,steps=steps)
 
 GUIDES=[
  ("guide-start-here.html","01-start-here-developmental-services-dso.md","Start here: finding developmental services in Ontario","Developmental Services Ontario (DSO) is the door — eligibility, the three proofs, the assessor meetings, and what applying does and does not promise.","Start here","desk",("DSO is the door","Three kinds of proof","Assessor meetings","Stay in touch")),
@@ -430,7 +456,7 @@ def page(title, active, main, with_rail=True, door="operator", rail_crisis=True,
 <title>{title} — {NAME} (preview)</title><meta name="description" content="{desc}">
 <meta name="robots" content="noindex"><meta name="theme-color" content="#1b1b19"><link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="style.css"></head><body>
 <a class="skip" href="#main">Skip to main content</a>
-<div class="pstrip"><b>Preview · V12</b> &nbsp;Not launched · name not cleared · nothing posted or bought yet<span class="psx"> · examples are labelled</span><br><span class="pswitch">Preview switcher: {sw}</span></div>
+<div class="pstrip"><b>Preview · V13</b> &nbsp;Not launched · name not cleared · nothing posted or bought yet<span class="psx"> · examples are labelled</span><br><span class="pswitch">Preview switcher: {sw}</span></div>
 <header class="top"><div class="topin">
  <a class="logo" href="index.html"><span class="mark"><i>{ic("home")}</i></span>
  <span><span class="nm">{NAME}</span><br><span class="sb">{sb}</span></span></a>
@@ -631,7 +657,7 @@ def reel_rail():
 
 index_main=f'''
 <section class="surface ghead">
- <div class="cover">{houses_svg(img="operators")}<span class="covtag">Photograph: Jhonatan C Cely via Pexels · illustrative — not a member home</span></div>
+ <div class="cover">{houses_svg(img="operators")}<span class="covtag">Illustrative photograph — not a member home</span></div>
  <div class="body">
   <h1>Operators</h1>
   <p class="gmeta">{ic("lock","sm")} <b>Private door</b> · Screened members only · Ontario · Adult developmental services · 1–15 homes · Families cannot see this</p>
@@ -768,7 +794,7 @@ write("spaces.html", page("Spaces","spaces", sheet(
  <p class="note"><b>Not monitored around the clock.</b> A forum is never an emergency line or a reporting channel. Anything suggesting abuse, neglect, imminent harm or a reportable occurrence gets the fixed escalate-now response, and nobody investigates in public. <a href="help.html" style="color:var(--vio-d);font-weight:750">Help routes</a></p>''')))
 
 write("space-month-end.html", page("Month-end & logs","spaces", f'''
-<section class="surface ghead"><div class="cover" style="height:150px">{scene("desk",1200,400)}<span class="covtag">Photograph via Pexels · illustrative</span></div>
+<section class="surface ghead"><div class="cover" style="height:150px">{scene("desk",1200,400)}<span class="covtag">Illustrative photograph</span></div>
  <div class="body"><p class="crumb"><a href="spaces.html">Spaces</a> › Month-end &amp; logs</p>
  <h1>Month-end &amp; logs</h1>
  <p class="gmeta">{ic("lock","sm")} <b>Private space</b> · Systems, counts and hours only · Post approval on</p>
@@ -815,7 +841,7 @@ def op_space(file, slug, title, kind, desc, rules, links, first_action):
     linkrows="".join(f'<a class="row" href="{h}">{gthumb(k)}<span class="grow"><b class="t">{t}</b><p>{d}</p></span><span class="chev">{ic("chev")}</span></a>' for h,t,d,k in links)
     rules_html="".join(f"<p>{r}</p>" for r in rules)
     write(file, page(title.replace("&amp;","&"),"spaces", f'''
-<section class="surface ghead"><div class="cover" style="height:150px">{scene(kind,1200,400)}<span class="covtag">Photograph via Pexels · illustrative</span></div>
+<section class="surface ghead"><div class="cover" style="height:150px">{scene(kind,1200,400)}<span class="covtag">Illustrative photograph</span></div>
  <div class="body"><p class="crumb"><a href="spaces.html">Spaces</a> › {title}</p>
  <h1>{title}</h1>
  <p class="gmeta">{ic("lock","sm")} <b>Private space</b> · Operator door only · Post approval on</p>
@@ -967,7 +993,7 @@ for wk in weeks:
     for d in wk:
         cells+= '<span class="d"></span>' if d==0 else (f'<span class="d today"><i>{d}</i></span>' if d==15 else f'<span class="d">{d}</span>')
 write("events.html", page("Events & live","events", f'''
-<section class="surface ghead"><div class="cover" style="height:170px">{scene("table",1200,440)}<span class="covtag">Photograph via Pexels · illustrative — not a member home or person</span></div>
+<section class="surface ghead"><div class="cover" style="height:170px">{scene("table",1200,440)}<span class="covtag">Illustrative photograph — not a member home or person</span></div>
  <div class="body"><p class="gmeta"><span class="tag coral">Live working session</span><span class="tag teal">Founding session</span></p>
  <h1>Month-End Without the Chase</h1>
  <p class="desc" style="margin-top:7px">A 45-minute working session each month: brief teaching, operators comparing systems, a short close. The first date is set when the founding group confirms — that is the designed state, not a missing detail. Blank material and fictional examples only — nothing on screen from a real home.</p>
@@ -1006,7 +1032,7 @@ def rsvp_block(key, note):
 
 write("event-month-end.html", page("Month-End Without the Chase — session","events", f'''
 <p class="crumb" style="padding:2px 4px 10px"><a href="events.html">Events</a> › Month-End Without the Chase</p>
-<section class="surface ghead"><div class="cover" style="height:170px">{scene("table",1200,440)}<span class="covtag">Photograph via Pexels · illustrative — not a member home or person</span></div>
+<section class="surface ghead"><div class="cover" style="height:170px">{scene("table",1200,440)}<span class="covtag">Illustrative photograph — not a member home or person</span></div>
  <div class="body"><p class="gmeta"><span class="tag coral">Live working session</span><span class="tag teal">Operator door</span></p>
  <h1>Month-End Without the Chase</h1>
  <p class="desc" style="margin-top:7px">The monthly 45-minute working session for screened operators. The first date is set when the founding group confirms — that is the designed state, not a missing detail.</p>
@@ -1112,7 +1138,7 @@ write("services.html", page("Services","services", sheet(
   "No personal health information into consumer AI"])}''')))
 
 write("operator-join.html", page("Request a seat","feed", f'''
-<section class="surface ghead"><div class="cover" style="height:140px">{houses_svg(1200,380,img="joinop")}<span class="covtag">Photograph: Scott Webb via Pexels · illustrative</span></div>
+<section class="surface ghead"><div class="cover" style="height:140px">{houses_svg(1200,380,img="joinop")}<span class="covtag">Illustrative photograph</span></div>
  <div class="body" style="padding-bottom:18px"><h1>Request a seat</h1>
  <p class="desc" style="margin-top:7px">Screening exists so the room stays one rulebook — Ontario adult developmental services, 1–15 homes, operating now. One private door per person: operator access makes you ineligible for the private family spaces.</p>
  <div class="progress"><i style="width:33%"></i></div>
@@ -1233,7 +1259,7 @@ def welcome_checklist(items):
     <p style="font-size:13px;color:var(--mut);margin-top:12px">Preview: ticks save on this device only, so you can judge the path. At launch this checklist would live in your door's Start Here, carried by your invite.</p></div>'''
 
 write("operator-welcome.html", page("After you apply","join", f'''
-<section class="surface ghead"><div class="cover" style="height:140px">{houses_svg(1200,380,img="joinop")}<span class="covtag">Photograph: Scott Webb via Pexels · illustrative</span></div>
+<section class="surface ghead"><div class="cover" style="height:140px">{houses_svg(1200,380,img="joinop")}<span class="covtag">Illustrative photograph</span></div>
  <div class="body" style="padding-bottom:18px"><h1>After you apply: the whole path</h1>
  <p class="desc" style="margin-top:7px">Three steps, no surprises. This page is the map the join form points to. It shows what screening checks, what the invite carries, and exactly what your first week inside looks like.</p>
  <div class="progress"><i style="width:100%"></i></div>
@@ -1256,7 +1282,7 @@ write("operator-welcome.html", page("After you apply","join", f'''
  <p style="margin-top:16px"><a class="btn" href="operator-join.html">Back to the application</a> <a class="btn grey" href="operator-start.html">Preview Start Here</a></p>
 </section>'''))
 write("family-welcome.html", page("After you apply","join", f'''
-<section class="surface ghead"><div class="cover" style="height:140px">{houses_svg(1200,380,img="joinfam")}<span class="covtag">Photograph: Jill Evans via Pexels · illustrative</span></div>
+<section class="surface ghead"><div class="cover" style="height:140px">{houses_svg(1200,380,img="joinfam")}<span class="covtag">Illustrative photograph</span></div>
  <div class="body" style="padding-bottom:18px"><h1>After you apply: the whole path</h1>
  <p class="desc" style="margin-top:7px">Three steps, no surprises. This page is the map the join form points to. It shows what the light screening checks, what the invite carries, and exactly what your first week inside looks like.</p>
  <div class="progress"><i style="width:100%"></i></div>
@@ -1344,12 +1370,12 @@ for idx,(h,src,t,d,cat,k,steps) in enumerate(GUIDES):
     <a class="row" href="families.html">{fthumb("Families","binder")}<span class="grow"><b class="t">Families &amp; Loved Ones</b><p>The private family door, in preview. Guidance stays public and free either way.</p></span><span class="chev">{ic("chev")}</span></a>'''
     write(h, page(t.split(" — ")[0],"guidance", f'''
 <article class="surface sheet">
+  <div class="media" style="margin:0">{guide_cover(h,t,k,steps=steps)}<span class="covtag" style="position:absolute;right:12px;bottom:12px;background:rgba(10,8,18,.72);color:#fff;font-size:11px;font-weight:700;padding:5px 10px;border-radius:7px">Illustrative cover · no real person, home or record</span></div>
  <div class="shead"><p class="crumb"><a href="guidance.html">Family guidance</a> › {cat} · Guide {idx+1} of 7</p>
  <h1>{mtitle}</h1><p class="desc">{d}</p>
  <div class="phead" style="margin-top:16px"><span class="av dark">H</span>
  <span><span class="who">Host <span class="tag teal">Checked 2026-12-20</span></span>
  <span class="meta">Ontario · Adult developmental services · General information · Official sources re-checked 2026-12-20, printed in the guide</span></span></div></div>
- <div class="media" style="margin:0">{fam_scene(t,k,steps=steps)}<span class="covtag" style="position:absolute;right:12px;bottom:12px;background:rgba(10,8,18,.72);color:#fff;font-size:11px;font-weight:700;padding:5px 10px;border-radius:7px">Illustrative cover · no real person, home or record</span></div>
  <div class="prose">{body}</div>
  <div class="pad" style="padding:0 22px 18px">{crisis_block(compact=True)}</div>
 </article>
@@ -1368,14 +1394,14 @@ write("checklists.html", page("Checklists & glossary","checklists", f'''
 <section class="surface sheet" style="margin-top:14px"><p class="sectlabel">The guides behind these lists</p>{guide_rows()}</section>''', door="public"))
 
 write("guidance.html", page("Family guidance","guidance", f'''
-<section class="surface ghead"><div class="cover" style="height:150px">{fam_scene("Guidance","desk",1200,400,steps=("DSO is the door","Funding, plainly","Choosing a home","Your rights"))}<span class="covtag">Photograph via Pexels · illustrative — not a member home</span></div>
+<section class="surface ghead"><div class="cover" style="height:150px">{_img("winter-couple.jpg","An older couple walking together on a wet Toronto sidewalk",1200,400)}<span class="covtag">Illustrative photograph — not a member home</span></div>
  <div class="body" style="padding-bottom:16px"><h1>Family guidance</h1>
  <p class="desc" style="margin-top:7px">The go-to, in order, for people in Ontario supporting an adult loved one with a developmental disability. Official sources named, limits printed in the guide, nothing sold. General information only — programs decide eligibility, and amounts and rules change, so check the official page before acting.</p>
  <div style="display:flex;gap:10px;align-items:center;background:#f0efec;border-radius:99px;padding:4px 8px 4px 18px;margin-top:16px">{ic("search")}
  <input id="q" type="search" aria-label="Search" placeholder="Search the guides — try “Passport”, “ODSP”, “complaints”…" style="border:0;background:transparent;padding:11px 4px;color:var(--ink)"></div>
  </div></section>
-<section class="surface sheet" style="margin-top:14px">
- <p class="sectlabel">Seven guides · read in order, or jump to the fire</p>
+<section class="bare">
+ <div class="secthead"><h2>Seven guides — read in order, or jump to the fire</h2></div>
  {guide_rows(cat_attr=True)}
  <a class="row" data-find="Checklists glossary first month DSO Passport visiting home concern words" href="checklists.html">{fthumb("Checklists","clock")}<span class="grow"><b class="t">Checklists &amp; glossary</b><p>Blank order, and the systems' words in plain language.</p></span><span class="chev">{ic("chev")}</span></a>
  <a class="row" data-find="Local resources directory DSO 211 Health atHome verified listings" href="directory.html">{fthumb("Local","door")}<span class="grow"><b class="t">Local resources</b><p>Official doors now; verified listings only, later. No listing is invented.</p></span><span class="chev">{ic("chev")}</span></a>
@@ -1482,12 +1508,12 @@ for idx,(h,src,t,d,cat,k,steps) in enumerate(AGING_GUIDES):
     <a class="row" href="aging.html">{fthumb("Seniors","home")}<span class="grow"><b class="t">Aging in Place &amp; Seniors</b><p>The entry point: routes for seniors, families, caregivers and operators.</p></span><span class="chev">{ic("chev")}</span></a>'''
     write(h, page(t.split(" — ")[0],"aging", f'''
 <article class="surface sheet">
+  <div class="media" style="margin:0">{guide_cover(h,t,k,steps=steps)}<span class="covtag" style="position:absolute;right:12px;bottom:12px;background:rgba(10,8,18,.72);color:#fff;font-size:11px;font-weight:700;padding:5px 10px;border-radius:7px">Illustrative cover · no real person, home or record</span></div>
  <div class="shead"><p class="crumb"><a href="aging.html">Aging in place</a> › {cat} · Guide {idx+1} of {len(AGING_GUIDES)}</p>
  <h1>{mtitle}</h1><p class="desc">{d}</p>
  <div class="phead" style="margin-top:16px"><span class="av dark">H</span>
  <span><span class="who">Host <span class="tag teal">Checked 2026-12-21</span></span>
  <span class="meta">Ontario · Aging in place and senior caregiving · General information · Official sources re-checked 2026-12-21, printed in the guide</span></span></div></div>
- <div class="media" style="margin:0">{fam_scene(t,k,steps=steps)}<span class="covtag" style="position:absolute;right:12px;bottom:12px;background:rgba(10,8,18,.72);color:#fff;font-size:11px;font-weight:700;padding:5px 10px;border-radius:7px">Illustrative cover · no real person, home or record</span></div>
  <div class="prose">{body}</div>
  <div class="pad" style="padding:0 22px 18px">{crisis_block(compact=True)}</div>
 </article>
@@ -1655,36 +1681,38 @@ NAV_PROGRAMS=[
 ]
 NAV_CAT_LABEL=dict(NAV_CATS)
 nav_rows="".join(f'''<div class="row" data-ncat="{c}" data-nreg="{rg}"{find_attr(nm,who,facts)}>
- <span class="grow"><b class="t">{nm}</b><p>{who}</p>
+ <span class="idxn sm">{i:02d}</span><span class="grow"><b class="t">{nm}</b><p>{who}</p>
  <p style="margin-top:6px">{facts}</p>
- <p style="margin-top:7px"><span class="tag">{NAV_CAT_LABEL[c]}</span> <span class="tag teal">{rlab}</span> <span class="tag teal">Checked 2026-12-21 · {src}</span></p></span>
- <span style="flex:none"><a class="btn grey" href="{url}" rel="noopener">Official page</a></span></div>''' for nm,c,rg,rlab,who,facts,url,src in NAV_PROGRAMS)
+ <p style="margin-top:7px"><span class="tag">{NAV_CAT_LABEL[c]}</span> <span class="tag teal">{rlab}</span> <span class="srcnote">Checked 2026-12-21 · {src}</span></p></span>
+ <span style="flex:none"><a class="btn grey" href="{url}" rel="noopener">Official page</a></span></div>''' for i,(nm,c,rg,rlab,who,facts,url,src) in enumerate(NAV_PROGRAMS,1))
 def _chips(bar_id, items):
     return f'<div class="filterbar" id="{bar_id}" role="group" aria-label="Filter the navigator">' + "".join(
       f'<button type="button" class="fchip {"on" if i==0 else ""}" data-nv="{v}" aria-pressed="{"true" if i==0 else "false"}">{t}</button>' for i,(t,v) in enumerate(items)) + "</div>"
 write("navigator.html", page("Funding & service navigator","navigator", f'''
 <section class="surface sheet">
  {shead("Funding &amp; service navigator","Ontario and federal programs for staying at home, getting care, adapting a home and making the money reach. Each one is checked against its official source on 2026-12-21, with the official link on the entry. <b>This is general information, not an eligibility decision:</b> every program decides for itself, and nothing here promises that you qualify. This site is a community project — it is not a government service and is not affiliated with any program listed.")}
- <div class="pad" style="padding:0 22px 16px">{crisis_block(compact=True)}</div>
- <div class="pad" style="padding:0 22px 4px">
+</section>
+<section class="bare navlist">
+ <div class="navtools">
   <div style="display:flex;gap:10px;align-items:center;background:#f0efec;border-radius:99px;padding:4px 8px 4px 18px">{ic("search")}
   <input id="nq" type="search" aria-label="Search the navigator" placeholder="Search programs — try “respite”, “wheelchair”, “dental”, “Toronto”…" style="border:0;background:transparent;padding:11px 4px;color:var(--ink)"></div>
   <p class="sectlabel" style="padding-left:0">By need</p>
   {_chips("ncatbar",[("All needs","all")]+[(lbl,v) for v,lbl in NAV_CATS])}
   <p class="sectlabel" style="padding-left:0">By region</p>
   {_chips("nregbar",[("All of Ontario","all"),("Province-wide","province"),("Varies locally","varies"),("Specific regions only","regional")])}
-  <p id="ncount" class="note" style="border:0;background:#fff;padding-left:0" role="status"></p>
+  <p id="ncount" class="note" style="border:0;background:transparent;padding-left:0" role="status"></p>
  </div>
+ <div style="padding:10px 4px 2px">{crisis_block(compact=True)}</div>
  {nav_rows}
  <div class="empty" id="nores" style="display:none"><span class="nic vio">{ic("search")}</span><h3>Nothing matches that combination</h3><p>Try clearing the search, or widening the region filter. If a program should be here and is not, it may not have passed verification — we would rather leave a gap than guess.</p></div>
  <p class="sectlabel">Programs that have ended</p>
- <div class="row" data-ncat="housing" data-nreg="province"{find_attr("Ontario Seniors Home Safety Tax Credit ended 2021 2022 home safety renovation")}><span class="grow"><b class="t">Ontario Seniors' Home Safety Tax Credit — ended</b>
+ <div class="row" data-ncat="housing" data-nreg="province"{find_attr("Ontario Seniors Home Safety Tax Credit ended 2021 2022 home safety renovation")}><span class="idxn sm">40</span><span class="grow"><b class="t">Ontario Seniors' Home Safety Tax Credit — ended</b>
  <p>People still search for this one, so it is named here plainly: Ontario's own seniors' finances page lists it for the <b>2021 and 2022 tax years only</b>. Expenses from 2023 on do not qualify under it. The federal Home Accessibility Tax Credit (above) covers some of the same ground today.</p>
- <p style="margin-top:5px"><span class="tag ex">Ended · do not plan around it</span> <span class="tag teal">Checked 2026-12-21 · ontario.ca</span></p></span>
+ <p style="margin-top:5px"><span class="tag ex">Ended · do not plan around it</span> <span class="srcnote">Checked 2026-12-21 · ontario.ca</span></p></span>
  <span style="flex:none"><a class="btn grey" href="https://www.ontario.ca/page/seniors-finances" rel="noopener">Official page</a></span></div>
- <div class="row" data-ncat="housing" data-nreg="province"{find_attr("Canada Greener Homes Loan closed ended energy retrofit loan")}><span class="grow"><b class="t">Canada Greener Homes Loan — closed</b>
+ <div class="row" data-ncat="housing" data-nreg="province"{find_attr("Canada Greener Homes Loan closed ended energy retrofit loan")}><span class="idxn sm">41</span><span class="grow"><b class="t">Canada Greener Homes Loan — closed</b>
  <p>The federal interest-free retrofit loan is closed: its official page states funding is fully committed and no new applications can be approved — October 1, 2025 was the last day to apply. Approved loans are unaffected. The Save on Energy Energy Affordability Program (above) is the live Ontario route for free home energy upgrades.</p>
- <p style="margin-top:5px"><span class="tag ex">Closed · do not plan around it</span> <span class="tag teal">Checked 2026-12-21 · canada.ca</span></p></span>
+ <p style="margin-top:5px"><span class="tag ex">Closed · do not plan around it</span> <span class="srcnote">Checked 2026-12-21 · canada.ca</span></p></span>
  <span style="flex:none"><a class="btn grey" href="https://www.canada.ca/en/environment-climate-change/services/energy-efficiency/home-energy-efficiency/canada-greener-homes-initiative/canada-greener-homes-loan.html" rel="noopener">Official page</a></span></div>
  <p class="note"><b>How this page is kept honest:</b> every entry was checked against its official source on 2026-12-21. The set is reviewed at least every six months, and whenever a program announces a change. Amounts are the official figures for the period stated on the entry. If an official page ever disagrees with this page, the official page is right. Review dates and sources for every entry are kept in the site's source register.</p>
 </section>
@@ -1704,23 +1732,24 @@ write("navigator.html", page("Funding & service navigator","navigator", f'''
 </script>''', door="public"))
 
 write("aging.html", page("Aging in Place & Seniors","aging", f'''
-<section class="surface ghead"><div class="cover" style="height:150px">{fam_scene("Local seniors","home",1200,400,steps=("Stay home longer","Help in the home","Breaks for caregivers","Money, plainly"))}<span class="covtag">Photograph via Pexels · illustrative — not a member home</span></div>
+<section class="surface ghead"><div class="cover" style="height:150px">{_img("snow-shovel.jpg","A man clearing snow with a snowblower outside a Toronto-area home at dusk",1200,400)}<span class="covtag">Illustrative photograph — not a member home</span></div>
  <div class="body" style="padding-bottom:16px"><p class="gmeta">{ic("home","sm")} <b>New entry point</b> · Public · Free · No account needed for the guides and navigator</p>
  <h1>Aging in place, seniors &amp; caregivers</h1>
  <p class="desc" style="margin-top:7px">For Ontarians who want to stay in their own home as they age, and for the family members and friends who help them do it. Plain-language guidance, a funding and service navigator checked against official sources, and — behind the family door — peer support from people doing the same work. This is a community project, not a government service, and it is not affiliated with any program it links to.</p>
  <div class="gacts" style="margin-top:14px"><a class="btn" href="navigator.html">Open the funding &amp; service navigator</a><a class="btn grey" href="guide-aging-home.html">Start with the guides</a></div>
  </div></section>
-<section class="surface sheet" style="margin-top:14px">
- <p class="sectlabel">Why this door exists — the numbers, with their sources</p>
- <div class="row"><span class="grow"><b class="t">3.1 million Ontarians are 65 or older in 2025 — 4.6 million by 2051</b>
- <p>Ontario's own projections put seniors at 18.9% of the population in 2025, rising to 22.7% by 2051. Source: Ontario Ministry of Finance, <i>Ontario Population Projections, 2025–2051</i> (published summer 2026) — checked 2026-12-21.</p></span></div>
- <div class="row"><span class="grow"><b class="t">The 75+ group grows 84.3% between 2025 and 2044</b>
- <p>From 1.37 million to 2.52 million — the ages where help at home is most often needed are the fastest-growing. Source: Canadian Institute for Health Information (CIHI), <i>Health System Context Series — Long-Term Care — Ontario</i> (November 2025) — checked 2026-12-21.</p></span></div>
- <div class="row"><span class="grow"><b class="t">More than 50,000 people are waiting for long-term care in Ontario</b>
- <p>Which is why staying home well, for longer, matters to so many families. Source: Ontario Long Term Care Association, citing the Ontario Ministry of Long-Term Care Client Profile Database (March 2026) — checked 2026-12-21.</p></span></div>
- <div class="row"><span class="grow"><b class="t">48.2% of Ontario home care clients had an unpaid caregiver in distress in 2024–25</b>
- <p>CIHI's Caregiver Distress indicator counts long-stay home care clients whose unpaid caregivers experience distress (67,116 of 127,557 unpaid caregivers in Ontario that year). Needing a break is not a personal failure — it is the measured normal, which is why respite is built into this site from the first page. Source: Canadian Institute for Health Information (CIHI), Caregiver Distress data table (created 2026-10-28), linked from CIHI's indicator page — checked 2026-12-21.</p></span></div>
- <p class="note">Every figure on this page is published with its source and the date we checked it. A figure we could not confirm at its primary source is not published — that rule has no exceptions for good stories.</p>
+<section class="ledger">
+ <h2>Why this door exists — the numbers, with their sources</h2>
+ <div class="lrow2">
+  <figure><div class="fig">3.1M → 4.6M</div><figcaption>Ontarians aged 65 or older in 2025, rising by 2051 — 18.9% of the population in 2025, then 22.7%.</figcaption></figure>
+  <figure><div class="fig">+84.3%</div><figcaption>Growth in the 75+ group between 2025 and 2044, from 1.37 million to 2.52 million — the ages where help at home is most often needed are the fastest-growing.</figcaption></figure>
+  <figure><div class="fig">50,000+</div><figcaption>People waiting for long-term care in Ontario — which is why staying home well, for longer, matters to so many families.</figcaption></figure>
+  <figure><div class="fig">48.2%</div><figcaption>Of Ontario home care clients in 2024–25 had an unpaid caregiver in distress — 67,116 of 127,557 unpaid caregivers. Needing a break is not a personal failure; it is the measured normal, which is why respite is built into this site from the first page.</figcaption></figure>
+ </div>
+ <div class="foot">
+  <span>Sources: Ontario Ministry of Finance, <i>Ontario Population Projections, 2025–2051</i> (published summer 2026) · CIHI, <i>Health System Context Series — Long-Term Care — Ontario</i> (November 2025) · Ontario Long Term Care Association, citing the Ontario Ministry of Long-Term Care Client Profile Database (March 2026) · CIHI, Caregiver Distress data table (created 2026-10-28). All checked 2026-12-21.</span>
+  <span>Every figure on this page is published with its source and the date we checked it. A figure we could not confirm at its primary source is not published — that rule has no exceptions for good stories.</span>
+ </div>
 </section>
 <section class="surface sheet" style="margin-top:14px">
  <p class="sectlabel">Start where you are</p>
@@ -1730,8 +1759,8 @@ write("aging.html", page("Aging in Place & Seniors","aging", f'''
  <a class="row" href="directory.html">{fthumb("Local","door")}<span class="grow"><b class="t">I'm looking for services near me</b><p>The local resources directory — now including senior home support, accessible housing, home modifications and assistive technology. Listings appear only after verification; none exists yet.</p></span><span class="chev">{ic("chev")}</span></a>
  <a class="row" href="operator-join.html">{fthumb("Operators","desk")}<span class="grow"><b class="t">I run senior or home-care services</b><p>Operators use the operator door — screened, private, and never able to see the family door. Senior-services operators are welcome in the same room as the roadmap grows.</p></span><span class="chev">{ic("chev")}</span></a>
 </section>
-<section class="surface sheet" style="margin-top:14px">
- <p class="sectlabel">Four guides for this door · free · checked 2026-12-21</p>
+<section class="bare">
+ <div class="secthead"><h2>Four guides for this door</h2><span class="srcnote" style="margin-left:auto">Free · checked 2026-12-21</span></div>
  {aging_guide_rows()}
 </section>
 <section class="surface sheet" id="regions" style="margin-top:14px">
@@ -1758,7 +1787,7 @@ write("aging.html", page("Aging in Place & Seniors","aging", f'''
 def door_panel(kind):
     if kind=="family":
         return f'''<section class="surface ghead doorpanel">
- <div class="cover" style="height:132px">{fam_scene("Caregivers","binder",1200,380,steps=("Start here","Ask safely","Finding a home","Caregiver support"))}<span class="covtag">Photograph via Pexels · illustrative</span></div>
+ <div class="cover" style="height:132px">{fam_scene("Caregivers","binder",1200,380,steps=("Start here","Ask safely","Finding a home","Caregiver support"))}<span class="covtag">Illustrative photograph</span></div>
  <div class="body" style="padding-bottom:18px">
   <p class="gmeta">{ic("lock","sm")} <b>Private door</b> · Free · Reviewed before anything appears</p>
   <h2 class="doortitle">I'm here for a loved one</h2>
@@ -1770,7 +1799,7 @@ def door_panel(kind):
  </div></section>'''
     if kind=="seniors":
         return f'''<section class="surface ghead doorpanel">
- <div class="cover" style="height:132px">{fam_scene("Seniors at home","home",1200,380,steps=("Stay home longer","Help in the home","Breaks for caregivers"))}<span class="covtag">Photograph via Pexels · illustrative</span></div>
+ <div class="cover" style="height:132px">{fam_scene("Seniors at home","home",1200,380,steps=("Stay home longer","Help in the home","Breaks for caregivers"))}<span class="covtag">Illustrative photograph</span></div>
  <div class="body" style="padding-bottom:18px">
   <p class="gmeta">{ic("home","sm")} <b>Public entry point</b> · Free · New — from the 2027 roadmap</p>
   <h2 class="doortitle">I'm aging in place — or caring for a senior</h2>
@@ -1781,7 +1810,7 @@ def door_panel(kind):
   <div class="gacts"><a class="btn" href="aging.html">Open the seniors &amp; caregivers entry</a><a class="btn grey" href="navigator.html">Funding &amp; service navigator</a></div>
  </div></section>'''
     return f'''<section class="surface ghead doorpanel">
- <div class="cover" style="height:132px">{scene("desk",1200,380)}<span class="covtag">Photograph via Pexels · illustrative</span></div>
+ <div class="cover" style="height:132px">{scene("desk",1200,380)}<span class="covtag">Illustrative photograph</span></div>
  <div class="body" style="padding-bottom:18px">
   <p class="gmeta">{ic("lock","sm")} <b>Private door</b> · Free · Screened · 1–15 homes, operating now</p>
   <h2 class="doortitle">I run homes</h2>
@@ -1815,30 +1844,33 @@ write("index.html", page("Ontario families and small group-home operators, one c
  <p class="eyebrow">Ontario · Adult developmental services · Aging in place</p>
  <h1 class="display">A community for Ontario families and small group-home operators</h1>
  <p class="stand">Small homes, shared know-how — and a real home for the families who love the people in them. Guidance is public and free. The community is private, and its doors are permission walls, not labels — one private door per person. Everything member-written is reviewed before it appears; only host announcements and occasional screened events are shared.</p>
- <div class="tagrow"><span class="tag">Free</span><span class="tag">In formation — no members yet</span><span class="tag">Never an emergency line</span></div>
+ <div class="metaline"><span><b>Free</b> — guidance and community</span><span><b>In formation</b> — no members yet</span><span><b>Never</b> an emergency line</span></div>
  <div class="btnrow"><a class="btn" href="family-join.html">I&rsquo;m a family member — join the family door</a><a class="btn grey" href="operator-join.html">I run a home — request a seat</a></div>
  <p style="margin-top:12px;font-size:14.5px"><a href="aging.html" style="color:var(--vio-d);font-weight:750">Aging in place, or caring for a senior?</a> <span style="color:#3d3d38">Start at the new seniors &amp; caregivers entry.</span></p>
 </section>
-<div class="herophoto">{houses_svg()}<span class="covtag">Photograph: Irina Yankovaya via Pexels · illustrative — not a member home</span></div>
+<div class="herophoto">{houses_svg()}<span class="covtag">Illustrative photograph — not a member home</span></div>
 <div class="feed">
- {door_panel("family")}
- {door_panel("operator")}
- {door_panel("seniors")}
+ <section class="dooridx" aria-label="The three doors">
+  <div class="drow"><span class="num">1</span><span class="grow"><h3>I&rsquo;m here for a loved one</h3><p>For families and people supporting an adult with a developmental disability in Ontario. DSO, Passport funding, ODSP, choosing a home, rights, and turning 18 — plus help for the caregiver, and peer support from people who get it. Operators can never see this door.</p></span><a class="btn" href="families.html">Look inside</a></div>
+  <div class="drow"><span class="num">2</span><span class="grow"><h3>I run homes</h3><p>For operators running supported group-living or intensive-support homes in Ontario. Peer help on month-end, logs, quality assurance (QAM) and readiness — plus short teaching, blank tools and a monthly live working session. Families can never see this door.</p></span><a class="btn" href="operators.html">Look inside</a></div>
+  <div class="drow"><span class="num">3</span><span class="grow"><h3>I&rsquo;m aging in place — or caring for a senior</h3><p>Plain-language guides on getting help at home, equipment and home changes, respite, and the money programs underneath. Plus a funding &amp; service navigator checked against official sources, each with the date it was checked.</p></span><a class="btn" href="aging.html">Open the entry</a></div>
+ </section>
  <article class="surface post">
   <div class="pinbar">{ic("pin","sm")} Pinned by the host</div>
   {phead("H","dark","Host","Public · preview wording",'<span class="tag vio">Host</span><span class="tag">Disclosed interest</span>')}
   <div class="pad"><h3>Why two doors, and why they never see each other</h3>
   <div class="txt"><p>Families will only speak plainly where operators are not reading. Operators will only compare systems honestly where families are not. So each door is private to its own people: spaces, search, notifications, member lists, all of it. And anyone with operator access is ineligible for the private family spaces. The host and named moderators are the disclosed exception.</p>
+  <p class="pullq">Families will only speak plainly where operators are not reading.</p>
   <p>What is shared is safe and boring by design: host announcements, and occasional joint information sessions with questions submitted and screened first. No shared discussion feed, no vacancy board, no matching families to homes.</p>
   <p><b>General information only</b>, not advice for one person. Not monitored around the clock, never an emergency or reporting channel.</p></div></div>
  </article>
  {fam_reel_rail(href="join.html")}
- <section class="surface sheet"><p class="sectlabel">Free family guidance · no account needed</p>{guide_rows()}
-  <p class="note">Drafts from official Ontario and Canada sources checked 2026-12-15, awaiting the host's preview and a source re-check before anything is published.</p></section>
- <section class="surface"><div class="empty"><span class="nic vio">{ic("users")}</span>
-  <h3>Nothing is open yet — honestly</h3>
-  <p>No members, no posts, no counts, no testimonials. The operator door waits for 25 verified founding people. The family door needs a defined small founding group, named moderator cover, and the same legal, privacy and platform gates. This preview exists so the shape can be judged first.</p>
-  <p style="margin-top:16px"><a class="btn" href="join.html">Choose your door</a></p></div></section>
+ <section class="bare"><div class="secthead"><h2>Free family guidance</h2><span class="srcnote" style="margin-left:auto">No account needed</span></div>{guide_rows()}
+  <p class="note" style="border-top:0;background:transparent;padding-left:4px">Drafts from official Ontario and Canada sources checked 2026-12-15, awaiting the host's preview and a source re-check before anything is published.</p></section>
+ <section class="bare" style="border-top:2px solid var(--ink);padding-top:20px">
+  <h2 style="font-family:Georgia,serif;font-size:22px">Nothing is open yet — honestly</h2>
+  <p style="color:var(--ink2);font-size:15px;margin-top:8px;max-width:62ch">No members, no posts, no counts, no testimonials. The operator door waits for 25 verified founding people. The family door needs a defined small founding group, named moderator cover, and the same legal, privacy and platform gates. This preview exists so the shape can be judged first.</p>
+  <p style="margin-top:16px"><a class="btn" href="join.html">Choose your door</a></p></section>
 </div>''', door="public"))
 
 write("join.html", page("Join — choose a door","join", f'''
@@ -1949,7 +1981,7 @@ write("families.html", page("Families & Loved Ones","feed", f'''
 def fam_space(file,title,kind,label,desc,rules,links,empty_title,empty_text,extra="",composer=True,active="spaces"):
     linkrows="".join(f'<a class="row" href="{h}">{fthumb(lab,k)}<span class="grow"><b class="t">{t}</b><p>{d}</p></span><span class="chev">{ic("chev")}</span></a>' for h,t,d,lab,k in links)
     write(file, page(title.replace("&amp;","&"),active, f'''
-<section class="surface ghead"><div class="cover" style="height:150px">{fam_scene(label,kind,1200,400)}<span class="covtag">Photograph via Pexels · illustrative</span></div>
+<section class="surface ghead"><div class="cover" style="height:150px">{fam_scene(label,kind,1200,400)}<span class="covtag">Illustrative photograph</span></div>
  <div class="body"><p class="crumb"><a href="family-spaces.html">Spaces</a> › {title}</p>
  <h1>{title}</h1>
  <p class="gmeta">{ic("lock","sm")} <b>Private · family door only</b> · Reviewed before anything appears · No identifying detail</p>
@@ -2125,7 +2157,7 @@ announcements("operator-announcements.html","operator","events.html#shared")
 
 # operator start here (the ninth operator space, explicit in V4)
 write("operator-start.html", page("Operator Start Here","spaces", f'''
-<section class="surface ghead"><div class="cover" style="height:150px">{scene("door",1200,400)}<span class="covtag">Photograph via Pexels · illustrative</span></div>
+<section class="surface ghead"><div class="cover" style="height:150px">{scene("door",1200,400)}<span class="covtag">Illustrative photograph</span></div>
  <div class="body"><p class="crumb"><a href="spaces.html">Spaces</a> › Operator Start Here</p>
  <h1>Operator Start Here</h1>
  <p class="gmeta">{ic("lock","sm")} <b>Private · operator door only</b> · Screened · Post approval on</p>
@@ -2165,7 +2197,7 @@ write("family-services.html", page("Services","services", sheet(
  <div class="row"><span class="grow"><p style="font-size:14px;color:#3d3d38">The host's disclosed interest is paid <b>operator</b> services, sold on operator value inside the operator door and on this website — never in family or shared spaces. The documentation diagnostic is not sellable today and CareDocs is gated and can hold no client records. If families ever had reason to suspect this door exists to feed operators, both doors would deserve to die.</p></span></div>'''), door="family"))
 
 write("family-join.html", page("Join the family door","join", f'''
-<section class="surface ghead"><div class="cover" style="height:140px">{houses_svg(1200,380,img="joinfam")}<span class="covtag">Photograph: Jill Evans via Pexels · illustrative</span></div>
+<section class="surface ghead"><div class="cover" style="height:140px">{houses_svg(1200,380,img="joinfam")}<span class="covtag">Illustrative photograph</span></div>
  <div class="body" style="padding-bottom:18px"><h1>Join the family door</h1>
  <p class="desc" style="margin-top:7px">Light, humane screening. We ask who you are in general terms — never your loved one's name, diagnosis, address, funding status or story. Collecting less is the safety feature.</p>
  <div class="progress"><i style="width:33%"></i></div>
@@ -2327,7 +2359,7 @@ def cg_report_strip():
 def cg_space(file, title, kind, label, desc, rules, links, empty_title, empty_text, extra=""):
     linkrows = "".join(f'<a class="row" href="{h}">{fthumb(lab,k)}<span class="grow"><b class="t">{t}</b><p>{d}</p></span><span class="chev">{ic("chev")}</span></a>' for h,t,d,lab,k in links)
     write(file, page(title, "caregiver", f'''
-<section class="surface ghead"><div class="cover" style="height:150px">{fam_scene(label,kind,1200,400)}<span class="covtag">Photograph via Pexels · illustrative</span></div>
+<section class="surface ghead"><div class="cover" style="height:150px">{fam_scene(label,kind,1200,400)}<span class="covtag">Illustrative photograph</span></div>
  <div class="body"><p class="crumb"><a href="caregiver-community.html">Seniors &amp; caregivers community</a> › {title}</p>
  <h1>{title}</h1>
  <p class="gmeta">{ic("lock","sm")} <b>Private · family door only</b> · Phase 2 preview simulation · Reviewed before anything appears · No identifying detail</p>
@@ -2348,7 +2380,7 @@ def cg_space(file, title, kind, label, desc, rules, links, empty_title, empty_te
 </div>''', door="family"))
 
 write("caregiver-community.html", page("Seniors & caregivers community", "caregiver", f'''
-<section class="surface ghead"><div class="cover" style="height:150px">{fam_scene("Caregivers","binder",1200,400)}<span class="covtag">Photograph via Pexels · illustrative — not a member home</span></div>
+<section class="surface ghead"><div class="cover" style="height:150px">{fam_scene("Caregivers","binder",1200,400)}<span class="covtag">Illustrative photograph — not a member home</span></div>
  <div class="body"><p class="crumb"><a href="aging.html">Aging in place</a> › Community</p>
  <h1>Seniors &amp; caregivers community</h1>
  <p class="gmeta">{ic("lock","sm")} <b>Private · inside the family door</b> · Phase 2 preview simulation · Reviewed before anything appears</p>
@@ -2675,7 +2707,16 @@ print("V11 pages added")
 # ================= V12: regional resource pages =================
 # Every link below was verified live at its official source on 2026-12-21 and is
 # recorded in content/00-source-register.md (V12 section). No private providers.
-def region_page(fname, rname, intro, groups):
+REGION_PHOTOS={
+ "region-toronto.html": ("snow-walk.jpg","A person in a yellow jacket walking a snowy Toronto sidewalk in winter"),
+ "region-ottawa.html": ("ottawa-street.jpg","A busy downtown Ottawa street with pedestrians crossing"),
+ "region-hamilton-niagara.html": ("hamilton-street.jpg","A residential street in Hamilton, Ontario"),
+ "region-waterloo-wellington.html": ("winter-couple.jpg","An older couple walking together on a wet Toronto sidewalk"),
+ "region-london-middlesex.html": ("main-street.jpg","Storefronts along King Street in London, Ontario"),
+ "region-york-durham-peel.html": ("snow-shovel.jpg","A man clearing snow with a snowblower outside a Toronto-area home at dusk"),
+}
+def region_page(fname, rname, intro, groups, photo=None):
+    photo = photo or REGION_PHOTOS.get(fname)
     secs=""
     for gtitle, rows in groups:
         secs+=f'<section class="surface sheet" style="margin-top:14px">\n <p class="sectlabel">{gtitle}</p>\n'
@@ -2684,6 +2725,7 @@ def region_page(fname, rname, intro, groups):
         secs+='</section>\n'
     body=(shead(rname+" — local doors for seniors &amp; caregivers", intro,
                 '<a href="aging.html">Aging in place</a> › <a href="aging.html#regions">Local doors, by region</a>')
+      + (f'<div class="media" style="margin:0">{_img(photo[0],photo[1],1200,420)}</div>' if photo else '')
       + secs
       + f'''<section class="surface sheet" style="margin-top:14px">
  <p class="sectlabel">What this page is — and is not</p>

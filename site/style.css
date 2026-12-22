@@ -477,3 +477,48 @@ button.fchip:hover{background:#f1f1ee}button.fchip.on:hover{background:#3a3633}
 }
 /* V9.1: larger hit area for the preview switcher links */
 .pswitch a{display:inline-block;padding:7px 5px}
+
+/* ==== V13: editorial layer — break the template rhythm (anti-AI-look pass).
+   Bare sections on the bezel, a ruled ledger for sourced figures, hanging
+   index numerals, footnote-style source lines, a pull quote, drop caps.
+   Interior materials unchanged; identity comes from rhythm and texture. ==== */
+.bare{padding:2px 4px}
+.bare .secthead{padding:2px 2px 10px}
+.bare .secthead h2{font-family:Georgia,"Iowan Old Style",serif;font-size:22px}
+.bare .row{padding-left:4px;padding-right:4px}
+.ledger{border-top:2px solid var(--ink);border-bottom:1px solid var(--line2);padding:20px 4px 16px}
+.ledger h2{font-family:Georgia,"Iowan Old Style",serif;font-size:22px;margin-bottom:16px}
+.ledger .lrow2{display:flex;gap:28px;flex-wrap:wrap}
+.ledger figure{margin:0;flex:1 1 190px}
+.ledger .fig{font-family:Georgia,"Iowan Old Style",serif;font-size:40px;font-weight:700;line-height:1;letter-spacing:-.01em}
+.ledger figcaption{font-size:13.5px;color:var(--ink2);margin-top:9px;line-height:1.55}
+.ledger .foot{border-top:1px solid var(--line);margin-top:18px;padding-top:10px;font-size:12.5px;color:var(--faint);display:grid;gap:5px;line-height:1.55}
+.idxn{font-family:Georgia,"Iowan Old Style",serif;font-style:italic;color:var(--accent-t);flex:none}
+.idxn.sm{font-size:15px;width:30px;padding-top:2px}
+.srcnote{font-size:12px;color:var(--faint);font-weight:500}
+.metaline{display:flex;gap:6px 22px;flex-wrap:wrap;border-top:1px solid var(--line2);border-bottom:1px solid var(--line2);padding:10px 2px;margin-top:18px;font-size:13px;color:var(--ink2)}
+.metaline b{color:var(--ink)}
+.pullq{font-family:Georgia,"Iowan Old Style",serif;font-size:20px;line-height:1.45;font-weight:700;border-left:3px solid var(--ink);padding:2px 0 2px 18px;margin:16px 0;max-width:36ch}
+.dooridx{display:grid}
+.dooridx .drow{display:flex;gap:18px;align-items:flex-start;padding:22px 4px;border-top:1px solid var(--line2)}
+.dooridx .drow:last-child{border-bottom:1px solid var(--line2)}
+.dooridx .num{font-family:Georgia,"Iowan Old Style",serif;font-size:32px;font-weight:700;line-height:1;color:var(--ink)}
+.dooridx .grow{flex:1;min-width:0}
+.dooridx h3{font-family:Georgia,"Iowan Old Style",serif;font-size:21px}
+.dooridx p{color:var(--ink2);font-size:14.5px;margin-top:5px;max-width:58ch;line-height:1.55}
+.dooridx .btn{flex:none;margin-top:4px}
+.media .covtag{position:absolute;right:12px;bottom:12px;background:rgba(20,19,17,.78);color:#fff;font-size:11px;font-weight:600;padding:5px 10px;border-radius:7px}
+@media(max-width:760px){
+ .metaline{font-size:12px;gap:4px 14px;margin-top:12px;padding:8px 2px}
+ .dooridx .drow{flex-wrap:wrap;padding:18px 2px}
+ .dooridx .btn{margin-left:50px}
+ .ledger .fig{font-size:32px}
+ .ledger figure{flex-basis:140px}
+ .pullq{font-size:18px}
+}
+
+/* V13 round 2 (panel fixes): navigator tools + list sit bare on the bezel */
+.navtools{padding:2px 4px 4px}
+.navlist .sectlabel{padding-left:4px;padding-right:4px}
+.navlist .note{background:transparent;padding-left:4px;padding-right:4px}
+.navlist .empty{border-top:0}
