@@ -565,6 +565,13 @@ button.fchip:hover{background:#f1f1ee}button.fchip.on:hover{background:#3a3633}
 .photoband{position:relative;border-radius:var(--r-panel);overflow:hidden;margin-top:18px;height:210px}
 .photoband .ph{position:absolute;inset:0}
 .photoband .covtag{position:absolute;right:12px;bottom:12px;background:rgba(20,19,17,.78);color:#fff;font-size:11px;font-weight:600;padding:5px 10px;border-radius:7px}
+/* V18 fix pass (audit S1): a typocover inside a photoband must not keep its
+   inline aspect-ratio — at 1200/560 it rendered 504px tall inside the 210px
+   overflow-hidden band and the centred headline was clipped out of view on
+   aging.html / fr-aging.html. In the band it now flows at natural height and
+   the band grows to fit it, like the in-flow typocovers elsewhere. */
+.photoband:has(.typocover){height:auto}
+.photoband .typocover{aspect-ratio:auto!important}
 .doorbar{border-top:2px solid var(--ink);padding:16px 4px 0}
 .doorbar h1{font-size:25px;font-weight:700}
 .doorbar .desc{font-size:14.5px;color:#3d3d38;max-width:62ch}

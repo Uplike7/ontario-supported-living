@@ -6,7 +6,7 @@
 
 This community is not a crisis service and is not monitored for emergencies. The people above are.
 
-When something goes wrong in a care home or a retirement home — a charge you never agreed to, a notice to leave, care that is not what was promised — most families do not know two things: that the person living there is usually a tenant in law, with a tenant's rights, and that free legal help for exactly these problems exists across Ontario. This guide sets out both, from the Landlord and Tenant Board's own publications, Ontario's retirement-home pages, and Legal Aid Ontario.
+When something goes wrong in a care home or a retirement home — a charge you never agreed to, a notice to leave, care that is not what was promised — most families do not know two things. The person living there is usually a tenant in law, with a tenant's rights. And free legal help for exactly these problems exists across Ontario. This guide sets out both, from the Landlord and Tenant Board's own publications, Ontario's retirement-home pages, and Legal Aid Ontario.
 
 ## First, what kind of home is it?
 

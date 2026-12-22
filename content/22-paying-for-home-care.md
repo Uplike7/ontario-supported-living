@@ -24,7 +24,7 @@ The services Ontario Health atHome arranges for people who qualify fall into thr
 
 **Personal support services:** washing and bathing, mouth care, hair care, preventative skin care, routine hand or foot care, transfers, dressing and undressing, eating, and toileting.
 
-**Homemaking services** — housecleaning, laundry, shopping, banking, paying bills, menu planning and preparation, and caring for children — come with a condition worth knowing before you count on them: you may be eligible for homemaking services if you are also receiving personal support services, or you require constant supervision as a result of a cognitive impairment or acquired brain injury.
+**Homemaking services** — housecleaning, laundry, shopping, banking, paying bills, menu planning and preparation, and caring for children — come with a condition worth knowing before you count on them. You may be eligible for homemaking services if you are also receiving personal support services. You may also be eligible if you require constant supervision as a result of a cognitive impairment or acquired brain injury.
 
 The care plan is the document that matters. It sets out which of these services you receive and how much of each. The amount in the plan is the amount the province pays for — hours beyond it are the gap families most often end up filling themselves, which is what the private-care section below is about.
 
@@ -62,7 +62,7 @@ The trade is stated just as plainly: **you are responsible for the related admin
 
 One related route for heavier needs: **assisted living services**, targeted to people with physical disabilities (16+), an acquired brain injury (16+), HIV/AIDS (16+), and high-risk seniors, as assessed — the "more than visits, less than long-term care" option, through the same assessment door.
 
-## What OHIP does not pay for at home
+## What the Ontario Health Insurance Plan (OHIP) does not pay for at home
 
 Families often assume the health card covers everything health-shaped. Ontario's "What OHIP covers" page says otherwise, and the gaps land at home most often:
 
