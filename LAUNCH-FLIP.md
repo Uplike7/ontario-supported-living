@@ -29,7 +29,7 @@ Build facts this sequence relies on:
   footer preview wording for the production line. The 404 page keeps its
   `noindex` on purpose (a 404 should never be indexed) while losing the
   strip and gaining the production title.
-- Generates `sitemap.xml` from the SEO table (43 URLs at V15) and
+- Generates `sitemap.xml` from the SEO table (49 URLs at V16) and
   `robots.txt` from the built file set (every non-public HTML page
   disallowed), both under `CANON_BASE`.
 - Copies `launch-assets/_worker.js` into `launch-site/` (the form endpoint;
@@ -142,8 +142,9 @@ slow-to-reverse step; make them last within step 4's window.
 5. Named moderator cover for both doors + a stated review rhythm (5–8 hrs/week at quiet launch).
 6. Founding gate: 25 verified operators committed; a defined small family founding cohort.
 7. Captain's explicit go, with preview + exact member-facing text approved first.
-8. French bilingual human review (V15): fr-help.html and fr-aging.html are
-   Muse-translated from official French source wording and are NOT
-   launch-final. They carry noindex and are excluded from the sitemap until
-   a bilingual human reviewer passes them; at the flip they either pass and
-   are added to the SEO table, or they do not ship.
+8. French bilingual human review (V15–V16): fr-help.html, fr-aging.html,
+   fr-navigator.html and fr-region-ottawa.html are Muse-translated from
+   official French source wording and are NOT launch-final. They carry
+   noindex and are excluded from the sitemap until a bilingual human
+   reviewer passes them; at the flip they either pass and are added to the
+   SEO table, or they do not ship.

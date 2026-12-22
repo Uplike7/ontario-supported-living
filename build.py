@@ -234,6 +234,8 @@ GUIDE_COVER={
  "guide-respite-seniors.html": ("garden-hands.jpg","Older hands working in a garden, seen in partial profile"),
  "guide-home-safety.html": ("guide-finding-home.jpg","A red-brick Victorian-style house framed by greenery under a blue sky"),
  "guide-caregiver-90-days.html": ("desk-papers.jpg","Paperwork, a calculator and pens spread across a working desk, seen from above"),
+ "guide-power-of-attorney.html": ("tools-folders.jpg","Colourful folders and a pen arranged on a wooden table"),
+ "guide-driving-after-80.html": ("directory-toronto.jpg","A red streetcar passing Victorian-style buildings in Toronto"),
 }
 def guide_cover(fname,t,k,steps=()):
     ov=GUIDE_COVER.get(fname)
@@ -258,6 +260,8 @@ AGING_GUIDES=[
  ("guide-caregiver-90-days.html","15-caregiver-first-90-days.md","A caregiver's first 90 days in Ontario","Nobody plans to become a caregiver. The load-bearing things, in order: one assessment, one helpline, the work and money questions, the paperwork conversation, and the first break — booked.","Caregivers","binder",("Assess first","Helpline saved","Work and money","Book the break")),
  ("guide-leaving-hospital.html","16-leaving-hospital.md","Leaving hospital in Ontario: discharge, home care, and what happens next","Discharge planning, the atHome coordinator in hospital, what alternate level of care (ALC) means, convalescent and short-stay options, and what official sources say about charges and refusing a bed offer.","Hospital & discharge","phone",("Plan in writing","Home First","Short stays exist","Know the charges"),"2026-12-22"),
  ("guide-retirement-vs-ltc.html","17-retirement-home-vs-long-term-care.md","Retirement home or long-term care in Ontario: how they actually differ","Different laws, different regulators, different money: RHRA-licensed rental housing with care you buy, versus funded 24-hour nursing care you reach only through Ontario Health atHome.","Choosing care","door",("Different laws","Different money","Apply differently","Check the licence"),"2026-12-22"),
+ ("guide-power-of-attorney.html","18-power-of-attorney-and-sdm.md","Powers of attorney and substitute decision-makers in Ontario","The two documents — continuing for property, and for personal care — when each starts working, the free official kit, what capable means, the ranked list the law uses when there is no document, and the Public Guardian and Trustee as backstop.","Paperwork & decisions","binder",("Two documents","Free kit exists","Ranked list","Backstop named"),"2026-12-22"),
+ ("guide-driving-after-80.html","19-driving-after-80.md","Driving after 80 in Ontario: the renewal, the medical review, and the family conversation","Renewal every two years from 80 — the education video, vision test and screening exercise — plus mandatory medical reporting, how a medical review actually runs, and the one official move families have.","Driving & mobility","phone",("Every two years","Video, not a class","Doctors must report","One official move"),"2026-12-22"),
 ]
 def aging_guide_rows(cat_attr=False):
     r=""
@@ -416,7 +420,7 @@ MENUS={
  # French twins (fr-aging, fr-help), and the rows say so where it matters.
  "public-fr":[("guidance.html","Guidance pour les familles","book","pink","guidance","Sept guides gratuits, sources officielles (en anglais)"),
   ("fr-aging.html","Vieillir chez soi et aînés","home","teal","aging","Rester chez soi, répit, aidants naturels"),
-  ("navigator.html","Navigateur des programmes et du financement","compass","blue","navigator","Programmes ontariens et fédéraux, liens officiels (en anglais)"),
+  ("fr-navigator.html","Navigateur des programmes et du financement","compass","blue","navigator","Programmes ontariens et fédéraux, liens officiels — en français"),
   ("checklists.html","Listes de contrôle et glossaire","file","blue","checklists","Premier mois, DSO, Passeport, visites (en anglais)"),
   ("directory.html","Ressources locales","pinloc","teal","directory","Structure seulement — aucune inscription pour l'instant"),
   ("fr-help.html","Aide et ressources d'urgence","shield","coral","help","9-1-1 · 9-8-8 · 8-1-1 · 2-1-1"),
@@ -500,10 +504,10 @@ def page(title, active, main, with_rail=True, door="operator", rail_crisis=True,
         langline=(f'<br><span class="plang">Langue : <a href="{twin}">English</a> · <b>Français</b></span>' if FR else
                   f'<br><span class="plang">Language: <b>English</b> · <a href="{twin}">Français</a></span>')
     if FR:
-        strip=f'''<div class="pstrip"><b>Aperçu · V15</b> &nbsp;Pas encore lancé · nom non approuvé · rien n'a été publié ni acheté<span class="psx"> · les exemples sont identifiés</span><br><span class="pswitch">Aperçu — changer de porte : {sw}</span>{langline}</div>'''
+        strip=f'''<div class="pstrip"><b>Aperçu · V16</b> &nbsp;Pas encore lancé · nom non approuvé · rien n'a été publié ni acheté<span class="psx"> · les exemples sont identifiés</span><br><span class="pswitch">Aperçu — changer de porte : {sw}</span>{langline}</div>'''
         sitefoot=f'''<footer class="sitefoot"><nav aria-label="Site"><a href="privacy.html">Confidentialité</a><a href="terms.html">Conditions et règles</a><a href="fr-help.html">Aide et ressources d'urgence</a><a href="referrals.html">Politique de références</a><a href="join.html">Se joindre</a></nav><p>Aperçu seulement — pas encore lancé. « {NAME} » est un nom provisoire; les approbations sont en cours. Ce site ne recueille encore aucune demande réelle. La plupart des pages sont en anglais pour l'instant.</p></footer>'''
     else:
-        strip=f'''<div class="pstrip"><b>Preview · V15</b> &nbsp;Not launched · name not cleared · nothing posted or bought yet<span class="psx"> · examples are labelled</span><br><span class="pswitch">Preview switcher: {sw}</span>{langline}</div>'''
+        strip=f'''<div class="pstrip"><b>Preview · V16</b> &nbsp;Not launched · name not cleared · nothing posted or bought yet<span class="psx"> · examples are labelled</span><br><span class="pswitch">Preview switcher: {sw}</span>{langline}</div>'''
         sitefoot=f'''<footer class="sitefoot"><nav aria-label="Site"><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms &amp; Community Rules</a><a href="help.html">Help &amp; crisis routes</a><a href="referrals.html">Referrals policy</a><a href="join.html">Join</a></nav><p>Preview only — not launched. “{NAME}” is a preview name; clearance is outstanding. Nothing here collects real applications yet.</p></footer>'''
     if door=="public":
         body_shell=f'<div class="pubwrap"><main class="pmain" id="main">{main}</main></div>'
@@ -635,6 +639,8 @@ SEO = {
  "guide-caregiver-90-days.html": ("A Caregiver's First 90 Days in Ontario: Assessment, Helpline, EI Caregiving Benefits, Powers of Attorney — Ontario Supported Living","The load-bearing things, in order, for someone who has just become a caregiver in Ontario: the atHome assessment, the Caregiver Helpline, EI caregiving benefits, the Canada Caregiver Credit, powers of attorney, and booking the first break.","article","article"),
  "guide-leaving-hospital.html": ("Leaving Hospital in Ontario: Discharge Planning, ALC, Convalescent Care and the $400 Fee — Ontario Supported Living","How hospital discharge works in Ontario: the atHome coordinator, Home First, what alternate level of care means, convalescent and short-stay options, the chronic care co-payment, the $400-a-day fee after a discharge order, and the bed-offer rules in hospital versus at home.","article","article"),
  "guide-retirement-vs-ltc.html": ("Retirement Home vs Long-Term Care in Ontario: RHRA, Costs, Eligibility and How to Apply — Ontario Supported Living","The most confused decision in Ontario senior care, from official sources: retirement homes are private rental housing regulated by the RHRA with no government funding and no eligibility criteria; long-term care is funded 24-hour nursing care reached only through Ontario Health atHome, with capped accommodation charges.","article","article"),
+ "guide-power-of-attorney.html": ("Powers of Attorney and Substitute Decision-Makers in Ontario: The Two Documents and the Ranked List — Ontario Supported Living","Ontario's two powers of attorney — continuing for property, and for personal care — when each starts working, the free official kit, what capable means, the Health Care Consent Act's ranked substitute decision-maker list, and the Public Guardian and Trustee as backstop. General information, not legal advice.","article","article"),
+ "guide-driving-after-80.html": ("Driving After 80 in Ontario: The Two-Year Renewal, Vision Test, Screening Exercise and Medical Review — Ontario Supported Living","Licence renewal from age 80 in Ontario, from the current official page: every two years, the education video, vision test and 5-minute screening exercise at ServiceOntario, the $36 fee — plus mandatory medical reporting under Highway Traffic Act s. 203 and how the medical review works.","article","article"),
  "region-toronto.html": ("Toronto — Local Seniors & Caregiver Resources — Ontario Supported Living","Toronto's official doors for seniors and caregivers: Ontario Health atHome (Toronto), the Toronto Seniors Helpline, Wheel-Trans, 211 Toronto, the Toronto healthline and Seniors Active Living Centres.","none","none"),
  "region-ottawa.html": ("Ottawa — Local Seniors & Caregiver Resources — Ontario Supported Living","Ottawa's official doors for seniors and caregivers: Ontario Health atHome (Ottawa), the City's older-adults hub and property tax deferrals, Para Transpo, 211 and the Champlain healthline.","none","none"),
  "region-hamilton-niagara.html": ("Hamilton–Niagara — Local Seniors & Caregiver Resources — Ontario Supported Living","Hamilton and Niagara's official doors for seniors and caregivers: Ontario Health atHome (Hamilton Niagara Haldimand Brant), Hamilton's 55+ services, DARTS, Niagara Region seniors and specialized transit, and the HNHB healthline.","none","none"),
@@ -644,6 +650,10 @@ SEO = {
  "region-northern-ontario.html": ("Northern Ontario — Sudbury & Algoma — Local Seniors & Caregiver Resources — Ontario Supported Living","Northern Ontario's official doors for seniors and caregivers: Ontario Health atHome North East, 211 North, GOVA Plus and Sault Ste. Marie Parabus, the Northern Health Travel Grant, and French-language services across the North East.","none","none"),
  "region-thunder-bay-northwest.html": ("Thunder Bay & the Northwest — Local Seniors & Caregiver Resources — Ontario Supported Living","Thunder Bay and the Northwest's official doors for seniors and caregivers: Ontario Health atHome North West, 211 North, Lift+ paratransit, the Thunder Bay 55 Plus Centre, and the Northern Health Travel Grant.","none","none"),
  "region-eastern-ontario.html": ("Eastern Ontario — Kingston & Leeds–Grenville — Local Seniors & Caregiver Resources — Ontario Supported Living","Eastern Ontario's official doors for seniors and caregivers: Ontario Health atHome South East, 211 Eastern Region, Kingston Access Bus, Brockville Para Transit, Kingston's older adult services and the Seniors Association Kingston Region.","none","none"),
+ "region-windsor-essex.html": ("Windsor–Essex — Local Seniors & Caregiver Resources — Ontario Supported Living","Windsor and Essex County's official doors for seniors and caregivers: Ontario Health atHome Erie St. Clair, the Erie St. Clair healthline, the County's Sun Parlor Home and seniors programs, Windsor's 60 Plus and tax deferral, and Transit Windsor's specialized service.","none","none"),
+ "region-halton.html": ("Halton — Local Seniors & Caregiver Resources — Ontario Supported Living","Halton's official doors for seniors and caregivers, with the split named plainly: Mississauga Halton atHome for Milton, Oakville and Halton Hills, HNHB for Burlington; Halton Region's older-adult programs, adult day programs and full property tax deferral; and four municipal specialized transit services.","none","none"),
+ "region-simcoe-muskoka.html": ("Simcoe–Muskoka — Local Seniors & Caregiver Resources — Ontario Supported Living","Simcoe County and Muskoka's official doors for seniors and caregivers: Ontario Health atHome North Simcoe Muskoka, the NSM healthline, Simcoe County seniors services, Barrie's 55+ centres and Specialized Transit, Muskoka's long-term care homes and its one-vehicle transit pilot.","none","none"),
+ "region-peterborough-kawarthas.html": ("Peterborough–Kawarthas–Haliburton — Local Seniors & Caregiver Resources — Ontario Supported Living","Peterborough, Kawartha Lakes and Haliburton's official doors for seniors and caregivers: Ontario Health atHome Central East, the Central East healthline, Age-friendly Peterborough, the Accessible Van Service, LIMO in Lindsay, and the municipal tax help in Peterborough and Kawartha Lakes.","none","none"),
  "jobs.html": ("Support Worker Jobs in Ontario — Ontario Supported Living","A careful job board for support work in Ontario: clear roles, regions and hours, safeguarding duties printed for both sides. No listings yet — founding employers first; the board never certifies a worker.","website","none"),
  "housing-finder.html": ("Accessible Housing and Respite Finder for Ontario — Ontario Supported Living","A finder for accessible housing and respite stays in Ontario, with a before-you-commit checklist drawn from official Ontario sources. No listings yet — places appear only after verification.","website","none"),
  "referrals.html": ("Referrals Policy — Ontario Supported Living","How referrals would ever work here: only when relevant, always disclosed, only with consent, and never by automatically sharing anyone's personal information.","website","none"),
@@ -1776,6 +1786,22 @@ NAV_PROGRAMS=[
   "For Durham homeowners aged 65 or older who receive the Guaranteed Income Supplement, or who are eligible for ODSP, on a principal residence in Durham Region. The Region sets the program; your local municipality administers it.",
   "The program defers reassessment-related property tax increases that exceed 5% or $100. Apply through your local city or town tax office — the Region's property tax page explains the program and links onward.",
   "https://www.durham.ca/regional-government/property-taxes/","durham.ca"),
+ ("City of Windsor — tax deferral for low-income seniors and people with disabilities","housing","regional","City of Windsor only",
+  "For owners of a single-family home in Windsor that is their principal residence, where the owner or spouse is a low-income senior aged 65 or older receiving the Guaranteed Income Supplement (or Ontario Works), or a low-income person with a disability receiving ODSP. The City decides.",
+  "The program defers the annual tax increase only — not the whole bill. Amounts approved are not due and carry no penalty or interest during the deferral; the deferred amount becomes payable when the property is sold or passes to someone other than the eligible person or their spouse. Applications are due by the last day of February for the previous year's increase (for 2026, on or before February 28, 2027). Contact 311 or 519-255-2489.",
+  "https://www.citywindsor.ca/city-hall/taxes-and-assessment/tax-rebates-and-relief","citywindsor.ca"),
+ ("Halton Region — full property tax deferral for older adults","housing","regional","Halton Region only",
+  "For Halton homeowners who are at least 65, have lived in the home as their principal residence for the last four years, have combined pre-tax gross income (applicant plus the property's registered owners) under $69,500, have previous years' taxes paid in full, own no other property in Halton, and are not in another deferral or rebate program. Every registered owner must qualify. The Region decides.",
+  "The whole annual tax bill can be deferred, interest-free, under By-law 20-16: a one-time $200 administration fee is added to the deferral; the initial application is free and renewal each year by September 30 is free. The 2026 application period has concluded; a new form is expected in spring 2027. Apply through your local town or city hall.",
+  "https://www.halton.ca/the-region/finance-and-transparency/property-taxes/older-adults-property-tax-deferral-program","halton.ca"),
+ ("City of Peterborough — property tax assistance credit","housing","regional","City of Peterborough only",
+  "For Peterborough homeowners who owned and occupied their home from January 1 to December 31 of the previous year and meet one of: a low-income senior 65 or older receiving GIS or GAINS; a low-income senior aged 55–64 with combined taxable income under $30,000 a year; or a low-income person with a disability receiving ODSP. By-law 24-083. The City decides.",
+  "A tax credit of $424. The deadline on the City's page is Friday, February 5, 2027. Questions: 705-742-7777 ext. 1865 or tax@peterborough.ca. This is the City's program — no separate County of Peterborough program was verified.",
+  "https://www.peterborough.ca/TaxAssistance","peterborough.ca"),
+ ("City of Kawartha Lakes — tax rebate for low-income seniors and people with disabilities","housing","regional","City of Kawartha Lakes only",
+  "For eligible low-income seniors and property owners with disabilities in the City of Kawartha Lakes. The City decides.",
+  "A rebate of up to $300, applied as a credit to future tax instalments (no refunds) — on a monthly pre-authorized plan it lands on the reconciliation payment; on an instalment plan, on the September instalment. The City's page still shows the 2026 cycle (deadline June 30, 2026, now past) — check the page for the current cycle before relying on a date. City phone: 705-324-9411 or 1-888-822-2225.",
+  "https://www.kawarthalakes.ca/property-environment/property-taxes/tax-rebates","kawarthalakes.ca"),
 ]
 NAV_CAT_LABEL=dict(NAV_CATS)
 nav_rows="".join(f'''<div class="row" data-ncat="{c}" data-nreg="{rg}"{find_attr(nm,who,facts)}>
@@ -1788,7 +1814,7 @@ def _chips(bar_id, items):
       f'<button type="button" class="fchip {"on" if i==0 else ""}" data-nv="{v}" aria-pressed="{"true" if i==0 else "false"}">{t}</button>' for i,(t,v) in enumerate(items)) + "</div>"
 write("navigator.html", page("Funding & service navigator","navigator", f'''
 <section class="surface sheet">
- {shead("Funding &amp; service navigator","Ontario and federal programs for staying at home, getting care, adapting a home and making the money reach. Each one is checked against its official source on 2026-12-21, with the official link on the entry. <b>This is general information, not an eligibility decision:</b> every program decides for itself, and nothing here promises that you qualify. This site is a community project — it is not a government service and is not affiliated with any program listed.")}
+ {shead("Funding &amp; service navigator","Ontario and federal programs for staying at home, getting care, adapting a home and making the money reach. Each one is checked against its official source — the checked date is printed on the entry — with the official link beside it. <b>This is general information, not an eligibility decision:</b> every program decides for itself, and nothing here promises that you qualify. This site is a community project — it is not a government service and is not affiliated with any program listed.")}
 </section>
 <section class="bare navlist">
  <div class="navtools">
@@ -1804,15 +1830,15 @@ write("navigator.html", page("Funding & service navigator","navigator", f'''
  {nav_rows}
  <div class="empty" id="nores" style="display:none"><span class="nic vio">{ic("search")}</span><h3>Nothing matches that combination</h3><p>Try clearing the search, or widening the region filter. If a program should be here and is not, it may not have passed verification — we would rather leave a gap than guess.</p></div>
  <p class="sectlabel">Programs that have ended</p>
- <div class="row" data-ncat="housing" data-nreg="province"{find_attr("Ontario Seniors Home Safety Tax Credit ended 2021 2022 home safety renovation")}><span class="idxn sm">40</span><span class="grow"><b class="t">Ontario Seniors' Home Safety Tax Credit — ended</b>
+ <div class="row" data-ncat="housing" data-nreg="province"{find_attr("Ontario Seniors Home Safety Tax Credit ended 2021 2022 home safety renovation")}><span class="idxn sm">44</span><span class="grow"><b class="t">Ontario Seniors' Home Safety Tax Credit — ended</b>
  <p>People still search for this one, so it is named here plainly: Ontario's own seniors' finances page lists it for the <b>2021 and 2022 tax years only</b>. Expenses from 2023 on do not qualify under it. The federal Home Accessibility Tax Credit (above) covers some of the same ground today.</p>
  <p style="margin-top:5px"><span class="tag ex">Ended · do not plan around it</span> <span class="srcnote">Checked 2026-12-21 · ontario.ca</span></p></span>
  <span style="flex:none"><a class="btn grey" href="https://www.ontario.ca/page/seniors-finances" rel="noopener">Official page</a></span></div>
- <div class="row" data-ncat="housing" data-nreg="province"{find_attr("Canada Greener Homes Loan closed ended energy retrofit loan")}><span class="idxn sm">41</span><span class="grow"><b class="t">Canada Greener Homes Loan — closed</b>
+ <div class="row" data-ncat="housing" data-nreg="province"{find_attr("Canada Greener Homes Loan closed ended energy retrofit loan")}><span class="idxn sm">45</span><span class="grow"><b class="t">Canada Greener Homes Loan — closed</b>
  <p>The federal interest-free retrofit loan is closed: its official page states funding is fully committed and no new applications can be approved — October 1, 2025 was the last day to apply. Approved loans are unaffected. The Save on Energy Energy Affordability Program (above) is the live Ontario route for free home energy upgrades.</p>
  <p style="margin-top:5px"><span class="tag ex">Closed · do not plan around it</span> <span class="srcnote">Checked 2026-12-21 · canada.ca</span></p></span>
  <span style="flex:none"><a class="btn grey" href="https://www.canada.ca/en/environment-climate-change/services/energy-efficiency/home-energy-efficiency/canada-greener-homes-initiative/canada-greener-homes-loan.html" rel="noopener">Official page</a></span></div>
- <p class="note"><b>How this page is kept honest:</b> every entry was checked against its official source on 2026-12-21. The set is reviewed at least every six months, and whenever a program announces a change. Amounts are the official figures for the period stated on the entry. If an official page ever disagrees with this page, the official page is right. Review dates and sources for every entry are kept in the site's source register.</p>
+ <p class="note"><b>How this page is kept honest:</b> every entry was checked against its official source in December 2026, and each entry prints its own checked date. The set is reviewed at least every six months, and whenever a program announces a change. Amounts are the official figures for the period stated on the entry. If an official page ever disagrees with this page, the official page is right. Review dates and sources for every entry are kept in the site's source register.</p>
 </section>
 <script>
 (function(){{
@@ -1827,7 +1853,7 @@ write("navigator.html", page("Funding & service navigator","navigator", f'''
  var inp=document.getElementById('nq'); if(inp)inp.addEventListener('input',function(){{ q=inp.value.toLowerCase().trim(); apply(); }});
  apply();
 }})();
-</script>''', door="public"))
+</script>''', door="public", twin="fr-navigator.html"))
 
 write("aging.html", page("Aging in Place & Seniors","aging", f'''
 <section class="numhead">
@@ -1861,7 +1887,7 @@ write("aging.html", page("Aging in Place & Seniors","aging", f'''
  <a class="row" href="operator-join.html">{fthumb("Operators","desk")}<span class="grow"><b class="t">I run senior or home-care services</b><p>Operators use the operator door — screened, private, and never able to see the family door. Senior-services operators are welcome in the same room as the roadmap grows.</p></span><span class="chev">{ic("chev")}</span></a>
 </section>
 <section class="bare">
- <div class="secthead"><h2>Six guides for this door</h2><span class="srcnote" style="margin-left:auto">Free · checked 2026-12-21–22</span></div>
+ <div class="secthead"><h2>Eight guides for this door</h2><span class="srcnote" style="margin-left:auto">Free · checked 2026-12-21–22</span></div>
  {aging_guide_rows()}
 </section>
 <section class="surface sheet" id="regions" style="margin-top:14px">
@@ -1875,7 +1901,11 @@ write("aging.html", page("Aging in Place & Seniors","aging", f'''
  <a class="row" href="region-northern-ontario.html">{fthumb("Northern Ontario","pinloc")}<span class="grow"><b class="t">Northern Ontario — Sudbury &amp; Algoma</b><p>atHome North East, 211 North, GOVA Plus, Sault Ste. Marie Parabus, the Northern Health Travel Grant, French-language services.</p></span><span class="chev">{ic("chev")}</span></a>
  <a class="row" href="region-thunder-bay-northwest.html">{fthumb("Thunder Bay &amp; the Northwest","pinloc")}<span class="grow"><b class="t">Thunder Bay &amp; the Northwest</b><p>atHome North West, 211 North, Lift+ paratransit, the 55 Plus Centre, the Northern Health Travel Grant.</p></span><span class="chev">{ic("chev")}</span></a>
  <a class="row" href="region-eastern-ontario.html">{fthumb("Eastern Ontario","pinloc")}<span class="grow"><b class="t">Eastern Ontario — Kingston &amp; Leeds–Grenville</b><p>atHome South East, 211 Eastern Region, Kingston Access Bus, Brockville Para Transit, Kingston's older adult services.</p></span><span class="chev">{ic("chev")}</span></a>
- <p class="note">Every regional page links only to official government, health-system or municipal pages — or to 211 and the regional healthline, the designated directories — each with its checked date shown on the page (2026-12-21 for the first six regions, 2026-12-22 for the three added in V15). No private providers are listed — verified listings belong to the directory, and none exists yet.</p>
+ <a class="row" href="region-windsor-essex.html">{fthumb("Windsor–Essex","pinloc")}<span class="grow"><b class="t">Windsor–Essex</b><p>atHome Erie St. Clair, the County's Sun Parlor Home, Windsor's 60 Plus, the tax deferral, Transit Windsor's specialized service.</p></span><span class="chev">{ic("chev")}</span></a>
+ <a class="row" href="region-halton.html">{fthumb("Halton","pinloc")}<span class="grow"><b class="t">Halton</b><p>Two atHome branches — the split named plainly — Halton Region's older-adult programs and full tax deferral, four municipal specialized transit services.</p></span><span class="chev">{ic("chev")}</span></a>
+ <a class="row" href="region-simcoe-muskoka.html">{fthumb("Simcoe–Muskoka","pinloc")}<span class="grow"><b class="t">Simcoe–Muskoka</b><p>atHome North Simcoe Muskoka, Simcoe County seniors services, Barrie's 55+ centres and Specialized Transit, Muskoka's homes and transit pilot.</p></span><span class="chev">{ic("chev")}</span></a>
+ <a class="row" href="region-peterborough-kawarthas.html">{fthumb("Peterborough–Kawarthas–Haliburton","pinloc")}<span class="grow"><b class="t">Peterborough–Kawarthas–Haliburton</b><p>atHome Central East, Age-friendly Peterborough, the Accessible Van Service, LIMO in Lindsay, municipal tax help in both cities.</p></span><span class="chev">{ic("chev")}</span></a>
+ <p class="note">Every regional page links only to official government, health-system or municipal pages — or to 211 and the regional healthline, the designated directories — each with its checked date shown on the page (2026-12-21 for the first six regions, 2026-12-22 for the seven added in V15–V16). No private providers are listed — verified listings belong to the directory, and none exists yet.</p>
 </section>
 <section class="surface sheet" style="margin-top:14px">
  <p class="sectlabel">The community part — honestly</p>
@@ -2385,6 +2415,8 @@ fam_find += [("Announcements","Shared, host-led. House rules and what changed.",
  ("A caregiver's first 90 days","The assessment call, the helpline, EI caregiving benefits, powers of attorney, the first break.","Guide · Caregivers","guide-caregiver-90-days.html","Caregivers","binder"),
  ("Leaving hospital: discharge, home care, and what happens next","Discharge planning, the atHome coordinator, ALC, convalescent and short-stay options, charges and bed-offer rules.","Guide · Hospital & discharge","guide-leaving-hospital.html","Hospital","phone"),
  ("Retirement home or long-term care: how they actually differ","RHRA versus LTC licensing, who pays for what, eligibility, official finders, current LTC charges.","Guide · Choosing care","guide-retirement-vs-ltc.html","Choosing care","door"),
+ ("Powers of attorney and substitute decision-makers","The two documents, when each starts working, the free kit, capacity, the ranked SDM list, the Public Guardian and Trustee.","Guide · Paperwork & decisions","guide-power-of-attorney.html","Paperwork","binder"),
+ ("Driving after 80: the renewal, the medical review, and the family conversation","Two-year renewal from 80, the education video, vision test and screening exercise, mandatory medical reporting, functional assessments.","Guide · Driving & mobility","guide-driving-after-80.html","Driving","phone"),
  ("Funding & service navigator","Ontario and federal programs, official links, checked 2026-12-21.","Navigator","navigator.html","Navigator","door"),
  ("Local resources by region","Nine regions: Toronto, Ottawa, Hamilton–Niagara, Waterloo–Wellington, London–Middlesex, York–Durham–Peel, Northern Ontario, Thunder Bay & the Northwest, Eastern Ontario — official atHome, 211, healthline, seniors centres, accessible transit.","Local","aging.html#regions","Local","pinloc"),
  ("Seniors & caregivers community","Phase 2 preview: a dedicated room set for people caring for a senior — peer support, ask safely, breaks and respite planning. Family door only; reviewed before anything appears.","Space · family door","caregiver-community.html","Community","users"),
@@ -2819,7 +2851,7 @@ REGION_PHOTOS={
  "region-london-middlesex.html": ("main-street.jpg","Storefronts along King Street in London, Ontario"),
  "region-york-durham-peel.html": ("snow-shovel.jpg","A man clearing snow with a snowblower outside a Toronto-area home at dusk"),
 }
-def region_page(fname, rname, intro, groups, photo=None, checked="2026-12-21"):
+def region_page(fname, rname, intro, groups, photo=None, checked="2026-12-21", twin=None):
     photo = photo or REGION_PHOTOS.get(fname)
     secs=""
     for gtitle, rows in groups:
@@ -2836,7 +2868,7 @@ def region_page(fname, rname, intro, groups, photo=None, checked="2026-12-21"):
  <div class="pad" style="padding:2px 22px 18px"><p style="font-size:14.5px;color:#2a2a27">Every link on this page goes to an official government, health-system or municipal page — or to 211 and the regional healthline, the designated community-service directories — each checked on {checked}. This page lists no private providers and takes no referrals. For one-to-one help finding local services, call <b>211</b> — free, confidential, 24 hours a day. Money and benefits live in the <a href="navigator.html" style="color:var(--vio-d);font-weight:750">funding &amp; service navigator</a>; verified local listings, when they exist, will live in the <a href="directory.html" style="color:var(--vio-d);font-weight:750">directory</a>.</p></div>
  <div class="pad" style="padding:0 22px 18px">{crisis_block(compact=True)}</div>
 </section>''')
-    write(fname, page(rname, "aging", body, door="public"))
+    write(fname, page(rname, "aging", body, door="public", twin=twin))
 
 SALC_ROW=("Find a Seniors Active Living Centre near you",
  "Ontario's official locator for Seniors Active Living Centres — more than 300 centres across the province, running 400+ social, wellness, learning and recreation programs for older adults, many free or low-cost.",
@@ -2890,7 +2922,7 @@ region_page("region-ottawa.html","Ottawa",
   ("Money, locally",[
    ("Ottawa property tax deferrals — in the navigator",
     "Ottawa's full and partial property tax deferral programs for low-income seniors and people with disabilities are listed, with the City's other municipal relief, in the navigator.",
-    "navigator.html","This site · funding &amp; service navigator")])])
+    "navigator.html","This site · funding &amp; service navigator")])], twin="fr-region-ottawa.html")
 
 region_page("region-hamilton-niagara.html","Hamilton–Niagara",
  "Hamilton and Niagara share one Ontario Health atHome branch — Hamilton Niagara Haldimand Brant — but their city services, transit and seniors programs are separate. Both halves are here, labelled.",
@@ -3128,6 +3160,168 @@ region_page("region-eastern-ontario.html","Eastern Ontario — Kingston & Leeds�
     "https://brockville.com/city-services/transit/","City of Brockville")])], photo=None, checked="2026-12-22")
 print("V15 regional pages added")
 
+
+# ================= V16: regional round 3 =================
+# Every link below was verified live at its official source on 2026-12-22 and
+# is recorded in content/00-source-register.md (V16 regional section).
+# Exclusions are named in the register: no Windsor paratransit booking line
+# (the City's special-services page publishes none); no 211 partner
+# organisation names for the Southwest, Halton or Central East (211's own
+# partners page publishes regional phone numbers without naming an operator
+# for these areas); no Halton region-wide paratransit (four municipal
+# services instead, each verified on its own page); no Barrie Specialized
+# Transit booking line (not published on the page opened); no Haliburton
+# paratransit (none verified); snippet-only items (Orillia OWLS, Haliburton
+# SALC detail, Barrie deferral figures) are NOT published.
+region_page("region-windsor-essex.html","Windsor–Essex",
+ "Ontario's southwest corner. Home and community care here runs through Ontario Health atHome's Erie St. Clair branch — shared with Chatham-Kent and Sarnia-Lambton — while Essex County runs its own long-term care home and seniors programs, and the City of Windsor runs recreation and the tax programs. Each door is labelled for whose it actually is.",
+ [("Care and help at home",[
+   ("Ontario Health atHome — Erie St. Clair",
+    "The single door for home and community care assessment in Windsor–Essex: nursing and personal support at home, respite, and long-term care placement coordination. The Windsor office is at 5415 Tecumseh Road East; the branch also lists offices in Chatham and Sarnia. Information and referral: 1-833-515-1234.",
+    "https://ontariohealthathome.ca/region/erie-st-clair/","Ontario Health atHome"),
+   ("Erie St. Clair healthline",
+    "The Erie St. Clair healthline: a searchable directory of health and community services across Windsor–Essex, Chatham-Kent and Sarnia-Lambton — the same network the atHome page links to.",
+    "https://eriestclairhealthline.ca","Erie St. Clair healthline"),
+   ("211 — the community services line",
+    "Dial 2-1-1 anywhere in Windsor–Essex for community, social, health and government services — free, confidential, answered by real people 24 hours a day, in 150+ languages.",
+    "https://on.211.ca/","211 Ontario"),
+   ("County of Essex — health care and seniors",
+    "The County's health care services page: the County operates Sun Parlor Home, its long-term care home in Leamington, and runs a Residential Services Homes Program that subsidizes low-income seniors in retirement and rest homes — plus seniors-at-risk and seniors' resources. The same page gives 310-2222 (no area code) as the home and community care route. County contact: 519-776-6441.",
+    "https://www.countyofessex.ca/resident-services/health-care-services/","County of Essex"),
+   ("City of Windsor — 60 Plus",
+    "The City's recreation offer for older adults — fitness and aquatics memberships, culture and events — under its 60 Plus program. It is recreation, not a care service, and it is labelled that way here. Centralized Registration and Booking Centre: 519-255-1161.",
+    "https://www.citywindsor.ca/residents/recreation/recreation-and-culture-facilities/60-plus","City of Windsor"),
+   SALC_ROW]),
+  ("Getting around",[
+   ("Transit Windsor — specialized transit",
+    "Transit Windsor's own page states that its specialized transit service encompasses a range of service delivery options for citizens of Windsor — and publishes no separate booking line or eligibility page on the page we checked. For detailed Transit Windsor inquiries, the City publishes 519-944-4111. We print what the City publishes, not a booking number from anywhere else.",
+    "https://www.citywindsor.ca/residents/transit-windsor/special-services","City of Windsor · Transit Windsor")]),
+  ("Money, locally",[
+   ("Windsor tax deferral — in the navigator",
+    "Windsor's deferral of the annual tax increase for low-income seniors on GIS and people with disabilities on ODSP is listed, with the other municipal programs, in the navigator.",
+    "navigator.html","This site · funding &amp; service navigator")])], photo=None, checked="2026-12-22")
+
+region_page("region-halton.html","Halton",
+ "Halton is two care geographies wearing one name, and this page says so up front: Milton, Oakville and Halton Hills belong to Ontario Health atHome's Mississauga Halton branch, while Burlington belongs to Hamilton Niagara Haldimand Brant. The Region itself runs the older-adult programs and a genuinely full tax deferral — and there is no region-wide paratransit, only four municipal services, each listed under its own town.",
+ [("Care and help at home",[
+   ("Ontario Health atHome — Mississauga Halton (Milton, Oakville, Halton Hills)",
+    "The single door for home and community care assessment in Milton, Oakville and Halton Hills: nursing and personal support at home, respite, and long-term care placement coordination. The Milton office is at 611 Holly Avenue, Unit 203; the branch also lists Mississauga and Etobicoke offices. Information and referral: 1-833-515-1234.",
+    "https://ontariohealthathome.ca/region/mississauga-halton/","Ontario Health atHome"),
+   ("Ontario Health atHome — Hamilton Niagara Haldimand Brant (Burlington)",
+    "Burlington's branch is HNHB, not Mississauga Halton: home and community care assessment, respite, and long-term care placement coordination. The Burlington office is at 440 Elizabeth Street, 4th floor. Information and referral: 1-833-515-1234.",
+    "https://ontariohealthathome.ca/region/hamilton-niagara-haldimand-brant/","Ontario Health atHome"),
+   ("Mississauga Halton healthline",
+    "The Mississauga Halton healthline: a searchable directory of health and community services for Milton, Oakville and Halton Hills.",
+    "https://mississaugahaltonhealthline.ca","Mississauga Halton healthline"),
+   ("Hamilton Niagara Haldimand Brant healthline (Burlington)",
+    "The Hamilton Niagara Haldimand Brant healthline: the searchable directory Burlington's atHome branch points to.",
+    "https://www.hnhbhealthline.ca","HNHB healthline"),
+   ("211 — the community services line",
+    "Dial 2-1-1 anywhere in Halton for community, social, health and government services — free, confidential, answered by real people 24 hours a day, in 150+ languages.",
+    "https://on.211.ca/","211 Ontario"),
+   ("Halton Region — Older Adults",
+    "The Region's hub: assisted living and supports for daily living, community programs, fall prevention, Meals on Wheels, its three long-term care homes, the older-adults property tax deferral, and a directory of resources. Reach the Region at 311, 905-825-6000 or 1-866-442-5866.",
+    "https://www.halton.ca/for-residents/older-adults","Halton Region"),
+   ("Halton Region — adult day programs",
+    "Three accredited regional adult day programs for people with physical disabilities, frail health, Alzheimer's disease or related dementias — personal care help, lunch and refreshments included. Silver Creek Place, 235 Guelph St., Georgetown: Monday–Friday 8 a.m.–4:30 p.m., Saturday 9 a.m.–3:30 p.m. Milton Place and Friends Landing, 185 Ontario St., Milton: Monday–Friday 8 a.m.–4:30 p.m. The daily fee is $25.04 from February 1, 2026. Apply through the Central Registry at 905-281-4443 — and note the Region is plain that getting there is the participant's or caregiver's responsibility, though coordinators help link to transportation.",
+    "https://www.halton.ca/For-Residents/Older-Adults/Community-Programs-Older-Adults","Halton Region"),
+   ("Halton Region — long-term care homes",
+    "The Region runs three accredited non-profit homes. Allendale in Milton has 200 beds, including a respite bed. Creek Way Village in Burlington has 144 beds, and Post Inn Village in Oakville has 228. All three provide 24-hour nursing and medical care, meals, and social and therapeutic programs. Admission runs through Ontario Health atHome (1-833-515-1234), as everywhere in Ontario.",
+    "https://www.halton.ca/for-residents/older-adults/long-term-care-homes","Halton Region"),
+   SALC_ROW]),
+  ("Getting around — four municipal services, no regional one",[
+   ("Burlington Specialized Transit",
+    "Burlington Transit's book-in-advance, door-to-door service for customers who cannot use a conventional bus — to any location in Burlington, with connections to Oakville's care-A-van and Hamilton's DARTS. Book up to two weeks ahead: dispatch 905-639-5158 (Monday–Friday 8 a.m.–5 p.m.), after-hours 905-330-8695. Eligibility is unconditional, conditional or temporary, decided on an application a health professional helps complete — the same application serves Burlington, Milton and Oakville.",
+    "https://www.burlington.ca/transit/specialized-transit/","City of Burlington · Burlington Transit"),
+   ("Milton access+",
+    "Milton's door-to-door shared-ride accessible transit for persons with disabilities, serving urban Milton, with connections to Halton Hills ActiVan and Peel TransHelp. Service runs Monday–Friday from 5:18 a.m., Saturday from 7 a.m. and Sunday from 7:30 a.m. Reservations: 905-875-5417 (Monday–Friday 8 a.m.–9 p.m., Saturday 8 a.m.–5:30 p.m.). One wrinkle, stated rather than smoothed over: the Town's page lists Sunday service hours and also says bookings are not taken on Sundays — confirm before counting on a Sunday trip. Eligibility rests on your ability to consistently use conventional transit, on the shared Burlington–Milton–Oakville application.",
+    "https://www.milton.ca/parking-transportation/transit/schedules/milton-accessplus","Town of Milton"),
+   ("Oakville care-A-van",
+    "Oakville Transit's door-to-door shared-ride service for registered customers who cannot use conventional transit — attendants travel free, and trips are booked in advance under the service's published rules. Eligibility is decided on the shared Burlington–Milton–Oakville application, part of which a medical professional completes; applications are processed through Oakville Transit. Oakville's page publishes the service's rules rather than a booking line — start there.",
+    "https://www.oakvilletransit.ca/accessibility/care-a-van/","Oakville Transit"),
+   ("Halton Hills ActiVan",
+    "The Town of Halton Hills' special transportation for seniors age 65 and older and persons with disabilities living in Halton Hills. Passengers must be registered. ActiVan connects with Milton access+ at the FirstOntario Arts Centre Milton. Information and registration: 905-702-6435.",
+    "https://www.haltonhills.ca/live/transportation/transit/activan","Town of Halton Hills")]),
+  ("Money, locally",[
+   ("Halton full property tax deferral — in the navigator",
+    "Halton Region's interest-free deferral of the whole annual tax bill for homeowners 65+ under its income line is listed, with the other municipal programs, in the navigator.",
+    "navigator.html","This site · funding &amp; service navigator")])], photo=None, checked="2026-12-22")
+
+region_page("region-simcoe-muskoka.html","Simcoe–Muskoka",
+ "One Ontario Health atHome office in Barrie serves all of Simcoe County and Muskoka — that distance is the first fact of care here. The County of Simcoe runs a real seniors system of its own, Barrie runs 55+ centres and its own specialized transit, and Muskoka's transit offer is, honestly, a one-vehicle pilot around Gravenhurst. What is thin is labelled thin.",
+ [("Care and help at home",[
+   ("Ontario Health atHome — North Simcoe Muskoka",
+    "The single door for home and community care assessment across Simcoe County and Muskoka: nursing and personal support at home, respite, and long-term care placement coordination. The only office the branch publishes is Barrie — 15 Sperling Drive, Suite 100. Information and referral: 1-833-515-1234.",
+    "https://ontariohealthathome.ca/region/north-simcoe-muskoka/","Ontario Health atHome"),
+   ("North Simcoe Muskoka healthline",
+    "The NSM healthline: a searchable directory of health and community services across Simcoe and Muskoka — the same network the atHome page links to.",
+    "https://www.nsmhealthline.ca/","North Simcoe Muskoka healthline"),
+   ("211 — the regional contact, as published",
+    "Dial 2-1-1 anywhere in Simcoe–Muskoka — free, confidential, answered by real people 24 hours a day, in 150+ languages. Ontario 211's own partners page lists one regional contact for this area — Tel: 705-445-0641, toll-free 1-866-743-7818 — and does not publish a partner organisation's name for it. We print the numbers exactly as 211 publishes them.",
+    "https://on.211.ca/about-us/regional-service-partners","211 Ontario"),
+   ("County of Simcoe — Seniors Services",
+    "The County's own seniors system: Adult Day Programs offering daytime respite, support and education for families and caregivers; four County long-term care homes — in Beeton, Collingwood, Orillia and Penetanguishene, 541 residents in all; and its seniors communities, Georgian Village in Penetanguishene, Simcoe Village in Beeton and Sunset Village in Collingwood. County contact: 705-735-6901 or 1-800-263-3199.",
+    "https://simcoe.ca/residents/seniors/","County of Simcoe"),
+   ("City of Barrie — 55+ centres",
+    "Barrie's two 55+ centres — Allandale and Parkview — run recreation, education, fitness, events and workshops, Monday to Friday 9 a.m. to 4 p.m., with some weekend and evening programs. Membership runs from a $2.85 day pass to $53.80 plus HST a year. Seniors Centre Without Walls brings free virtual programs to any Barrie senior: 705-739-4220 ext. 5685. And the City states it plainly on the same page: seniors 65+ ride Barrie Transit free on Tuesdays and Thursdays.",
+    "https://www.barrie.ca/community-recreation-environment/recreation-programs/seniors-55","City of Barrie"),
+   ("District of Muskoka — long-term care",
+    "The District owns and operates Muskoka's two long-term care homes: Fairvern in Huntsville and The Pines in Bracebridge — nursing and personal care, help with daily activities, meals, laundry and social programs. Admission runs through Ontario Health atHome (1-833-515-1234).",
+    "https://www.muskoka.on.ca/seniors-long-term-care/long-term-care-page","District Municipality of Muskoka"),
+   SALC_ROW]),
+  ("Getting around",[
+   ("Barrie Specialized Transit",
+    "Barrie Transit's door-to-door, shared-ride accessible service for persons unable to use the conventional accessible system due to a disability — for medical appointments, school, shopping, visiting and social outings within Barrie city limits. Eligibility is unconditional, temporary or conditional; expect up to 60 minutes on the vehicle, with a 30-minute scheduling window. The City's page routes contact through Service Barrie: 705-726-4242.",
+    "https://www.barrie.ca/services-payments/transportation-parking/barrie-transit/specialized-transit","City of Barrie · Barrie Transit"),
+   ("Muskoka Demand-Responsive Transit — a pilot, labelled as one",
+    "The District's demand-responsive transit is a Phase 1 test: one vehicle, curb-to-curb, covering the urban centre of Gravenhurst and a stretch of Highway 11 — it is not a Muskoka-wide service. Riders meeting the AODA definition of disability are eligible for its specialized service, and a support person rides free. Book 30 minutes to 30 days ahead: 705-645-2100 ext. 4419. No service on statutory holidays.",
+    "https://www.muskoka.on.ca/DRT","District Municipality of Muskoka")]),
+  ("Money, locally",[
+   ("Barrie property tax rebate or deferral — the City's own short version",
+    "Barrie's property taxes page states, in full, that property owners aged 65 or older, and anyone receiving ODSP benefits, may be eligible for a property tax rebate or deferral. The page we checked publishes no amounts, thresholds or deadlines — so this page doesn't invent any. The City page is the door; Service Barrie (705-726-4242) is the number on it.",
+    "https://www.barrie.ca/services-payments/property-taxes","City of Barrie"),
+   ("Muskoka tax relief — through your area municipality",
+    "The District of Muskoka's property tax page says relief and rebate programs exist for property owners in special circumstances — its examples are low-income seniors, low-income people with disabilities and registered charities — and that the programs run through the area municipalities (Bracebridge, Georgian Bay, Gravenhurst, Huntsville, Lake of Bays, Muskoka Lakes), which is where bill questions go. No District-wide amount is published, and none is claimed here. District Finance: 705-645-2100 ext. 4228.",
+    "https://www.muskoka.on.ca/council-administration/budgets-fees-taxes/property-taxes","District Municipality of Muskoka")])], photo=None, checked="2026-12-22")
+
+region_page("region-peterborough-kawarthas.html","Peterborough–Kawarthas–Haliburton",
+ "Three counties, one Ontario Health atHome branch — Central East — which, unusually, publishes small rural offices in Haliburton and Campbellford alongside Peterborough and Lindsay. Peterborough runs an age-friendly network and its own accessible van; Lindsay has LIMO; and past those two cities, no municipal paratransit was verified — this page says so rather than implying coverage that isn't there.",
+ [("Care and help at home",[
+   ("Ontario Health atHome — Central East",
+    "The single door for home and community care assessment across Peterborough, Kawartha Lakes, Haliburton and Northumberland: nursing and personal support at home, respite, and long-term care placement coordination. Published offices include Peterborough (700 Clonsilla Avenue, Suite 202), Lindsay (370 Kent Street West, Unit 11), Haliburton (73 Victoria Street) and Campbellford, alongside Whitby and Scarborough. Information and referral: 1-833-515-1234.",
+    "https://ontariohealthathome.ca/region/central-east/","Ontario Health atHome"),
+   ("Central East healthline",
+    "The Central East healthline: a searchable directory of health and community services from Scarborough north to Algonquin Park — including Peterborough, Kawartha Lakes, Haliburton and Northumberland.",
+    "https://www.centraleasthealthline.ca/aboutourregion.aspx","Central East healthline"),
+   ("211 — the regional contact, as published",
+    "Dial 2-1-1 anywhere in the region — free, confidential, answered by real people 24 hours a day, in 150+ languages. Ontario 211's own partners page lists one Central East regional contact — Tel: 705-445-0641, toll-free 1-866-743-7818 — and does not publish a partner organisation's name for it. We print the numbers exactly as 211 publishes them.",
+    "https://on.211.ca/about-us/regional-service-partners","211 Ontario"),
+   ("Age-friendly Peterborough",
+    "Peterborough's seniors hub: Age-friendly Peterborough, a City-led network of people, organizations and local businesses working to make the community a great place to grow older — advising both City and County councils. Its focus areas are basic needs, staying mobile, building relationships, and learning and contributing. City Hall: 705-742-7777 or 1-855-738-3755; the Age-friendly Coordinator is at 705-748-8830 ext. 3836.",
+    "https://www.peterborough.ca/aging","City of Peterborough"),
+   ("Peterborough — basic needs for seniors",
+    "The City's basic-needs page for seniors: the Interactive Senior Services Directory and the printed Seniors Information Guide, housing options, food routes including Meals on Wheels, and the numbers that matter — the Connect Clinic for residents without a doctor (705-761-4866, by intake appointment) and the Housing Resource Centre (705-743-2272).",
+    "https://www.peterborough.ca/recreation-culture-social-services/seniors-services/basic-needs/","City of Peterborough"),
+   ("City of Kawartha Lakes — Seniors",
+    "The City's seniors hub: recreation programs, events and volunteering for seniors, Health Care Connect steps, and Victoria Manor, the City's own long-term care home in Lindsay. Registration for programs is online only — a real barrier worth knowing before you go. City contact: 705-324-9411 or 1-888-822-2225.",
+    "https://www.kawarthalakes.ca/seniors/","City of Kawartha Lakes"),
+   SALC_ROW]),
+  ("Getting around",[
+   ("Peterborough Accessible Van Service",
+    "Peterborough Transit's door-to-door service for people who cannot take the regular buses due to a mobility impairment — City of Peterborough only, at regular transit fares. You must be registered and approved first, on an application signed by you and your health care professional. Bookings and applications: 705-745-5801. Reservation lines run Monday–Friday 9 a.m.–8:15 p.m., Saturday 9 a.m.–4 p.m., Sunday and holidays 9 a.m.–4 p.m.; service itself runs from early morning to late evening. Trips can be booked up to two weeks ahead.",
+    "https://www.peterborough.ca/living-in-peterborough/transit/accessible-van-service","City of Peterborough · Peterborough Transit"),
+   ("LIMO Specialized Transit — Lindsay",
+    "The City of Kawartha Lakes' shared, door-to-door service for people with physical or functional disabilities who cannot use conventional transit — in Lindsay only. Approval comes first, on a two-part application (yours, and your health care professional's). Hours: Monday–Saturday 7 a.m.–10 p.m., Sunday 9 a.m.–4 p.m., no statutory holidays. A senior's single ride is $3.00; a senior monthly pass is $65.00. Transit contact: 705-324-3331.",
+    "https://www.kawarthalakes.ca/property-environment/transportation-and-transit/accessible-and-specialized-transit","City of Kawartha Lakes"),
+   ("Everywhere else in this region — stated plainly",
+    "No municipal paratransit was verified for Haliburton County, Minden, Bobcaygeon or Fenelon Falls on the official pages checked for this page. That is a gap in the region, not a gap in this list: for rides in those communities, 2-1-1 is the route to whatever community transportation exists locally.",
+    "https://on.211.ca/","211 Ontario")]),
+  ("Money, locally",[
+   ("Peterborough and Kawartha Lakes tax help — in the navigator",
+    "Peterborough's $424 property tax assistance credit and Kawartha Lakes' rebate of up to $300 for low-income seniors and people with disabilities are listed, with the other municipal programs, in the navigator.",
+    "navigator.html","This site · funding &amp; service navigator")])], photo=None, checked="2026-12-22")
+print("V16 regional pages added")
+
 # ================= V15: French layer, phase 1 =================
 # Per the V12 readiness note's order: safety/crisis copy first, then the
 # aging hub. Two pages only — fr-help.html and fr-aging.html. Program names,
@@ -3139,14 +3333,18 @@ print("V15 regional pages added")
 # Untranslated pages carry no FR link and no machine-translated placeholder.
 FR_REGION_ROWS=[
  ("region-toronto.html","Toronto","Santé à domicile Ontario (Toronto), la ligne d'aide aux aînés de Toronto, Wheel-Trans, 211 et la ligne santé de Toronto. (Page en anglais.)"),
- ("region-ottawa.html","Ottawa","Santé à domicile Ontario (Ottawa), le carrefour des aînés de la Ville et ses reports d'impôt foncier, Para Transpo, 211 et la ligne santé de Champlain. (Page en anglais.)"),
+ ("fr-region-ottawa.html","Ottawa","Santé à domicile Ontario — Champlain, le carrefour Personnes âgées de la Ville et ses programmes de report des taxes foncières, Para Transpo, 211 et Lignesanté Champlain. (Page en français.)"),
  ("region-hamilton-niagara.html","Hamilton–Niagara","Santé à domicile Ontario (Hamilton Niagara Haldimand Brant), les services 55 ans et plus de Hamilton, DARTS, les services aux aînés de Niagara. (Page en anglais.)"),
  ("region-waterloo-wellington.html","Waterloo–Wellington","Santé à domicile Ontario (Waterloo Wellington), MobilityPLUS, le report d'impôt de Kitchener, les transports de Guelph et Wellington. (Page en anglais.)"),
  ("region-london-middlesex.html","London–Middlesex","Santé à domicile Ontario (Sud-Ouest), les services municipaux aux aînés et la maison Dearness, le transport spécialisé, les règles d'impôt foncier de London dites clairement. (Page en anglais.)"),
  ("region-york-durham-peel.html","York–Durham–Peel","Trois directions de Santé à domicile Ontario, YRT Paratransit, DRT Specialized, TransHelp, le centre 55 ans et plus de Whitby. (Page en anglais.)"),
  ("region-northern-ontario.html","Nord de l'Ontario — Sudbury et Algoma","Santé à domicile Ontario (Nord-Est), 211 Nord, GOVA Plus à Sudbury, la Subvention pour frais de déplacement dans le Nord. (Page en anglais.)"),
  ("region-thunder-bay-northwest.html","Thunder Bay et le Nord-Ouest","Santé à domicile Ontario (Nord-Ouest), 211 Nord, Lift+ et le centre 55 Plus de Thunder Bay. (Page en anglais.)"),
- ("region-eastern-ontario.html","Est de l'Ontario — Kingston et Leeds–Grenville","Santé à domicile Ontario (Sud-Est), 211, Kingston Access Bus et les services aux aînés de Kingston. (Page en anglais.)")]
+ ("region-eastern-ontario.html","Est de l'Ontario — Kingston et Leeds–Grenville","Santé à domicile Ontario (Sud-Est), 211, Kingston Access Bus et les services aux aînés de Kingston. (Page en anglais.)"),
+ ("region-windsor-essex.html","Windsor–Essex","Santé à domicile Ontario (Erie St. Clair), la maison Sun Parlor du comté d'Essex, le programme 60 Plus de Windsor, le report d'impôt et le transport spécialisé de Transit Windsor. (Page en anglais.)"),
+ ("region-halton.html","Halton","Deux directions de Santé à domicile Ontario — la distinction dite clairement — les programmes aux aînés et le report complet des taxes de la Région de Halton, quatre services municipaux de transport spécialisé. (Page en anglais.)"),
+ ("region-simcoe-muskoka.html","Simcoe–Muskoka","Santé à domicile Ontario (Nord Simcoe Muskoka), les services aux aînés du comté de Simcoe, les centres 55 ans et plus et le transport spécialisé de Barrie, les foyers de Muskoka et son projet pilote de transport. (Page en anglais.)"),
+ ("region-peterborough-kawarthas.html","Peterborough–Kawarthas–Haliburton","Santé à domicile Ontario (Centre-Est), Peterborough favorable aux aînés, le service de fourgonnette accessible, LIMO à Lindsay et l'aide fiscale municipale des deux villes. (Page en anglais.)")]
 FR_REGION_HTML=''.join(f'<a class="row" href="{h}">{fthumb("Local","pinloc")}<span class="grow"><b class="t">{t}</b><p>{d}</p></span><span class="chev">{ic("chev")}</span></a>' for h,t,d in FR_REGION_ROWS)
 write("fr-aging.html", page("Vieillir chez soi, aînés et aidants naturels","aging", f'''
 <section class="numhead">
@@ -3168,19 +3366,19 @@ write("fr-aging.html", page("Vieillir chez soi, aînés et aidants naturels","ag
 </section>
 <section class="bare" style="padding-top:16px">
  <p class="desc" style="font-size:15.5px;color:var(--mut);max-width:720px">Pour les Ontariennes et Ontariens qui veulent rester chez eux en vieillissant, et pour les membres de la famille et les amis qui les aident à y arriver. Des explications en langage simple et un navigateur des programmes et du financement, vérifiés auprès des sources officielles. Derrière la porte des familles, un soutien par les pairs de personnes qui font le même travail. Ceci est un projet communautaire, pas un service gouvernemental, et il n'est affilié à aucun des programmes vers lesquels il mène.</p>
- <div class="gacts" style="margin-top:12px"><a class="btn" href="navigator.html">Ouvrir le navigateur des programmes (en anglais)</a><a class="btn grey" href="guide-aging-home.html">Commencer par les guides (en anglais)</a></div>
+ <div class="gacts" style="margin-top:12px"><a class="btn" href="fr-navigator.html">Ouvrir le navigateur des programmes — en français</a><a class="btn grey" href="guide-aging-home.html">Commencer par les guides (en anglais)</a></div>
 </section>
 <div class="photoband">{_img("snow-shovel.jpg","Un homme qui dégage la neige à la souffleuse devant une maison de la région de Toronto, au crépuscule",1200,420)}<span class="covtag">Photographie illustrative — pas un domicile de membre</span></div>
 <section class="surface sheet" style="margin-top:14px">
  <p class="sectlabel">Commencez là où vous êtes</p>
  <a class="row" href="guide-aging-home.html">{fthumb("Aging","home")}<span class="grow"><b class="t">Je suis une personne aînée et je prévois rester chez moi</b><p>Les portes, dans l'ordre : évaluation, aide à domicile, équipement, modifications à la maison, rester en contact. (Guide en anglais.)</p></span><span class="chev">{ic("chev")}</span></a>
  <a class="row" href="guide-respite-seniors.html">{fthumb("Caregivers","binder")}<span class="grow"><b class="t">J'aide un parent, un conjoint ou un ami</b><p>Répit et programmes de jour pour adultes, la ligne d'aide aux personnes aidantes, le soutien par les pairs — et le crédit d'impôt qui reconnaît ce travail. (Guide en anglais.)</p></span><span class="chev">{ic("chev")}</span></a>
- <a class="row" href="navigator.html">{fthumb("Navigator","door")}<span class="grow"><b class="t">Je veux savoir quelle aide et quel argent existent</b><p>Le navigateur des programmes et du financement : programmes ontariens et fédéraux, admissibilité en langage simple, liens officiels, filtres par région. (En anglais.)</p></span><span class="chev">{ic("chev")}</span></a>
+ <a class="row" href="fr-navigator.html">{fthumb("Navigator","door")}<span class="grow"><b class="t">Je veux savoir quelle aide et quel argent existent</b><p>Le navigateur des programmes et du financement : programmes ontariens et fédéraux, admissibilité en langage simple, liens officiels, filtres par région. (Page en français.)</p></span><span class="chev">{ic("chev")}</span></a>
  <a class="row" href="directory.html">{fthumb("Local","door")}<span class="grow"><b class="t">Je cherche des services près de chez moi</b><p>Le répertoire des ressources locales. Les inscriptions n'apparaissent qu'après vérification; il n'y en a encore aucune. (En anglais.)</p></span><span class="chev">{ic("chev")}</span></a>
  <a class="row" href="operator-join.html">{fthumb("Operators","desk")}<span class="grow"><b class="t">J'offre des services aux aînés ou des soins à domicile</b><p>Les exploitants passent par la porte des exploitants — filtrée, privée, et sans aucun accès à la porte des familles. (En anglais.)</p></span><span class="chev">{ic("chev")}</span></a>
 </section>
 <section class="bare">
- <div class="secthead"><h2>Six guides pour cette porte (en anglais pour l'instant)</h2><span class="srcnote" style="margin-left:auto">Gratuits · vérifiés les 2026-12-21 et 2026-12-22</span></div>
+ <div class="secthead"><h2>Huit guides pour cette porte (en anglais pour l'instant)</h2><span class="srcnote" style="margin-left:auto">Gratuits · vérifiés les 2026-12-21 et 2026-12-22</span></div>
  {aging_guide_rows()}
 </section>
 <section class="surface sheet" id="regions" style="margin-top:14px">
@@ -3191,7 +3389,7 @@ write("fr-aging.html", page("Vieillir chez soi, aînés et aidants naturels","ag
 <section class="surface sheet" style="margin-top:14px">
  <p class="sectlabel">Le français sur ce site — première étape</p>
  <div class="pad" style="padding:2px 22px 18px">
- <p style="font-size:14.5px;color:#2a2a27">Cette page et la page <a href="fr-help.html" style="color:var(--vio-d);font-weight:750">Aide et ressources d'urgence</a> sont les deux premières pages en français du site. Les noms des programmes et les descriptions des services suivent le libellé français officiel de chaque programme; le reste du texte a été traduit par Muse et <b>attend une révision par une personne bilingue avant le lancement</b> — cette révision est une condition du lancement, pas une formalité. Le reste du site est en anglais pour l'instant, et les liens ci-dessus le disent chaque fois.</p>
+ <p style="font-size:14.5px;color:#2a2a27">Cette page, la page <a href="fr-help.html" style="color:var(--vio-d);font-weight:750">Aide et ressources d'urgence</a>, le <a href="fr-navigator.html" style="color:var(--vio-d);font-weight:750">navigateur des programmes et du financement</a> et la <a href="fr-region-ottawa.html" style="color:var(--vio-d);font-weight:750">page régionale d'Ottawa</a> sont les quatre pages en français du site. Les noms des programmes et les descriptions des services suivent le libellé français officiel de chaque programme; le reste du texte a été traduit par Muse et <b>attend une révision par une personne bilingue avant le lancement</b> — cette révision est une condition du lancement, pas une formalité. Le reste du site est en anglais pour l'instant, et les liens ci-dessus le disent chaque fois.</p>
  <p style="font-size:14.5px;color:#2a2a27;margin-top:10px">Les services officiels, eux, servent déjà en français : Santé à domicile Ontario, Santé811 et le 211 offrent leurs services en français, et la ligne d'aide aux personnes aidantes de l'Ontario répond en français et en anglais.</p>
  </div>
  <div class="pad" style="padding:0 22px 18px">{crisis_block_fr(compact=True)}</div>
@@ -3201,7 +3399,7 @@ write("fr-aging.html", page("Vieillir chez soi, aînés et aidants naturels","ag
 write("fr-help.html", page("Aide et ressources d'urgence","help", sheet(
  shead("Aide et ressources d'urgence","Cette communauté n'est ni un service de crise, ni un service clinique, ni un service d'urgence. Elle n'est pas surveillée jour et nuit et ne peut envoyer d'aide. Les personnes ci-dessous le peuvent. Numéros vérifiés le 2026-12-22 sur les pages officielles françaises."),
  f'''<div class="pad" style="padding:2px 22px 18px">{crisis_block_fr()}</div>
- <p style="font-size:14.5px;color:#2a2a27;padding:2px 22px 6px">Cette page et la page <a href="fr-aging.html" style="color:var(--vio-d);font-weight:750">Vieillir chez soi, aînés et aidants naturels</a> sont les deux premières pages en français du site. Les noms des programmes et les descriptions des services suivent le libellé français officiel de chaque programme; le reste du texte a été traduit par Muse et <b>attend une révision par une personne bilingue avant le lancement</b> — cette révision est une condition du lancement, pas une formalité.</p>
+ <p style="font-size:14.5px;color:#2a2a27;padding:2px 22px 6px">Cette page, la page <a href="fr-aging.html" style="color:var(--vio-d);font-weight:750">Vieillir chez soi, aînés et aidants naturels</a>, le <a href="fr-navigator.html" style="color:var(--vio-d);font-weight:750">navigateur des programmes et du financement</a> et la <a href="fr-region-ottawa.html" style="color:var(--vio-d);font-weight:750">page régionale d'Ottawa</a> sont les quatre pages en français du site. Les noms des programmes et les descriptions des services suivent le libellé français officiel de chaque programme; le reste du texte a été traduit par Muse et <b>attend une révision par une personne bilingue avant le lancement</b> — cette révision est une condition du lancement, pas une formalité.</p>
  <p class="sectlabel">Mauvais traitements, négligence ou inquiétude pour la sécurité d'un service</p>
  <div class="row"><span class="grow"><p style="font-size:14.5px;color:#2a2a27">Si une personne peut être en danger immédiat ou si un crime peut avoir été commis, composez le <b>9-1-1</b> ou appelez votre police locale. Pour signaler des cas soupçonnés ou constatés de mauvais traitements d'adultes ayant une déficience intellectuelle, <b>Stop aux abus</b> (ReportON) est la ligne téléphonique et le service de courriel de l'Ontario, accessibles 24 heures sur 24, 7 jours sur 7 : <b>1-800-575-2222</b>. Le service Stop aux abus n'est pas un service d'intervention d'urgence — en cas d'urgence, composez le 9-1-1.</p>
  <p style="font-size:14.5px;color:#2a2a27;margin-top:10px">Vous pouvez aussi passer par le processus de plaintes de l'organisme — les organismes financés doivent en avoir un, doivent vous remettre leur politique écrite sur demande, et ne peuvent pas mettre vos services en péril parce que vous avez porté plainte. Si cela ne règle rien, le bureau régional du ministère peut travailler avec l'organisme. L'<b>Ombudsman de l'Ontario</b> (<b>1-800-263-1830</b> en Ontario) peut aider avec certaines plaintes liées aux services sociaux, gratuitement et en toute confidentialité, et vous dira qui peut aider s'il ne le peut pas.</p>
@@ -3222,6 +3420,297 @@ write("fr-help.html", page("Aide et ressources d'urgence","help", sheet(
  <p class="note">Sources, consultées le 2026-12-22 : 988.ca (page française) · ontario.ca/fr (soins à domicile et en milieu communautaire; Stop aux abus) · Santé811 · aidantsontario.ca (ligne d'aide) · jeunessejecoute.ca · Services aux Autochtones Canada (ligne d'écoute). Aucun numéro ne part au lancement sans être rouvert à la source par une personne qui n'a pas écrit cette page. Version anglaise complète : <a href="help.html">Help &amp; crisis routes</a>.</p>'''), door="public", lang="fr", twin="help.html",
  desc="Besoin d'aide dès maintenant : 9-1-1, 9-8-8, 8-1-1, 2-1-1, Stop aux abus et les ressources pour aidants naturels en Ontario. Cette communauté n'est pas surveillée jour et nuit et ne peut envoyer d'aide."))
 print("V15 French phase 1 added")
+
+
+# ================= V16: French layer, phase 2 =================
+# fr-navigator.html mirrors navigator.html; fr-region-ottawa.html mirrors
+# region-ottawa.html. Official French programme names and French official
+# URLs were verified on 2026-12-22 (register, V16 French section); entries
+# whose official page was not verified in French link the English page and
+# say so in the source line. Facts are careful translations of the verified
+# English entries — no figure changes. BOTH pages carry the on-page
+# pending-bilingual-review disclosure, use lang="fr", are NOT in SEO (so
+# they stay out of the launch sitemap), and remain gated by LAUNCH-FLIP
+# gate 8 (bilingual human review) before launch.
+FR_NAV_PROGRAMS=[
+ ("Santé à domicile Ontario — soins à domicile et en milieu communautaire","homecare","varies","Toute la province · les services varient localement",
+  "Pour les personnes de tout âge en Ontario qui ont besoin de soins à domicile, à l'école ou dans la communauté — aînés, personnes atteintes de maladies chroniques ou en situation de handicap, et personnes en convalescence après un séjour à l'hôpital. Les coordonnateurs de soins évaluent les besoins, décident de l'admissibilité et établissent le plan de soins.",
+  "Appelez le 1 833 515-1234. Si vous êtes admissible, le gouvernement de l'Ontario paie les soins à domicile; les services de soutien communautaire peuvent comporter une quote-part pour le client. Aucune recommandation d'un médecin n'est nécessaire pour demander une évaluation.",
+  "https://www.ontario.ca/fr/page/soins-domicile-et-en-milieu-communautaire","ontario.ca"),
+ ("Services de soutien communautaire, répit et programmes de jour pour adultes","respite","varies","Toute la province · disponibilité et frais locaux",
+  "Pour les aînés et les autres adultes qui ont besoin de soutien pour vivre chez eux, et pour leurs aidants naturels. L'accès passe par Santé à domicile Ontario (1 833 515-1234), qui évalue et oriente; chaque programme local fixe ses propres critères.",
+  "Les services comprennent les repas, le transport, le soutien aux aidants et le répit, les programmes de jour pour adultes, les visites amicales, les vérifications de sécurité, les soins des pieds et l'entretien du domicile. La page officielle avertit que certains services comportent des frais et que certains ne sont offerts que dans les plus grandes communautés.",
+  "https://www.ontario.ca/fr/page/soins-domicile-et-en-milieu-communautaire","ontario.ca"),
+ ("Prestations pour proches aidants de l'assurance-emploi — s'absenter du travail","respite","province","Fédéral · partout au Canada",
+  "Pour un membre de la famille — ou une personne considérée comme de la famille — qui s'absente du travail pour fournir des soins ou du soutien à un adulte gravement malade ou blessé, ou à une personne qui a besoin de soins de fin de vie. La personne soignée n'a pas à vivre avec vous ni à être un parent par le sang; un médecin ou un infirmier praticien doit attester l'état de santé. Service Canada décide.",
+  "Les prestations pour proches aidants d'adultes paient jusqu'à 15 semaines pour prendre soin d'une personne de 18 ans ou plus gravement malade ou blessée. Les prestations de compassion paient jusqu'à 26 semaines pour prendre soin d'une personne qui présente un risque important de décès au cours des 26 semaines suivantes. Les semaines peuvent être partagées entre aidants admissibles.",
+  "https://www.canada.ca/en/services/benefits/ei/caregiving.html","canada.ca (page en anglais)"),
+ ("Santé811","homecare","province","Toute la province",
+  "Pour toute personne en Ontario qui a besoin de conseils de santé non urgents ou d'aide pour trouver des services de santé locaux. Aucun numéro de carte Santé n'est requis.",
+  "Appelez le 8-1-1 ou clavardez en ligne, gratuitement et en toute confidentialité, 24 heures sur 24 : une infirmière autorisée, en français et en anglais, avec interprétation dans de nombreuses langues. Santé811 ne pose pas de diagnostic et ne remplace jamais le 9-1-1 en cas d'urgence.",
+  "https://health811.ontario.ca","health811.ontario.ca"),
+ ("211 Ontario","homecare","province","Toute la province · les orientations sont locales",
+  "Pour toute personne qui cherche des services communautaires, sociaux, de santé ou gouvernementaux — le point de départ gratuit d'information et d'orientation, y compris pour les programmes aux aînés.",
+  "Composez le 2-1-1 : gratuit, confidentiel, répondu en direct par des navigateurs communautaires 24 heures sur 24, 7 jours sur 7, en français et en anglais et dans plus de 150 langues par interprète. Aussi par texto, clavardage, courriel et recherche en ligne.",
+  "https://211ontario.ca/fr/accueil/","211ontario.ca"),
+ ("Programme des centres de vie active pour personnes âgées","homecare","varies","Toute la province · chaque centre est local",
+  "Pour les personnes âgées qui veulent des programmes sociaux, d'apprentissage, de loisirs et de mieux-être dans leur communauté, en personne ou en ligne.",
+  "Plus de 300 centres offrent plus de 400 programmes partout en Ontario. Trouvez le vôtre à la page officielle du programme, par l'entremise de votre municipalité, ou en composant le 2-1-1.",
+  "https://www.ontario.ca/fr/page/trouvez-un-programme-dun-centre-de-vie-active-pour-personnes-agees-pres-de-chez-vous","ontario.ca"),
+ ("Programme pour l'autonomie des anciens combattants (PAAC)","homecare","province","Fédéral · partout au Canada",
+  "Pour les anciens combattants admissibles — et, pour l'entretien ménager et l'entretien du terrain, certains survivants et aidants principaux — qui ont besoin d'aide pour rester autonomes à domicile. Anciens Combattants Canada décide.",
+  "Un financement annuel non imposable pour l'entretien du terrain, l'entretien ménager, la préparation des repas, les soins personnels, les services professionnels de santé et de soutien, le transport et les adaptations du domicile. Il ne remplace pas les autres programmes fédéraux, provinciaux ou municipaux.",
+  "https://www.veterans.gc.ca/en/housing-and-home-life/help-home/veterans-independence-program","veterans.gc.ca (page en anglais)"),
+ ("Programme d'appareils et accessoires fonctionnels (PAAF)","access","province","Toute la province",
+  "Pour les résidents de l'Ontario qui ont une carte Santé valide et un handicap physique de longue durée et qui ont besoin d'équipement adapté (comme un fauteuil roulant ou des prothèses auditives) ou de fournitures spécialisées. L'équipement doit être nécessaire pendant six mois ou plus; le programme décide, y compris selon des critères propres à chaque appareil.",
+  "Le PAAF paie 75 % du prix approuvé, sans tenir compte de votre revenu. Si vous recevez Ontario au travail, le Programme ontarien de soutien aux personnes handicapées (POSPH) ou l'Aide à l'égard d'enfants qui ont un handicap grave, il peut payer 100 %. Il ne couvre pas les réparations, les barres d'appui, les monte-escaliers, les aides pour le bain, les rampes ni les lits d'hôpital. Contact : adp@ontario.ca, 1 800 268-6021.",
+  "https://www.ontario.ca/fr/page/programme-dappareils-et-accessoires-fonctionnels","ontario.ca"),
+ ("Programme d'adaptation des habitations et des véhicules","access","province","Toute la province",
+  "Pour les résidents permanents de l'Ontario — enfants et adultes, y compris les aînés — dont le handicap nuit à la mobilité et limite considérablement la vie quotidienne, selon les règles de revenu du ménage du programme. Un coordonnateur de services décide de l'admissibilité. Financé par le ministère des Services aux aînés et de l'Accessibilité de l'Ontario; administré par Disability Can (anciennement la Marche des dix sous du Canada).",
+  "Jusqu'à un maximum à vie de 15 000 $ pour les adaptations du domicile et jusqu'à 15 000 $ pour les adaptations d'un véhicule, tous les 10 ans. Vous devez d'abord utiliser les autres fonds auxquels vous avez droit, et les travaux commencés avant l'approbation ne sont pas remboursés — présentez votre demande avant le début des travaux.",
+  "https://www.ontario.ca/fr/page/programme-dadaptation-des-habitations-et-des-vehicules","ontario.ca"),
+ ("Permis de stationnement accessible","access","varies","Permis provincial · les règles de stationnement sont municipales",
+  "Pour les personnes dont la mobilité est limitée par un handicap permanent ou temporaire. Un professionnel de la santé réglementé doit attester un état figurant sur la liste; ServiceOntario décide.",
+  "Le permis est gratuit — obtention, renouvellement et remplacement. Un permis permanent dure cinq ans et se renouvelle sans nouvelle attestation. Le permis appartient à la personne, pas au véhicule — et ce sont les règlements de chaque municipalité qui fixent les privilèges de stationnement réels.",
+  "https://www.ontario.ca/page/get-accessible-parking-permit","ontario.ca (page en anglais)"),
+ ("Crédit d'impôt de l'Ontario pour les aînés usagers du transport en commun","access","province","Ontario seulement",
+  "Pour les personnes qui avaient 65 ans ou plus le dernier jour de l'année d'imposition précédente et qui vivent en Ontario à la fin de l'année d'imposition. Un crédit d'impôt remboursable pour les coûts du transport en commun — il se demande dans la déclaration de revenus, alors conservez vos reçus de tarifs.",
+  "Demandez jusqu'à 3 000 $ par année de tarifs admissibles et recevez jusqu'à 450 $. Admissibles : le transport en commun ontarien et municipal, y compris Metrolinx, et les services de transport en commun spécialisés pour les personnes handicapées. Non admissibles : les services interurbains et privés comme VIA Rail et le covoiturage commercial.",
+  "https://www.ontario.ca/page/ontario-seniors-public-transit-tax-credit","ontario.ca (page en anglais)"),
+ ("Subvention pour frais de déplacement dans le Nord à des fins médicales","homecare","regional","Districts du Nord de l'Ontario seulement",
+  "Pour les résidents des districts d'Algoma, de Cochrane, de Kenora, de Manitoulin, de Nipissing, de Parry Sound, de Rainy River, de Sudbury, de Thunder Bay et de Timiskaming qui sont assurés par le Régime d'assurance-santé de l'Ontario (RASO) et dirigés vers des services spécialisés ou des interventions financées par le ministère qui ne sont pas offerts localement. Le ministère décide.",
+  "Vous devez parcourir au moins 100 km aller simple jusqu'au spécialiste ou à l'établissement le plus proche, et présenter votre demande dans les 12 mois suivant le traitement. La subvention paie 41 cents par kilomètre de distance aller-retour; les repas et les taxis ne sont pas couverts.",
+  "https://www.ontario.ca/page/northern-health-travel-grant-program","ontario.ca (page en anglais)"),
+ ("Programme de médicaments de l'Ontario (PMO) et Programme de participation aux coûts pour les personnes âgées","money","province","Toute la province",
+  "Le PMO s'adresse aux résidents de l'Ontario assurés par le RASO qui ont 65 ans et plus — vous y êtes inscrit automatiquement le premier jour du mois suivant votre 65e anniversaire. Le Programme de participation aux coûts pour les personnes âgées est une réduction supplémentaire pour les aînés du PMO à revenu plus faible; cette partie-là se demande.",
+  "Coût habituel pour un aîné : les premiers 100 $ de médicaments sur ordonnance chaque année du programme (du 1er août au 31 juillet), puis jusqu'à 6,11 $ par ordonnance, pour plus de 5 900 médicaments couverts remplis en Ontario. Les membres du Programme de participation aux coûts ne paient aucune franchise et paient jusqu'à 2 $ par ordonnance; ses seuils de revenu sont passés à 25 480 $ (personne seule) et 42 290 $ (couple) le 1er août 2026 et sont maintenant ajustés chaque année selon l'inflation.",
+  "https://www.ontario.ca/fr/page/obtenir-une-ordonnance-couverte","ontario.ca"),
+ ("Programme de médicaments Trillium (PMT)","money","province","Toute la province",
+  "Pour les résidents de l'Ontario qui ont une carte Santé valide, dont les coûts de médicaments sur ordonnance sont élevés par rapport au revenu du ménage, qui ne sont pas déjà admissibles au PMO et qui n'ont pas d'assurance payant 100 % des médicaments. Tout âge — il compte surtout avant 65 ans.",
+  "La règle approximative officielle : présentez une demande si vous consacrez environ 4 % ou plus de votre revenu familial après impôt aux médicaments sur ordonnance. La franchise est habituellement d'environ 4 % du revenu familial après impôt, répartie par trimestre; après la franchise, jusqu'à 2 $ par médicament. Présentez votre demande avant le 30 septembre pour être remboursé pour l'année de programme précédente.",
+  "https://www.ontario.ca/fr/page/obtenir-une-aide-pour-payer-des-medicaments-dordonnance-couteux","ontario.ca"),
+ ("SRAG — Système de revenu annuel garanti","money","province","Ontario seulement",
+  "Pour les aînés ontariens à faible revenu qui reçoivent déjà la pension de la Sécurité de la vieillesse fédérale et le Supplément de revenu garanti. L'Ontario décide à partir des renseignements fédéraux et fiscaux.",
+  "Un complément mensuel non imposable — jusqu'à 92 $ par mois pour l'année de prestations de juillet 2026 à juin 2027. Aucune demande si vous recevez la SV et le SRG, mais vous devez produire votre déclaration de revenus chaque année avant le 30 avril. Versé vers le 25 de chaque mois.",
+  "https://www.ontario.ca/fr/page/paiements-aux-aines-du-systeme-de-revenu-annuel-garanti","ontario.ca"),
+ ("Prestation Trillium de l'Ontario — crédits pour l'énergie et l'impôt foncier","money","province","Ontario seulement",
+  "Pour les résidents de l'Ontario qui paient des taxes foncières ou un loyer pour leur résidence principale, qui vivent dans une réserve et paient des coûts d'énergie à domicile, ou qui vivent dans un foyer de soins de longue durée public et paient leur hébergement. Le crédit ontarien pour les coûts d'énergie et les impôts fonciers est l'un des trois crédits que la Prestation Trillium verse ensemble. L'ARC décide à partir de votre déclaration de revenus.",
+  "Pour l'année de prestations de juillet 2026 à juin 2027, le crédit pour les coûts d'énergie et les impôts fonciers paie jusqu'à 1 488 $ si vous avez 65 ans ou plus (1 307 $ de 18 à 64 ans). Vous en faites la demande en produisant votre déclaration de revenus et le formulaire ON-BEN chaque année — produisez-la même sans revenu.",
+  "https://www.ontario.ca/fr/page/prestation-trillium-de-lontario","ontario.ca"),
+ ("Pension de la Sécurité de la vieillesse (SV)","money","province","Fédéral · partout au Canada",
+  "Une pension fédérale mensuelle pour les personnes de 65 ans et plus, fondée surtout sur l'âge et les années vécues au Canada après 18 ans — pas sur les antécédents de travail. Quarante ans au Canada après 18 ans donnent une pension complète; dix ans, si vous vivez au Canada, donnent une pension partielle. Service Canada décide.",
+  "Paiement mensuel maximal pour octobre à décembre 2026 : 762,50 $ de 65 à 74 ans et 838,75 $ à 75 ans et plus — la pension augmente automatiquement de 10 % le mois suivant votre 75e anniversaire. Les montants sont indexés quatre fois par année.",
+  "https://www.canada.ca/en/services/benefits/publicpensions/old-age-security/benefit-amount.html","canada.ca (page en anglais)"),
+ ("Supplément de revenu garanti (SRG)","money","province","Fédéral · partout au Canada",
+  "Un complément mensuel non imposable versé en plus de la SV aux pensionnés de la SV à faible revenu. Vous devez d'abord être admissible à la SV; le montant dépend de votre revenu et de votre situation conjugale et est recalculé chaque juillet à partir de votre déclaration de revenus — produire ses impôts est essentiel.",
+  "Pour octobre à décembre 2026, un pensionné seul, veuf ou divorcé dont le revenu est inférieur à 23 112 $ peut recevoir jusqu'à 1 138,90 $ par mois. La page officielle le dit sans détour : les montants maximaux ne sont pas garantis — votre montant réel dépend de votre revenu.",
+  "https://www.canada.ca/en/services/benefits/publicpensions/old-age-security/guaranteed-income-supplement/benefit-amount.html","canada.ca (page en anglais)"),
+ ("Allocation et Allocation au survivant","money","province","Fédéral · partout au Canada",
+  "Les deux prestations du programme de la SV pour les personnes de 60 à 64 ans — trop jeunes pour la SV. L'Allocation s'adresse au conjoint ou partenaire d'une personne qui reçoit la SV et qui est admissible au SRG. L'Allocation au survivant s'adresse à une personne veuve de 60 à 64 ans qui ne s'est pas remariée et n'a pas entrepris une nouvelle union de fait. Les deux sont fondées sur le revenu et cessent à 65 ans.",
+  "Maximums pour octobre à décembre 2026 : jusqu'à 1 448,06 $ par mois pour l'Allocation (revenu combiné inférieur à 42 768 $) et jusqu'à 1 726,18 $ pour l'Allocation au survivant (revenu inférieur à 31 152 $). Depuis le 1er octobre 2025, les personnes visées par un engagement de parrainage ne peuvent pas recevoir ces prestations pendant le parrainage.",
+  "https://www.canada.ca/en/services/benefits/publicpensions/old-age-security/guaranteed-income-supplement/allowance-survivor/eligibility.html","canada.ca (page en anglais)"),
+ ("Pension de retraite du Régime de pensions du Canada (RPC)","money","province","Fédéral · partout au Canada",
+  "Une pension de retraite mensuelle imposable fondée sur vos cotisations, vos gains et l'âge auquel vous la commencez — elle peut commencer de 60 à 70 ans, 65 ans étant l'âge normal. Service Canada décide; elle est distincte de la SV.",
+  "Maximum à 65 ans : 1 507,65 $ par mois (janvier 2026). La moyenne officielle pour les nouveaux bénéficiaires à 65 ans était de 858,34 $ (juillet 2026) — la plupart des gens reçoivent moins que le maximum.",
+  "https://www.canada.ca/en/services/benefits/publicpensions/cpp/payment-amounts.html","canada.ca (page en anglais)"),
+ ("Régime canadien de soins dentaires (RCSD)","money","province","Fédéral · partout au Canada",
+  "Une aide fédérale pour les coûts de santé buccodentaire destinée aux résidents du Canada de tout âge qui n'ont pas accès à une assurance dentaire privée et dont le revenu familial est plus faible. Les aînés ont été le premier groupe inscrit, mais le régime n'est pas réservé aux aînés. Le régime décide.",
+  "Les quatre conditions doivent tenir : aucun accès à une assurance ou à une couverture dentaire privée, une déclaration de revenus produite au Canada par vous (et votre conjoint ou partenaire), un revenu familial net rajusté inférieur à 90 000 $, et la résidence au Canada aux fins de l'impôt. La couverture court par périodes annuelles se terminant le 30 juin, avec renouvellement requis.",
+  "https://www.canada.ca/en/services/benefits/dental/dental-care-plan/qualify.html","canada.ca (page en anglais)"),
+ ("Crédit d'impôt pour personnes handicapées (CIPH)","money","province","Fédéral · partout au Canada",
+  "Un crédit d'impôt fédéral non remboursable pour une personne qui a une déficience grave et prolongée des fonctions physiques ou mentales — ou un membre de la famille qui la soutient et dont elle dépend. L'approbation ouvre aussi la porte au régime enregistré d'épargne-invalidité et à la Prestation canadienne pour les personnes handicapées. C'est l'ARC, et non le professionnel de la santé, qui décide.",
+  "Faites la demande avec le formulaire T2201 : la partie A par vous, la partie B par un professionnel de la santé. L'approbation repose sur la façon dont la déficience affecte la vie quotidienne — des limitations marquées dans des activités comme marcher, entendre, s'habiller, se nourrir ou les fonctions mentales — et non sur le seul nom d'un diagnostic.",
+  "https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/rc4064/disability-related-information.html","canada.ca (page en anglais)"),
+ ("Prestation canadienne pour les personnes handicapées","money","province","Fédéral · partout au Canada",
+  "Pour les personnes handicapées de 18 à 64 ans qui ont été approuvées pour le crédit d'impôt pour personnes handicapées, qui sont des résidentes du Canada aux fins de l'impôt et qui ont produit leur déclaration de revenus fédérale — le conjoint ou partenaire doit aussi l'avoir produite, le cas échéant. Service Canada décide.",
+  "Les paiements ont commencé en juillet 2025. Pour juillet 2026 à juin 2027, le maximum est de 204,20 $ par mois, fondé sur la déclaration de 2025; le montant est fondé sur le revenu, réévalué chaque année et ajusté selon l'inflation. L'approbation du CIPH est la porte d'entrée — voir cette entrée.",
+  "https://www.canada.ca/en/services/benefits/disability/canada-disability-benefit.html","canada.ca (page en anglais)"),
+ ("Crédit canadien pour aidant naturel","money","province","Fédéral · partout au Canada",
+  "Un crédit d'impôt fédéral non remboursable si vous soutenez un conjoint, un partenaire ou une personne à charge qui a une déficience mentale ou physique et qui compte régulièrement sur vous pour la nourriture, le logement et l'habillement. Le critère est différent et moins élevé que celui du crédit d'impôt pour personnes handicapées, et aucun T2201 n'est exigé automatiquement.",
+  "Montants sur la page de l'ARC au moment de la vérification le 2026-12-21 : 2 687 $ sur les principales lignes pour personnes à charge et jusqu'à 8 601 $ pour un conjoint ou une personne à charge admissible. Demandé dans la déclaration de revenus (annexe 5); l'ARC peut demander une déclaration signée d'un professionnel de la santé.",
+  "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/canada-caregiver-amount.html","canada.ca (page en anglais)"),
+ ("Cliniques d'impôts gratuites — Programme communautaire des bénévoles en matière d'impôt (PCBMI)","money","province","Fédéral · partout au Canada",
+  "Pour les personnes qui ont un revenu modeste et une situation fiscale simple — les revenus de pension, de prestations et d'emploi conviennent; le travail autonome, les revenus de location et les gains en capital ne conviennent pas. Les organismes communautaires accueillent les cliniques et fixent leurs propres seuils autour des niveaux suggérés par le programme (environ 40 000 $ pour une personne seule).",
+  "Des bénévoles de cliniques gratuites remplissent et produisent votre déclaration avec vous — en personne, par dépôt, ou par téléphone ou vidéo. Produire sa déclaration, c'est ce qui garde en vie le SRG, le SRAG, la Prestation Trillium et le crédit pour aidant naturel — cette aide gratuite protège donc de l'argent réel.",
+  "https://www.canada.ca/en/revenue-agency/services/tax/individuals/community-volunteer-income-tax-program.html","canada.ca (page en anglais)"),
+ ("Programme ontarien d'aide relative aux frais d'électricité (POAFE)","money","province","Toute la province",
+  "Un crédit mensuel sur la facture d'électricité pour les ménages dont la taille et le revenu après impôt se situent dans les niveaux du programme. Il n'est pas réservé aux aînés — les aînés y sont admissibles selon le même critère de revenu. Vous devez présenter une demande; le programme décide.",
+  "Les crédits habituels vont de 35 $ à 75 $ par mois, avec des crédits plus élevés (de 52 $ à 113 $) pour les ménages autochtones, les utilisateurs de chauffage électrique et les personnes qui utilisent certains appareils médicaux à forte consommation d'électricité. Les crédits durent deux ans avant une nouvelle demande — ou cinq ans si vous avez 65 ans ou plus.",
+  "https://www.oeb.ca/fr/tarifs-et-votre-facture/aide-aux-consommateurs-faible-revenu/programme-ontarien-daide-relative-aux-frais-delectricite","oeb.ca"),
+ ("Programme d'aide aux impayés d'énergie (AIE)","money","province","Ontario seulement",
+  "Pour les personnes en retard sur leur facture d'électricité ou de gaz naturel qui risquent une interruption et qui respectent les niveaux de revenu du programme pour la taille de leur ménage. C'est une aide d'urgence pour une facture en souffrance, pas un soutien continu.",
+  "Jusqu'à 650 $ pour une facture d'électricité ou de gaz naturel — 780 $ pour l'électricité si votre domicile est chauffé à l'électricité — et jamais plus que ce que vous devez. La subvention est versée directement à votre service public, pas à vous. Vous présentez votre demande par l'entremise d'un organisme d'accueil figurant sur la liste; dès qu'il avise votre service public, l'interruption est suspendue pendant l'étude de la demande.",
+  "https://www.ontario.ca/fr/page/la-gestion-des-couts-denergie-de-la-maison","ontario.ca"),
+ ("Crédits d'impôt fédéraux pour la rénovation domiciliaire (CIAD et CIRHM)","housing","province","Fédéral · partout au Canada",
+  "Deux crédits différents pour une personne admissible de 65 ans ou plus, ou admissible au crédit d'impôt pour personnes handicapées. Le crédit d'impôt pour l'accessibilité domiciliaire (CIAD) aide à payer des rénovations permanentes qui rendent un domicile existant plus sûr ou plus accessible. Le crédit d'impôt pour la rénovation d'habitations multigénérationnelles (CIRHM) sert à créer un logement secondaire autonome pour que cette personne puisse vivre avec sa famille. L'ARC décide des deux.",
+  "CIAD : demandez jusqu'à 20 000 $ par année de dépenses admissibles, comme crédit non remboursable. CIRHM : remboursable, 14,5 % de jusqu'à 50 000 $ de coûts admissibles (maximum de 7 250 $), une fois par personne admissible au cours de sa vie. À compter de l'année d'imposition 2026, la même dépense ne peut plus être demandée à la fois comme dépense d'accessibilité domiciliaire et comme frais médical.",
+  "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-31285-home-accessibility-expenses.html","canada.ca (page en anglais)"),
+ ("Toronto — annulation et report de l'augmentation des taxes foncières","housing","regional","Ville de Toronto seulement",
+  "Pour les propriétaires de Toronto qui possèdent et occupent leur résidence principale et qui sont des aînés à faible revenu (65 ans et plus, ou de 60 à 64 ans recevant le SRG ou l'Allocation; le report et les remboursements comprennent aussi les personnes de 50 ans et plus qui touchent une pension enregistrée) ou des personnes qui reçoivent des prestations d'invalidité. La Ville décide. Les autres municipalités ont leurs propres programmes, ou aucun — il n'existe pas de report unique à l'échelle de l'Ontario.",
+  "Le revenu combiné du ménage ne doit pas dépasser 62 000 $, et vous devez présenter une nouvelle demande chaque année. L'annulation supprime l'augmentation de taxes de l'année; le report la repousse. La Ville n'accepte pas les demandes pour 2026 — elle commencera à accepter les demandes pour ces programmes au printemps 2027.",
+  "https://www.toronto.ca/services-payments/property-taxes-utilities/property-tax/property-tax-water-solid-waste-relief-and-rebate-programs/property-tax-and-utility-relief-program/","toronto.ca (page en anglais)"),
+ ("Subvention ontarienne aux personnes âgées propriétaires pour l'impôt foncier","housing","province","Ontario seulement",
+  "Pour les aînés à revenu faible ou modéré qui ont payé des taxes foncières ontariennes sur un domicile qu'ils possédaient et occupaient comme résidence principale, qui avaient 64 ans ou plus au 31 décembre précédent et qui résidaient en Ontario. Limites de revenu : moins de 50 000 $ pour un aîné seul, moins de 60 000 $ combinés pour un couple.",
+  "Jusqu'à 500 $ par année, selon le revenu familial net rajusté — les 500 $ complets à 35 000 $ ou moins (personne seule) ou à 45 000 $ ou moins (couple). Demandez-la dans votre déclaration de revenus avec le formulaire ON-BEN, en déclarant les taxes foncières payées à la ligne 61120.",
+  "http://www.ontario.ca/page/senior-homeowners-property-tax-grant","ontario.ca (page en anglais)"),
+ ("Programme d'abordabilité énergétique (PAE) — améliorations énergétiques gratuites du domicile","housing","province","Ontario seulement",
+  "Pour les Ontariens admissibles selon le revenu qui possèdent, louent ou louent à bail leur domicile et qui détiennent le compte du service public — y compris les résidents de logements sociaux admissibles et tout membre d'une communauté située dans une réserve. Les limites de revenu augmentent avec la taille du ménage; pour le volet de soutien complet, une personne seule signifie 49 233 $ avant impôt ou moins. Économisez l'énergie décide.",
+  "Tout est gratuit : une évaluation énergétique à domicile et, selon le domicile, de l'isolation, du calfeutrage, un thermostat intelligent, des appareils efficaces, de l'éclairage et plus encore. Enbridge Gas offre un programme partenaire, le programme d'isolation hivernale des maisons, offert conjointement avec celui-ci. Téléphone : 1 844 770-3148.",
+  "https://www.saveonenergy.ca/For-Your-Home/Energy-Affordability-Program","saveonenergy.ca (page en anglais)"),
+ ("Ville d'Ottawa — programmes de report des taxes foncières","housing","regional","Ville d'Ottawa seulement",
+  "Pour les personnes âgées à faible revenu et les personnes handicapées à faible revenu qui possèdent leur domicile à Ottawa. La Ville offre deux programmes de report — total et partiel — et vous devez présenter une demande chaque année pour établir ou confirmer votre admissibilité. La Ville décide.",
+  "Un report repousse les taxes foncières au lieu de les annuler. Ottawa offre aussi un report correspondant pour les frais des services d'eau pour les mêmes groupes. Contact du programme : taxdeferralprogram@ottawa.ca, 613-580-2444.",
+  "https://ottawa.ca/fr/vie-a-ottawa/impots/taxes-foncieres/ajustements-remboursements-et-reports-dimpot/programme-de-report-total-des-taxes-foncieres","ottawa.ca"),
+ ("Ville de Hamilton — programmes d'aide fiscale","housing","regional","Ville de Hamilton seulement",
+  "Pour les propriétaires de Hamilton qui occupent leur domicile comme résidence principale et le possèdent depuis au moins un an. Le cycle 2026 utilise les évaluations fiscales de 2025 : le remboursement et les deux reports utilisent une limite de revenu combiné du propriétaire et du conjoint de 44 568 $.",
+  "Trois programmes sur une seule page de la Ville : un remboursement de taxes pour les aînés (65 ans et plus) de 241 $ (valeur évaluée d'au plus 505 694 $), plus un remboursement de services publics pour aînés de 175 $ avec un compte d'eau à compteur; un report de la seule augmentation de taxes, sans intérêt; et un report complet des taxes à 4,45 % d'intérêt pour 2026 (frais de demande de 200 $ plus TVH; renouvellement annuel de 100 $ plus TVH). Présentez votre demande par la poste ou en personne — les demandes par courriel ne sont plus acceptées.",
+  "https://www.hamilton.ca/home-neighbourhood/property-taxes/property-tax-billing/tax-assistance-programs","hamilton.ca (page en anglais)"),
+ ("Ville de Mississauga — remboursement de taxes pour les résidents à faible revenu","housing","regional","Ville de Mississauga seulement",
+  "Pour les résidents de Mississauga qui possèdent et habitent leur domicile, qui ont 65 ans ou plus ou un handicap, qui ont un faible revenu et qui reçoivent une prestation fondée sur le revenu comme le Supplément de revenu garanti ou le POSPH. Les copropriétaires qui ne sont pas des conjoints doivent tous recevoir le SRG ou le POSPH.",
+  "Un remboursement annuel de taxes foncières — le guide d'aide financière aux personnes âgées de la Ville indique 601 $ au taux de 2026. Présentez une demande chaque année avant le 31 décembre; les années passées ne peuvent pas être demandées. L'admissibilité donne aussi droit à la subvention de la Ville pour les frais d'eaux pluviales. C'est un remboursement, pas un report.",
+  "https://mississauga.ca/services-and-programs/property-taxes/apply-for-a-tax-rebate/tax-rebate-for-residents-with-low-income/","mississauga.ca (page en anglais)"),
+ ("Ville de Vaughan — aide fiscale aux propriétaires aînés","housing","regional","Ville de Vaughan seulement",
+  "Pour les résidents de Vaughan de 65 ans ou plus qui reçoivent le Supplément de revenu garanti et qui possèdent et occupent leur domicile de Vaughan depuis plus d'un an. La Ville décide.",
+  "Un crédit d'impôt de 406 $ pour l'année d'imposition 2027 — une subvention pure et simple, sans remboursement. Les demandes pour l'année d'imposition 2027 sont dues au plus tard le 31 mars 2027 et se font chaque année. Vaughan offre aussi un report distinct des taxes foncières pour les aînés et les personnes handicapées, demandé chaque année avant le 30 septembre.",
+  "https://www.vaughan.ca/residential/property-tax-assessment/tax-payments-and-assistance","vaughan.ca (page en anglais)"),
+ ("Région de Niagara — report des augmentations de taxes foncières","housing","regional","Région de Niagara seulement",
+  "Pour les propriétaires de Niagara qui ont 65 ans ou plus et reçoivent le Supplément de revenu garanti, ou qui ont un handicap et reçoivent le POSPH — et qui possèdent et occupent leur résidence principale à Niagara depuis au moins un an, avec les taxes foncières payées en entier. La Région décide.",
+  "Le programme reporte l'augmentation annuelle de taxes — pas la facture entière — jusqu'à ce qu'elle devienne payable selon les règles du programme. Présentez votre demande avant le 28 février de l'année suivante par l'entremise du bureau des taxes de votre ville.",
+  "https://www.niagararegion.ca/government-and-council/budget-and-finance/property-taxes","niagararegion.ca (page en anglais)"),
+ ("Ville de Brampton — programme d'aide pour les taxes foncières","housing","regional","Ville de Brampton seulement",
+  "Pour les propriétaires de Brampton qui ont 65 ans ou plus et reçoivent le Supplément de revenu garanti, ou qui reçoivent le POSPH — qui possèdent leur domicile depuis au moins un an et l'occupent comme résidence principale dans la catégorie résidentielle/agricole. La Ville décide.",
+  "Un remboursement de taxes foncières de 590 $ pour 2026, indexé selon l'inflation. Présentez une demande chaque année avant le 31 décembre. C'est un remboursement, pas un report.",
+  "https://www.brampton.ca/EN/residents/Taxes-Assessment/taxation/Pages/tax-adjustments-rebates.aspx","brampton.ca (page en anglais)"),
+ ("Ville de Markham — aide fiscale et report pour les aînés","housing","regional","Ville de Markham seulement",
+  "Pour les propriétaires de Markham de 65 ans ou plus qui reçoivent le Supplément de revenu garanti; le report couvre aussi les personnes handicapées à faible revenu. Résidence principale seulement. La Ville décide.",
+  "Deux programmes sur une seule page de la Ville : un programme d'aide pour les taxes foncières des aînés à faible revenu (frais de retard sur les arriérés annulés, plus un plan de remboursement sans intérêt) et un programme de report d'impôt pour les aînés et les personnes à faible revenu qui reporte l'augmentation annuelle de taxes — les montants reportés et impayés totaux sont plafonnés à 75 % de la valeur évaluée, et la demande se fait avant le 30 septembre.",
+  "https://www.markham.ca/permits-licences-taxes/property-taxes/tax-relief-and-rebates","markham.ca (page en anglais)"),
+ ("Région de Durham — report lié à la réévaluation pour les aînés à faible revenu","housing","regional","Région de Durham seulement",
+  "Pour les propriétaires de Durham de 65 ans ou plus qui reçoivent le Supplément de revenu garanti, ou qui sont admissibles au POSPH, pour une résidence principale dans la région de Durham. La Région établit le programme; votre municipalité locale l'administre.",
+  "Le programme reporte les augmentations de taxes foncières liées à la réévaluation qui dépassent 5 % ou 100 $. Présentez votre demande par l'entremise du bureau des taxes de votre ville — la page des taxes foncières de la Région explique le programme et mène plus loin.",
+  "https://www.durham.ca/regional-government/property-taxes/","durham.ca (page en anglais)"),
+ ("Ville de Windsor — report d'impôt pour les aînés à faible revenu et les personnes handicapées","housing","regional","Ville de Windsor seulement",
+  "Pour les propriétaires d'une maison unifamiliale à Windsor qui en font leur résidence principale, lorsque le propriétaire ou le conjoint est un aîné à faible revenu de 65 ans ou plus recevant le Supplément de revenu garanti (ou Ontario au travail), ou une personne handicapée à faible revenu recevant le POSPH. La Ville décide.",
+  "Le programme reporte la seule augmentation annuelle de taxes — pas la facture entière. Les montants approuvés ne sont pas dus et ne portent ni pénalité ni intérêt pendant le report; le montant reporté devient payable lorsque la propriété est vendue ou passe à quelqu'un d'autre que la personne admissible ou son conjoint. Les demandes sont dues au plus tard le dernier jour de février pour l'augmentation de l'année précédente (pour 2026, au plus tard le 28 février 2027). Contact : 311 ou 519-255-2489.",
+  "https://www.citywindsor.ca/city-hall/taxes-and-assessment/tax-rebates-and-relief","citywindsor.ca (page en anglais)"),
+ ("Région de Halton — report complet des taxes foncières pour les personnes âgées","housing","regional","Région de Halton seulement",
+  "Pour les propriétaires de Halton qui ont au moins 65 ans, qui vivent dans le domicile comme résidence principale depuis quatre ans, dont le revenu brut avant impôt combiné (le demandeur et les propriétaires inscrits de la propriété) est inférieur à 69 500 $, dont les taxes des années précédentes sont payées en entier, qui ne possèdent aucune autre propriété à Halton et qui ne participent à aucun autre programme de report ou de remboursement. Chaque propriétaire inscrit doit être admissible. La Région décide.",
+  "La facture de taxes annuelle entière peut être reportée, sans intérêt, en vertu du règlement 20-16 : des frais d'administration uniques de 200 $ s'ajoutent au report; la demande initiale est gratuite et le renouvellement chaque année avant le 30 septembre est gratuit. La période de demande pour 2026 est terminée; un nouveau formulaire est attendu au printemps 2027. Présentez votre demande par l'entremise de l'hôtel de ville de votre ville.",
+  "https://www.halton.ca/the-region/finance-and-transparency/property-taxes/older-adults-property-tax-deferral-program","halton.ca (page en anglais)"),
+ ("Ville de Peterborough — crédit d'aide pour les taxes foncières","housing","regional","Ville de Peterborough seulement",
+  "Pour les propriétaires de Peterborough qui ont possédé et occupé leur domicile du 1er janvier au 31 décembre de l'année précédente et qui répondent à l'un des critères suivants : un aîné à faible revenu de 65 ans ou plus recevant le SRG ou le SRAG; un aîné à faible revenu de 55 à 64 ans dont le revenu imposable combiné est inférieur à 30 000 $ par année; ou une personne handicapée à faible revenu recevant le POSPH. Règlement 24-083. La Ville décide.",
+  "Un crédit d'impôt de 424 $. La date limite sur la page de la Ville est le vendredi 5 février 2027. Questions : 705-742-7777, poste 1865, ou tax@peterborough.ca. C'est le programme de la Ville — aucun programme distinct du comté de Peterborough n'a été vérifié.",
+  "https://www.peterborough.ca/TaxAssistance","peterborough.ca (page en anglais)"),
+ ("Ville de Kawartha Lakes — remboursement de taxes pour les aînés à faible revenu et les personnes handicapées","housing","regional","Ville de Kawartha Lakes seulement",
+  "Pour les aînés à faible revenu et les propriétaires handicapés admissibles de la Ville de Kawartha Lakes. La Ville décide.",
+  "Un remboursement pouvant atteindre 300 $, appliqué comme crédit aux versements de taxes futurs (aucun remboursement en argent) — avec un plan mensuel préautorisé, il s'applique au paiement de rapprochement; avec un plan par versements, au versement de septembre. La page de la Ville montre encore le cycle 2026 (date limite du 30 juin 2026, maintenant passée) — vérifiez la page pour le cycle en cours avant de vous fier à une date. Téléphone de la Ville : 705-324-9411 ou 1-888-822-2225.",
+  "https://www.kawarthalakes.ca/property-environment/property-taxes/tax-rebates","kawarthalakes.ca (page en anglais)"),
+]
+
+FR_NAV_CATS=[("all","Tous"),("homecare","Soins et aide à domicile"),("respite","Répit et aidants"),("access","Accès et équipement"),("money","Argent et prestations"),("housing","Logement et taxes")]
+FR_NAV_SCOPES=[("all","Partout"),("province","Toute la province"),("varies","Varie localement"),("regional","Une région ou une ville")]
+FR_NAV_CHECKED="2026-12-22"
+def _fr_nav_rows():
+    out=[]
+    for i,(name,cat,scope,region,who,fact,url,src) in enumerate(FR_NAV_PROGRAMS):
+        out.append(f'''<div class="nrow" data-ncat="{cat}" data-nreg="{scope}"><span class="idxn sm">{i+1:02d}</span><span class="grow"><b class="t"><a href="{url}" style="color:var(--ink)">{name}</a></b><p><b>Qui :</b> {who}</p><p><b>Les faits :</b> {fact}</p><p class="nsrc">Région : {region} · Source : <a href="{url}">{src}</a> · vérifié le {FR_NAV_CHECKED}</p></span></div>''')
+    out.append('''<div class="nrow" data-ncat="housing" data-nreg="province"><span class="idxn sm">44</span><span class="grow"><b class="t">Crédit d'impôt aux aînés pour la sécurité à domicile — terminé</b><p><b>Qui :</b> pour les dépenses admissibles de 2021 et 2022 seulement.</p><p><b>Les faits :</b> ce crédit est terminé — il figure ici pour que personne ne perde son temps à le chercher. Les programmes terminés restent sur cette page, étiquetés comme tels.</p><p class="nsrc">Région : Ontario seulement · Source : <a href="https://www.ontario.ca/page/ontario-seniors-home-safety-tax-credit">ontario.ca (page en anglais)</a> · vérifié le 2026-12-22</p></span></div>''')
+    out.append('''<div class="nrow" data-ncat="housing" data-nreg="province"><span class="idxn sm">45</span><span class="grow"><b class="t">Prêt canadien pour des maisons plus vertes — fermé</b><p><b>Qui :</b> fermé aux nouvelles demandes le 1er octobre 2025.</p><p><b>Les faits :</b> les participants existants continuent selon leurs ententes signées. Un deuxième programme terminé, gardé visible pour la même raison.</p><p class="nsrc">Région : Fédéral · partout au Canada · Source : <a href="https://natural-resources.canada.ca/energy-efficiency/homes/canada-greener-homes-initiative/canada-greener-homes-loan">canada.ca (page en anglais)</a> · vérifié le 2026-12-22</p></span></div>''')
+    return "\n".join(out)
+FR_NAV_CATBAR="".join(f'<button type="button" data-nv="{v}" aria-pressed="{"true" if v=="all" else "false"}" class="{"on" if v=="all" else ""}">{l}</button>' for v,l in FR_NAV_CATS)
+FR_NAV_REGBAR="".join(f'<button type="button" data-nv="{v}" aria-pressed="{"true" if v=="all" else "false"}" class="{"on" if v=="all" else ""}">{l}</button>' for v,l in FR_NAV_SCOPES)
+write("fr-navigator.html", page("Navigateur des programmes et du financement","navigator", f'''
+<section class="bare" style="padding-top:6px">
+ <p class="crumb">Porte publique · en français</p>
+ <h1 class="ptitle">Navigateur des programmes et du financement</h1>
+ <p class="desc" style="font-size:15.5px;color:var(--mut);max-width:720px">Quarante-trois programmes — ontariens, fédéraux et municipaux — qui aident les aînés, les personnes handicapées et les aidants naturels de l'Ontario à payer les soins, l'équipement, le logement, les médicaments et les taxes. Chacun est vérifié auprès de sa source officielle — la date de vérification est imprimée sur l'entrée — avec le lien officiel à côté. Deux programmes terminés restent affichés, étiquetés, pour que personne ne perde son temps à les chercher.</p>
+ <p class="note" style="margin-top:10px"><b>Version française en attente de révision :</b> les noms des programmes et les liens suivent le libellé français officiel de chaque programme, là où il est publié; le reste du texte a été traduit par Muse et <b>attend une révision par une personne bilingue avant le lancement</b> — cette révision est une condition du lancement (condition 8 du plan de lancement), pas une formalité. Là où aucune page officielle française n'a été vérifiée, l'entrée mène à la page anglaise et le dit dans sa ligne de source.</p>
+</section>
+<div class="stickybar" role="search">
+ <div class="srow"><input id="nq" type="search" placeholder="Rechercher un programme — par exemple médicaments, taxes, répit…" aria-label="Rechercher dans les programmes"></div>
+ <div class="chipbar" id="ncatbar" role="group" aria-label="Filtrer par sujet">{FR_NAV_CATBAR}</div>
+ <div class="chipbar" id="nregbar" role="group" aria-label="Filtrer par portée">{FR_NAV_REGBAR}</div>
+</div>
+<section class="surface sheet" style="margin-top:14px">
+ <div class="secthead"><h2>Tous les programmes, dans l'ordre</h2><span class="srcnote" style="margin-left:auto">Vérifiés en décembre 2026</span></div>
+ <div id="nlist">
+{_fr_nav_rows()}
+ </div>
+ <p class="note" id="nempty" hidden>Aucun programme ne correspond à cette recherche et à ces filtres. Essayez un mot plus court, ou composez le <b>2-1-1</b> — gratuit, confidentiel, 24 heures sur 24 — et un navigateur communautaire cherchera avec vous.</p>
+ <p class="note"><b>Comment cette page reste honnête :</b> chaque entrée a été vérifiée auprès de sa source officielle en décembre 2026, et chaque entrée imprime sa propre date de vérification. Les montants changent — le SRG chaque juillet, la SV et le RPC chaque trimestre — alors le lien officiel à côté de chaque entrée est la source qui fait foi, pas cette page. Un programme que nous ne pouvons pas confirmer à sa source officielle n'est pas publié. Version anglaise : <a href="navigator.html">Funding &amp; service navigator</a>.</p>
+</section>
+<script>
+(function(){{
+ var cat='all', reg='all', q='';
+ var rows=[].slice.call(document.querySelectorAll('#nlist .nrow'));
+ var empty=document.getElementById('nempty');
+ function apply(){{
+  var n=0;
+  rows.forEach(function(r){{
+   var ok=(cat==='all'||r.dataset.ncat===cat)&&(reg==='all'||r.dataset.nreg===reg)&&(!q||r.textContent.toLowerCase().indexOf(q)>-1);
+   r.style.display=ok?'':'none'; if(ok)n++;
+  }});
+  if(empty)empty.hidden=n>0;
+ }}
+ function wire(id,set){{ var bar=document.getElementById(id); if(!bar)return;
+  bar.querySelectorAll('button').forEach(function(b){{ b.addEventListener('click',function(){{ bar.querySelectorAll('button').forEach(function(x){{x.classList.remove('on');x.setAttribute('aria-pressed','false');}}); b.classList.add('on'); b.setAttribute('aria-pressed','true'); set(b.dataset.nv); apply(); }}); }}); }}
+ wire('ncatbar',function(v){{cat=v;}}); wire('nregbar',function(v){{reg=v;}});
+ var inp=document.getElementById('nq'); if(inp)inp.addEventListener('input',function(){{ q=inp.value.toLowerCase().trim(); apply(); }});
+ apply();
+}})();
+</script>''', door="public", lang="fr", twin="navigator.html",
+ desc="Quarante-trois programmes ontariens, fédéraux et municipaux pour les aînés, les personnes handicapées et les aidants naturels — admissibilité en langage simple, montants vérifiés, liens officiels. Version française en attente d'une révision bilingue avant le lancement."))
+
+def fr_region_page(fname, rname, intro, groups, checked="2026-12-22"):
+    gs=""
+    for gname, rows in groups:
+        gs += f'<div class="secthead"><h2>{gname}</h2></div>'
+        for label, desc, url, src in rows:
+            gs += (f'<a class="row" href="{url}">{fthumb(label,"pinloc")}<span class="grow"><b class="t">{label}</b>'
+                   f'<p>{desc}</p><p class="nsrc">Source : {src}</p></span><span class="chev">{ic("chev")}</span></a>')
+    body = f'''
+<section class="bare" style="padding-top:6px">
+ <p class="crumb"><a href="fr-aging.html" style="color:var(--vio-d);font-weight:700">Vieillir chez soi, aînés et aidants naturels</a> · Ressources locales</p>
+ <h1 class="ptitle">{rname} — ressources locales pour les aînés et les aidants naturels</h1>
+ <p class="desc" style="font-size:15.5px;color:var(--mut);max-width:720px">{intro}</p>
+ <p class="note" style="margin-top:10px"><b>Version française en attente de révision :</b> les noms des programmes et des services suivent le libellé français officiel de chaque source, là où il est publié; le reste du texte a été traduit par Muse et <b>attend une révision par une personne bilingue avant le lancement</b> — cette révision est une condition du lancement (condition 8 du plan de lancement), pas une formalité.</p>
+ {crisis_block_fr()}
+</section>
+<section class="surface sheet" style="margin-top:14px">
+{gs}
+ <div class="pad" style="padding:2px 22px 18px"><p style="font-size:14.5px;color:#2a2a27">Chaque lien sur cette page mène à une page officielle d'un gouvernement, du système de santé ou d'une municipalité — ou à 211 et à la ligne santé régionale, les répertoires désignés des services communautaires — chacun vérifié le {checked}. Cette page ne publie aucun fournisseur privé et ne prend aucune orientation. Pour une aide personnalisée afin de trouver des services locaux, composez le <b>211</b> — gratuit, confidentiel, 24 heures sur 24. L'argent et les prestations se trouvent dans le <a href="fr-navigator.html" style="color:var(--vio-d);font-weight:750">navigateur des programmes et du financement</a>; les inscriptions locales vérifiées, quand il y en aura, se trouveront dans le répertoire. Version anglaise : <a href="region-ottawa.html">Ottawa — local resources</a>.</p></div>
+</section>'''
+    write(fname, page(rname, "aging", body, door="public", lang="fr", twin="region-ottawa.html",
+     desc="Les portes officielles d'Ottawa pour les aînés et les aidants naturels, en français : Santé à domicile Ontario — Champlain, le carrefour Personnes âgées de la Ville et ses programmes de report des taxes foncières, Para Transpo, 211 et Lignesanté Champlain. Version française en attente d'une révision bilingue avant le lancement."))
+
+SALC_ROW_FR=("Programme des centres de vie active pour personnes âgées — trouvez le vôtre",
+ "Plus de 300 centres offrent plus de 400 programmes partout en Ontario — activités sociales, apprentissage, loisirs et mieux-être pour les personnes âgées, en personne et en ligne. Le localisateur officiel les cherche par code postal ou par ville.",
+ "https://www.ontario.ca/fr/page/trouvez-un-programme-dun-centre-de-vie-active-pour-personnes-agees-pres-de-chez-vous","ontario.ca")
+fr_region_page("fr-region-ottawa.html","Ottawa",
+ "Le système de soins d'Ottawa passe par la direction Champlain de Santé à domicile Ontario, et la Ville offre l'un des programmes aux aînés les plus complets de la province — y compris de vrais reports de taxes foncières. Les services municipaux d'Ottawa sont offerts en français et en anglais; cette page suit le libellé français officiel de chaque source.",
+ [("Soins et aide à domicile",[
+   ("Santé à domicile Ontario — Champlain (Ottawa)",
+    "La porte unique pour l'évaluation des soins à domicile et en milieu communautaire à Ottawa : soins infirmiers et soutien personnel à domicile, répit et coordination des placements. La direction locale d'Ottawa est Champlain; le bureau d'Ottawa est au 4200, rue Labelle, bureau 100. Pour demander des soins ou une évaluation : 1 800 538-0520 ou 613-745-5525; renseignements généraux : 1 833 515-1234.",
+    "https://ontariosanteadomicile.ca/champlain/","Santé à domicile Ontario"),
+   ("Ville d'Ottawa — Personnes âgées",
+    "Le carrefour de la Ville pour les personnes âgées : centres et programmes pour aînés, soutiens communautaires — et les programmes de report des taxes foncières de la Ville pour les aînés et les personnes handicapées à faible revenu (un report total et un report partiel, chacun avec ses propres règles). Le Guide des services et programmes pour les personnes âgées de la Ville est la publication qui accompagne ce carrefour. Ligne des taxes : 613-580-2740.",
+    "https://ottawa.ca/fr/famille-et-services-sociaux/personnes-ainees","Ville d'Ottawa"),
+   ("211 — Ottawa est desservie par 211 Ontario",
+    "Composez le 2-1-1 ou cherchez dans 211 Ontario les services communautaires, sociaux, de santé et gouvernementaux à Ottawa — gratuit, confidentiel, 24 heures sur 24, dans plus de 150 langues. Le service régional de l'Est de 211 Ontario : 613-761-9076 ou 1-877-761-9076; courriel : besoindaide@on.211.ca.",
+    "https://211ontario.ca/fr/accueil/","211 Ontario"),
+   ("Lignesanté Champlain",
+    "Lignesanté Champlain : un répertoire consultable des services de santé et des services communautaires pour Ottawa et la région de Champlain — cliniques, groupes de soutien, soins à domicile, santé mentale et plus encore.",
+    "https://www.lignesantechamplain.ca/","Lignesanté Champlain"),
+   SALC_ROW_FR]),
+  ("Se déplacer",[
+   ("OC Transpo — Para Transpo",
+    "Le service de transport en commun partagé, accessible sur réservation d'Ottawa, pour les personnes dont le handicap les empêche d'utiliser le transport en commun ordinaire. Para Transpo offre aussi un service rural pour les secteurs ruraux d'Ottawa. Réservations par Mon Para Transpo ou au 613-560-5000, tous les jours de 7 h à 17 h; le service ATS passe par le service de relais Bell au 7-1-1.",
+    "https://www.octranspo.com/fr/para-transpo-fr/","OC Transpo")]),
+  ("Argent, localement",[
+   ("Reports de taxes foncières d'Ottawa — dans le navigateur",
+    "Les programmes de report total et partiel des taxes foncières d'Ottawa pour les aînés et les personnes handicapées à faible revenu figurent, avec les autres programmes municipaux d'allègement, dans le navigateur.",
+    "fr-navigator.html","Ce site · navigateur des programmes et du financement")])])
+print("V16 French phase 2 added")
 
 # ================= V14: 404 — in-system error page (both builds) =================
 write("404.html", page("Page not found","", f'''

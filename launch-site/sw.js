@@ -1,7 +1,7 @@
 /* Ontario Supported Living — minimal preview service worker.
    Caches the public guides shell for offline reading. Public pages only:
    the script is registered solely on pages built with door="public". */
-const CACHE = "osl-public-v15";
+const CACHE = "osl-public-v16";
 const CORE = [
   "./",
   "index.html",
@@ -15,6 +15,8 @@ const CORE = [
   "guide-caregiver-90-days.html",
   "guide-leaving-hospital.html",
   "guide-retirement-vs-ltc.html",
+  "guide-power-of-attorney.html",
+  "guide-driving-after-80.html",
   "region-toronto.html",
   "region-ottawa.html",
   "region-hamilton-niagara.html",
@@ -24,12 +26,18 @@ const CORE = [
   "region-northern-ontario.html",
   "region-thunder-bay-northwest.html",
   "region-eastern-ontario.html",
+  "region-windsor-essex.html",
+  "region-halton.html",
+  "region-simcoe-muskoka.html",
+  "region-peterborough-kawarthas.html",
   "checklists.html",
   "privacy.html",
   "terms.html",
   "help.html",
   "fr-aging.html",
   "fr-help.html",
+  "fr-navigator.html",
+  "fr-region-ottawa.html",
   "directory.html",
   "jobs.html",
   "housing-finder.html",
