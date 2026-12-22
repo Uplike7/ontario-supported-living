@@ -1861,7 +1861,7 @@ write("aging.html", page("Aging in Place & Seniors","aging", f'''
  <a class="row" href="operator-join.html">{fthumb("Operators","desk")}<span class="grow"><b class="t">I run senior or home-care services</b><p>Operators use the operator door — screened, private, and never able to see the family door. Senior-services operators are welcome in the same room as the roadmap grows.</p></span><span class="chev">{ic("chev")}</span></a>
 </section>
 <section class="bare">
- <div class="secthead"><h2>Eight guides for this door</h2><span class="srcnote" style="margin-left:auto">Free · checked 2026-12-21–22</span></div>
+ <div class="secthead"><h2>Six guides for this door</h2><span class="srcnote" style="margin-left:auto">Free · checked 2026-12-21–22</span></div>
  {aging_guide_rows()}
 </section>
 <section class="surface sheet" id="regions" style="margin-top:14px">
