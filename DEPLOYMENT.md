@@ -73,3 +73,30 @@ deployed. Full report:
 ~/workspace/goals/managed-care-documentation-service-for-group-homes/files/community-v9-build-2026-12-21/REPORT.md
 Circle readiness pack (documents only, no signup):
 ~/workspace/goals/managed-care-documentation-service-for-group-homes/files/circle-readiness-2026-12-21/
+
+## V10 — 2026-12-21 (Issue #1, Phase 1)
+
+Aging in Place / Seniors & Caregivers expansion (GitHub Issue #1, 2027
+roadmap, Phase 1 only): third PUBLIC entry point (aging.html), funding &
+service navigator (navigator.html — 23 verified programs + 1 ended-program
+warning, each with official link, plain-language eligibility and a
+2026-12-21 checked date), two seniors guides (content/12, content/13),
+directory extension (senior home support, accessible housing, home
+modifications, assistive technology + verified/self-reported/sponsored
+legend + corrections route), seniors rows in guidance search and the
+family Discover index. Operator Discover untouched (leak baselines exact:
+passport 0 / month-end 3; family diagnostic 0 / passport 4). Demographics
+published only where primary-source verified (Ontario projections 65+
+3.1M→4.6M; CIHI 75+ +84.3%; LTC waitlist published as OLTCA's >50,000,
+Mar 2026 — the roadmap's 45,000/June 2026 and CIHI 46.8% caregiver-distress
+figures did NOT verify and are not on the site; see content/00 register).
+64 pages. Better Design hosted check-comprehension on aging + navigator:
+0 critical; long sentences and acronym first-uses fixed; word-count
+findings adjudicated (content/records pages). Independent audit:
+SHIP-WITH-FIXES, 7.3/10 mean; its two medium defects (ended-program row
+leaking through navigator filters; no CTA in aging first viewport) fixed
+and re-verified before deploy. Strip reads "Preview · V10". Preview
+redeployed and verified live (200, noindex + robots intact). Launch build
+rebuilt locally only, NOT deployed (sitemap now 27 public URLs). Full
+report + competitor/demand note:
+~/workspace/goals/managed-care-documentation-service-for-group-homes/files/community-v10-build-2026-12-21/

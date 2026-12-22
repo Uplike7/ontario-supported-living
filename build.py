@@ -220,6 +220,20 @@ GUIDES=[
  ("guide-transition.html","06-transition-youth-to-adult-aging-parents.md","Turning 18, and planning as parents age","Start at 16, not 18 — and write the plan down while there is time to argue about it kindly.","Transitions","phone",("Apply at 16","One folder","Six months before 18","Plan as you age")),
  ("guide-caregiver.html","07-caregiver-support-and-burnout.md","Caregiver support: getting help before you break","Real Ontario doors for the person doing the caring — respite, helplines, and your own health.","Caregivers","binder",("You count too","Helpline, 24/7","Respite is real","Your own doctor")),
 ]
+# V10 (Issue #1 Phase 1): seniors guides — a separate list so the "seven guides"
+# counts in the family door are untouched. Rendered in the V10 block below.
+AGING_GUIDES=[
+ ("guide-aging-home.html","12-aging-in-place-at-home.md","Aging in place at home in Ontario: the doors, in order","Ontario Health atHome first, then community supports, equipment, changes to the home, and the money underneath — each door named, with its official source.","Aging in place","home",("Assess first","Equipment before buying","Apply before renovating","Stay connected")),
+ ("guide-respite-seniors.html","13-respite-and-breaks-caring-for-a-senior.md","Respite and breaks when you care for a senior in Ontario","Planned, regular relief is part of the care plan. Respite and adult day programs, the Caregiver Helpline, peer support, and the tax credit that recognises the caring.","Caregivers","binder",("Breaks are care","Start small","Write the routine","File your taxes")),
+]
+def aging_guide_rows(cat_attr=False):
+    r=""
+    for n,(h,src,t,d,cat,k,steps) in enumerate(AGING_GUIDES,1):
+        a=find_attr(t,d,cat) if cat_attr else ""
+        r+=f'''<a class="row"{a} href="{h}">{fthumb(cat,k)}<span class="grow"><b class="t">{n}. {t}</b><p>{d}</p>
+        <p style="margin-top:5px"><span class="tag">{cat}</span> <span class="tag teal">Free · public</span> <span class="tag teal">Checked 2026-12-21 · official sources</span></p></span>
+        <span class="chev">{ic("chev")}</span></a>'''
+    return r
 FAM_SPACES=[
  ("family-start.html","Start Here","desk","Start here","Welcome, house rules, crisis routes, how to ask safely, and the guidance index."),
  ("family-ask.html","Ask for Guidance","phone","Ask safely","General questions about the system, choices and next steps. Reviewed before anything appears."),
@@ -243,6 +257,7 @@ def crisis_block(compact=False):
 
 DOOR_NAV={
  "public":[("index.html","Home","home","vio","feed"),("guidance.html","Family guidance","book","pink","guidance"),
+  ("aging.html","Aging in place","home","teal","aging"),("navigator.html","Funding navigator","compass","blue","navigator"),
   ("checklists.html","Checklists &amp; glossary","file","blue","checklists"),("directory.html","Local resources","pinloc","teal","directory"),
   ("help.html","Help &amp; crisis routes","shield","coral","help"),("join.html","Join — choose a door","plus","vio","join")],
  "family":[("families.html","Feed","home","vio","feed"),("family-watch.html","Watch","video","coral","watch"),
@@ -266,7 +281,10 @@ def sidebar(active, door="operator"):
         <a class="srow" href="families.html">{fthumb("Families","binder")}<span>Families &amp; Loved Ones<small>Private · guidance &amp; support</small></span>{ic("lock","sm lock")}</a>
         <a class="srow" href="operators.html">{gthumb("desk")}<span>Operators<small>Private · screened</small></span>{ic("lock","sm lock")}</a>
         <p class="sidenote">One private door per person. Neither door can see the other's spaces, posts, search or notifications.</p>
-        <h4>Family guides · free</h4>{guides}{foot}</aside>'''
+        <h4>Family guides · free</h4>{guides}
+        <h4>Aging in place · new</h4>
+        <a class="srow" href="aging.html">{fthumb("Seniors","home")}<span>Aging in Place &amp; Seniors<small>Staying home, respite, senior caregivers</small></span></a>
+        <a class="srow" href="navigator.html">{fthumb("Navigator","door")}<span>Funding &amp; service navigator<small>Programs, official links, checked dates</small></span></a>{foot}</aside>'''
     if door=="family":
         sp="".join(f'<a class="srow" href="{h}">{fthumb(lab,k)}<span>{t}<small>Family door only · empty</small></span>{ic("lock","sm lock")}</a>' for h,t,k,lab,d in FAM_SPACES)
         return f'''<aside class="side"><h4>Families &amp; Loved Ones</h4>{rows}
@@ -331,6 +349,8 @@ TOPNAV={"public":[("index.html","Home","home","feed"),("guidance.html","Guidance
  "operator":[("operators.html","Feed","home","feed"),("watch.html","Watch","video","watch"),("spaces.html","Spaces","users","spaces"),("events.html","Events","cal","events"),("search.html","Discover","compass","search")]}
 MENUS={
  "public":[("guidance.html","Family guidance","book","pink","guidance","Seven free guides, official sources"),
+  ("aging.html","Aging in place &amp; seniors","home","teal","aging","Staying home, respite, senior caregivers"),
+  ("navigator.html","Funding &amp; service navigator","compass","blue","navigator","Ontario and federal programs, official links"),
   ("checklists.html","Checklists &amp; glossary","file","blue","checklists","First month, DSO, Passport, visits"),
   ("directory.html","Local resources","pinloc","teal","directory","Design only — no listings yet"),
   ("help.html","Help &amp; crisis routes","shield","coral","help","9-1-1 · 9-8-8 · 8-1-1 · 2-1-1"),
@@ -357,7 +377,7 @@ MENUS={
   ("operator-join.html","Request a seat","plus","vio","join","Working preview form — saves on this device only")]}
 
 def page(title, active, main, with_rail=True, door="operator", rail_crisis=True,
-         desc="One Ontario supported-living community, two private doors: families and loved ones, and screened operators running 1–15 homes."):
+         desc="One Ontario community: families and loved ones, screened operators running 1–15 homes, and a public entry point for aging in place, seniors and their caregivers."):
     sb,search_href,search_txt,bell_href,cta_href,cta_txt = DOOR_META[door]
     topnav="".join(f'<a class="{"on" if k==active else ""}" href="{h}" aria-label="{t}">{ic(i)}</a>' for h,t,i,k in TOPNAV[door])
     if door=="family":
@@ -398,7 +418,7 @@ def page(title, active, main, with_rail=True, door="operator", rail_crisis=True,
 <title>{title} — {NAME} (preview)</title><meta name="description" content="{desc}">
 <meta name="robots" content="noindex"><meta name="theme-color" content="#1b1b19"><link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="style.css"></head><body>
 <a class="skip" href="#main">Skip to main content</a>
-<div class="pstrip"><b>Preview · V9</b> &nbsp;Not launched · name not cleared · nothing posted or bought yet<span class="psx"> · examples are labelled</span><br><span class="pswitch">Preview switcher: {sw}</span></div>
+<div class="pstrip"><b>Preview · V10</b> &nbsp;Not launched · name not cleared · nothing posted or bought yet<span class="psx"> · examples are labelled</span><br><span class="pswitch">Preview switcher: {sw}</span></div>
 <header class="top"><div class="topin">
  <a class="logo" href="index.html"><span class="mark"><i>{ic("home")}</i></span>
  <span><span class="nm">{NAME}</span><br><span class="sb">{sb}</span></span></a>
@@ -505,6 +525,10 @@ SEO = {
  "article-clocks.html": ("Serious Occurrence Reporting in Ontario: The 1-Hour and 24-Hour Clocks, and Who Calls Whom — Ontario Supported Living","Level 1 within one hour, Level 2 within twenty-four: the Serious Occurrence clocks in general terms, the category triggers, and a call order for the middle of the night.","article","article"),
  "resources.html": ("Files and Blank Tools for Ontario Group-Home Operators — Ontario Supported Living","Free blank tools, built for public download: month-end chase list, law–funder–policy clock map, training expiry tracker, inspection readiness checklist, documentation self-check. Blank by design — no real records, ever.","website","tools"),
  "services.html": ("Operator Services: Documentation Health Check and Diagnostic — Ontario Supported Living","Free first: a Documentation Health Check for founding operators. Then, when priced and opened by the host, a one-home diagnostic — gap list, clock map, fix order. Nothing is sold to families.","website","none"),
+ "aging.html": ("Aging in Place, Seniors & Caregivers in Ontario — Ontario Supported Living","A public entry point for Ontarians staying home as they age, and the family and friends who help them: plain-language guides, respite routes, and a funding navigator checked against official sources.","website","org"),
+ "navigator.html": ("Ontario Funding & Service Navigator for Seniors and Caregivers — Ontario Supported Living","Ontario and federal programs for home care, respite, accessibility, mobility and benefits — plain-language eligibility, official links, region filters, and the date each entry was checked. Programs decide eligibility; this navigator never promises it.","website","none"),
+ "guide-aging-home.html": ("Aging in Place at Home in Ontario: Ontario Health atHome, Equipment, Home Modifications — Ontario Supported Living","The doors in order for staying home longer in Ontario: the atHome assessment, community support services, the Assistive Devices Program, the Home and Vehicle Modification Program, and the federal renovation credits.","article","article"),
+ "guide-respite-seniors.html": ("Respite and Breaks When You Care for a Senior in Ontario — Ontario Supported Living","Planned, regular relief is part of the care plan: Ontario Health atHome respite, adult day programs, the Ontario Caregiver Helpline, peer support, and the Canada Caregiver Credit.","article","article"),
 }
 PUBLIC_PAGES = set(SEO)
 
@@ -1333,6 +1357,12 @@ write("guidance.html", page("Family guidance","guidance", f'''
  <a class="row" data-find="Local resources directory DSO 211 Health atHome verified listings" href="directory.html">{fthumb("Local","door")}<span class="grow"><b class="t">Local resources</b><p>Official doors now; verified listings only, later. No listing is invented.</p></span><span class="chev">{ic("chev")}</span></a>
  <div class="empty" id="nores" style="display:none"><span class="nic vio">{ic("search")}</span><h3>Nothing matches</h3><p>Try DSO, Passport, ODSP, home, rights, 18 or caregiver.</p></div>
  <p class="note"><b>Where this stops:</b> children's services, retirement, long-term care and other provinces run different rulebooks. Where a need is mainly health or home care, the guides route to Ontario Health atHome, Health811 or 211 instead of pretending DSO covers everything.</p>
+</section>
+<section class="surface sheet" style="margin-top:14px">
+ <p class="sectlabel">Aging in place · new — seniors &amp; their caregivers</p>
+ <a class="row" data-find="Aging in place seniors caregivers entry point staying home" href="aging.html">{fthumb("Seniors","home")}<span class="grow"><b class="t">Aging in Place &amp; Seniors — the entry point</b><p>Routes for seniors, families, caregivers and operators, with the numbers behind the door.</p></span><span class="chev">{ic("chev")}</span></a>
+ {aging_guide_rows(cat_attr=True)}
+ <a class="row" data-find="Funding service navigator programs benefits OAS GIS drug dental respite equipment Ontario federal" href="navigator.html">{fthumb("Navigator","door")}<span class="grow"><b class="t">Funding &amp; service navigator</b><p>Ontario and federal programs with official links and checked dates. Programs decide eligibility — the navigator never promises it.</p></span><span class="chev">{ic("chev")}</span></a>
 </section>''', door="public"))
 
 # ---- help / crisis / safeguarding ----
@@ -1364,6 +1394,10 @@ DIR_CATS=[("Start here (official)","DSO offices, Passport agencies, ODSP offices
  ("Housing and residential","Funded group living, supported independent living, Host Family agencies, housing navigators — funded or private status always shown.","housing"),
  ("Day, work, and community","Community participation, employment supports, recreation, adult day programs.","community"),
  ("Respite and caregiver support","Respite providers, caregiver groups, peer support.","caregiver"),
+ ("Senior home support","Home support for seniors — personal support, companionship, housekeeping, nursing. Funded, agency or private-pay status always shown; who pays is never hidden.","senior"),
+ ("Accessible housing","Housing built or adapted for accessibility — separate from funded group living, and labelled as housing, not care.","access"),
+ ("Home modifications","Ramps, lifts, bathroom and kitchen changes, widened doors. The funding routes (modification program, tax credits) are in the navigator.","mods"),
+ ("Assistive technology","Mobility aids, hearing and communication technology, monitoring and safety devices — and the programs that help pay for them.","tech"),
  ("Health and home care","Home care, therapies, dental and vision routes, mental-health and dual-diagnosis supports. Information only.","health"),
  ("Planning and rights","Person-directed planning, legal information clinics, advocacy, complaints routes.","rights"),
  ("Money and benefits","ODSP, Passport and RDSP information. Official links only; no advisers sold as vetted.","money"),
@@ -1376,7 +1410,7 @@ write("directory.html", page("Local resources","directory", f'''
 <section class="surface sheet">
  {shead("Local resources","A signpost, not an inspector, referrer, booking service or guarantee. 211 Ontario and DSO already do province-wide referral; this adds curation and plain language without pretending to replace them. <b>No listing exists yet</b> — listings appear only after verification, and none is invented to fill the page.")}
  <div class="pad" style="padding:0 22px 16px">{crisis_block(compact=True)}</div>
- {filterbar([("All categories",""),("Official","official"),("Housing","housing"),("Caregiver","caregiver"),("Rights","rights"),("Crisis","crisis")])}
+ {filterbar([("All categories",""),("Official","official"),("Housing","housing"),("Senior support","senior"),("Modifications","mods"),("Caregiver","caregiver"),("Rights","rights"),("Crisis","crisis")])}
  <p class="note" style="border:0;background:#fff;padding-top:0">At launch: region, category, funded vs private, language, age served and accessibility filters. No star ratings, and no vacancy claims unless a provider updates them on a stated date and accepts responsibility in writing. The chips above filter the category list on this device.</p>
  {dir_rows}
  <p class="sectlabel">Official doors you can use today</p>
@@ -1386,12 +1420,224 @@ write("directory.html", page("Local resources","directory", f'''
    ("Ontario Health atHome","1-833-515-1234 — home care and community support access."),
    ("Ontario Caregiver Helpline","1-833-416-2273, 24/7 — information and referrals, not a crisis line."),
    ("Ombudsman Ontario","1-800-263-1830 in Ontario — some social-services complaints, free and confidential.")])}
+ <p class="sectlabel">What the labels will mean</p>
+ <div class="row"><span class="grow"><p style="font-size:14.5px;color:#2a2a27"><span class="tag teal">Verified</span> Checked against an official source or confirmed directly with the provider — name, status, area served, access route and contact — with the date and method printed on the listing. Re-verified at least every six months; expired listings are hidden, not left to rot.</p>
+ <p style="font-size:14.5px;color:#2a2a27;margin-top:8px"><span class="tag">Self-reported</span> Information the provider supplied that we have not independently confirmed. It is labelled as self-reported wherever it appears, and it is never presented as checked.</p>
+ <p style="font-size:14.5px;color:#2a2a27;margin-top:8px"><span class="tag ex">Sponsored</span> Paid placement, if it is ever offered, will carry this label on the listing itself. Sponsorship never changes the order of unpaid results, never appears in the Crisis or Start-here categories, and never buys a "verified" label. No sponsored listing exists today.</p></span></div>
+ <p class="sectlabel">Wrong, out of date, or unsafe?</p>
+ <div class="row"><span class="grow"><b class="t">Corrections and reports</b>
+ <p>Every listing will carry a "Report a problem with this listing" route. Corrections go to the host, who checks them against the source and fixes or hides the listing — safety-related reports first, before routine updates. A complaint about a service itself belongs with the agency, the ministry or the Ombudsman (routes in <a href="help.html" style="color:var(--vio-d);font-weight:750">Help &amp; crisis routes</a>); this directory does not adjudicate, but a verified serious concern can pause a listing pending review. In this preview the route is described, not wired — nothing here collects reports yet.</p></span></div>
  <p class="sectlabel">How a listing will look</p>
  <div class="row"><span class="av grey">EX</span><span class="grow"><b class="t">Example listing — not a real organisation</b>
   <p>Category · area served · funded / private / charity status · what they do in two plain sentences · who it is for · how to access · languages · fees as published · source · <b>verified on [date] by [method]</b> · next review date.</p>
   <p style="margin-top:5px"><span class="tag ex">Example · no phone, address or URL</span></p></span></div>
  <div class="empty"><span class="nic vio">{ic("pinloc")}</span><h3>Listings appear only after verification</h3>
  <p>Official sources linked and dated; providers confirmed directly; member suggestions unpublished until checks pass. Re-verified at least every six months, hidden when expired. Operator-members' own services would be labelled member-operated, get no ranking boost, and be approved by family-door moderators — not sales.</p></div>
+</section>''', door="public"))
+
+# ================= V10: Aging in Place / Seniors & Caregivers (Issue #1, Phase 1) ==========
+# A third, PUBLIC entry point — not a third private door. The two private doors,
+# their spaces and their search indexes are untouched. Everything here is public
+# guidance in the shared resource layer. Every program and figure below was
+# verified against its primary source on 2026-12-21 (register: content/00).
+for idx,(h,src,t,d,cat,k,steps) in enumerate(AGING_GUIDES):
+    mtitle, body = md_to_html((CONTENT/src).read_text())
+    assert mtitle, src
+    nxt=AGING_GUIDES[idx+1] if idx+1<len(AGING_GUIDES) else None
+    others=(f'<a class="row" href="{nxt[0]}">{fthumb(nxt[4],nxt[5])}<span class="grow"><b class="t">Next: {nxt[2]}</b><p>{nxt[3]}</p></span><span class="chev">{ic("chev")}</span></a>' if nxt else "")
+    others+=f'''<a class="row" href="navigator.html">{fthumb("Navigator","door")}<span class="grow"><b class="t">Funding &amp; service navigator</b><p>Every program in these guides, in one list — official links, plain-language eligibility, checked dates.</p></span><span class="chev">{ic("chev")}</span></a>
+    <a class="row" href="aging.html">{fthumb("Seniors","home")}<span class="grow"><b class="t">Aging in Place &amp; Seniors</b><p>The entry point: routes for seniors, families, caregivers and operators.</p></span><span class="chev">{ic("chev")}</span></a>'''
+    write(h, page(t.split(" — ")[0],"aging", f'''
+<article class="surface sheet">
+ <div class="shead"><p class="crumb"><a href="aging.html">Aging in place</a> › {cat} · Guide {idx+1} of 2</p>
+ <h1>{mtitle}</h1><p class="desc">{d}</p>
+ <div class="phead" style="margin-top:16px"><span class="av dark">H</span>
+ <span><span class="who">Host <span class="tag teal">Checked 2026-12-21</span></span>
+ <span class="meta">Ontario · Aging in place and senior caregiving · General information · Official sources re-checked 2026-12-21, printed in the guide</span></span></div></div>
+ <div class="media" style="margin:0">{fam_scene(t,k,steps=steps)}<span class="covtag" style="position:absolute;right:12px;bottom:12px;background:rgba(10,8,18,.72);color:#fff;font-size:11px;font-weight:700;padding:5px 10px;border-radius:7px">Illustrative cover · no real person, home or record</span></div>
+ <div class="prose">{body}</div>
+ <div class="pad" style="padding:0 22px 18px">{crisis_block(compact=True)}</div>
+</article>
+<section class="surface sheet" style="margin-top:14px"><p class="sectlabel">Keep going</p>{others}</section>''', door="public"))
+
+# ---- the navigator: verified programs only, each with source + checked date ----
+NAV_CATS=[("homecare","Home &amp; community care"),("respite","Respite &amp; caregiver support"),("access","Accessibility &amp; mobility"),("money","Money &amp; benefits"),("housing","Housing &amp; home")]
+NAV_PROGRAMS=[
+ ("Ontario Health atHome — home and community care","homecare","varies","Province-wide · services vary locally",
+  "For people of all ages in Ontario who need care at home, at school or in the community — seniors, people with chronic conditions or disabilities, and people recovering after hospital. Care coordinators assess needs, decide eligibility, and build the care plan.",
+  "Call 1-833-515-1234. If you qualify, the Ontario government pays for home care; community support services can carry a client co-payment. No doctor's referral is needed to ask for an assessment.",
+  "https://www.ontario.ca/page/home-community-care","ontario.ca"),
+ ("Community support services, respite and adult day programs","respite","varies","Province-wide · availability and fees are local",
+  "For seniors and other adults who need support to live at home, and for their caregivers. Accessed through Ontario Health atHome (1-833-515-1234), which assesses and connects you; each local program sets its own criteria.",
+  "Services include meal services, transportation, caregiver support and respite services, adult day programs, friendly visiting, security checks, foot care and home maintenance. The official page warns some carry a fee and some are offered only in larger communities.",
+  "https://www.ontario.ca/page/home-community-care","ontario.ca"),
+ ("Health811","homecare","province","Province-wide",
+  "For anyone in Ontario who needs non-urgent health advice or help finding local health services. No OHIP number is required.",
+  "Call 8-1-1 or chat online, free and confidential, 24 hours a day: a registered nurse, in English and French with interpretation in many languages. It does not diagnose and never replaces 9-1-1 in an emergency.",
+  "https://health811.ontario.ca","health811.ontario.ca"),
+ ("211 Ontario","homecare","province","Province-wide · referrals are local",
+  "For anyone looking for community, social, health or government services — the free information-and-referral starting point, including seniors' programs.",
+  "Dial 2-1-1: free, confidential, answered live by Community Navigators 24/7, in English and French and 150+ languages by interpreter. Also by text, chat, email and online search.",
+  "https://on.211.ca","on.211.ca"),
+ ("Seniors Active Living Centres","homecare","varies","Province-wide · each centre is local",
+  "For older adults who want social, learning, recreation and wellness programs in their community, in person or online.",
+  "More than 400 programs across Ontario. Find yours at ontario.ca/SeniorsCentre, through your municipality, or by calling 2-1-1.",
+  "https://www.ontario.ca/SeniorsCentre","ontario.ca"),
+ ("Veterans Independence Program (VIP)","homecare","province","Federal · Canada-wide",
+  "For eligible Veterans — and, for housekeeping and grounds maintenance, certain survivors and primary caregivers — who need help to stay independent at home. Veterans Affairs Canada decides.",
+  "Annual, tax-free funding for grounds maintenance, housekeeping, meal preparation, personal care, professional health and support services, transportation and home adaptations. It does not replace other federal, provincial or municipal programs.",
+  "https://www.veterans.gc.ca/en/housing-and-home-life/help-home/veterans-independence-program","veterans.gc.ca"),
+ ("Assistive Devices Program (ADP)","access","province","Province-wide",
+  "For Ontario residents with a valid health card and a long-term physical disability who need customized equipment (such as wheelchairs or hearing aids) or specialized supplies. The equipment must be needed for six months or longer; the program decides, including device-specific criteria.",
+  "ADP pays 75% of the approved price and does not consider your income. If you receive Ontario Works, the Ontario Disability Support Program (ODSP) or Assistance for Children with Severe Disabilities (ACSD), it can pay 100%. It does not cover repairs, grab bars, stair lifts, bath aids, ramps or hospital beds. Contact adp@ontario.ca, 1-800-268-6021.",
+  "https://www.ontario.ca/page/assistive-devices-program","ontario.ca"),
+ ("Home and Vehicle Modification Program","access","province","Province-wide",
+  "For permanent Ontario residents — children and adults, including seniors — whose disability impedes mobility and substantially restricts daily living, within the program's household-income rules. A service coordinator decides eligibility. Funded by the Ontario Ministry for Seniors and Accessibility; administered by Disability Can (formerly March of Dimes Canada).",
+  "Up to a lifetime maximum of $15,000 for home modifications and up to $15,000 for vehicle modifications every 10 years. You must first use other funding you qualify for, and work started before approval is not reimbursed — apply before work begins.",
+  "https://www.ontario.ca/page/home-and-vehicle-modification-program","ontario.ca"),
+ ("Accessible Parking Permit","access","varies","Province-wide permit · parking rules are municipal",
+  "For people whose mobility is limited by a permanent or temporary disability. A regulated health-care practitioner must certify a listed condition; ServiceOntario decides.",
+  "There is no cost to get, renew or replace the permit. A permanent permit lasts five years and renews without re-certification. The permit belongs to the person, not the vehicle — and each municipality's bylaws set the actual parking privileges.",
+  "https://www.ontario.ca/page/get-accessible-parking-permit","ontario.ca"),
+ ("Northern Health Travel Grant","homecare","regional","Northern Ontario districts only",
+  "For residents of the Algoma, Cochrane, Kenora, Manitoulin, Nipissing, Parry Sound, Rainy River, Sudbury, Thunder Bay and Timiskaming districts who are insured under the Ontario Health Insurance Plan (OHIP) and referred to specialist services or ministry-funded procedures not available locally. The ministry decides.",
+  "You must travel at least 100 km one-way to the nearest specialist or facility, and apply within 12 months of treatment. The grant pays 41 cents per kilometre of round-trip distance; meals and taxis are not covered.",
+  "https://www.ontario.ca/page/northern-health-travel-grant-program","ontario.ca"),
+ ("Ontario Drug Benefit (ODB) and the Seniors Co-Payment Program","money","province","Province-wide",
+  "ODB is for OHIP-insured Ontario residents aged 65 and over — you join automatically on the first day of the month after you turn 65. The Seniors Co-Payment Program is an extra reduction for ODB seniors with lower incomes; you must apply for that part.",
+  "Standard senior cost: the first $100 of prescription costs each program year (August 1–July 31), then up to $6.11 per prescription, for more than 5,900 covered medications filled in Ontario. Co-Payment Program members pay no deductible and up to $2 per prescription; its income thresholds rose to $25,480 (single) and $42,290 (couple) on August 1, 2026 and are now adjusted yearly for inflation.",
+  "https://www.ontario.ca/page/get-coverage-prescription-drugs","ontario.ca"),
+ ("Trillium Drug Program","money","province","Province-wide",
+  "For Ontario residents with a valid health card whose prescription costs are high compared with household income, who do not already qualify for ODB and do not have insurance paying 100% of drug costs. Any age — it matters most before 65.",
+  "The official rule of thumb: apply if you spend about 4% or more of your after-tax household income on prescriptions. The deductible is usually about 4% of after-tax household income, split quarterly; after it, up to $2 per drug. Apply by September 30 to be reimbursed for the previous program year.",
+  "https://www.ontario.ca/page/get-help-high-prescription-drug-costs","ontario.ca"),
+ ("GAINS — Guaranteed Annual Income System","money","province","Ontario only",
+  "For low-income Ontario seniors who already receive the federal Old Age Security pension and the Guaranteed Income Supplement. Ontario decides from federal and tax information.",
+  "A monthly, non-taxable top-up — up to $92 a month for the July 2026–June 2027 benefit year. There is no application if you receive OAS and GIS, but you must file your tax return every year by April 30. Paid on or about the 25th of each month.",
+  "https://www.ontario.ca/page/guaranteed-annual-income-system-payments-seniors","ontario.ca"),
+ ("Old Age Security (OAS) pension","money","province","Federal · Canada-wide",
+  "A monthly federal pension for people 65 and over, based mainly on age and years lived in Canada after 18 — not on work history. Forty years in Canada after 18 means a full pension; ten years, if you live in Canada, means a partial one. Service Canada decides.",
+  "Maximum monthly payment for October–December 2026: $762.50 at ages 65–74 and $838.75 at 75 and over — the pension rises automatically by 10% the month after your 75th birthday. Amounts are indexed four times a year.",
+  "https://www.canada.ca/en/services/benefits/publicpensions/old-age-security/benefit-amount.html","canada.ca"),
+ ("Guaranteed Income Supplement (GIS)","money","province","Federal · Canada-wide",
+  "A monthly, tax-free top-up paid on top of OAS to OAS pensioners with low income. You must qualify for OAS first; the amount depends on your income and marital situation and is recalculated each July from your tax return — filing taxes is essential.",
+  "For October–December 2026, a single, widowed or divorced pensioner with income under $23,112 can receive up to $1,138.90 a month. The official page is blunt: maximum amounts are not guaranteed — your actual amount depends on your income.",
+  "https://www.canada.ca/en/services/benefits/publicpensions/old-age-security/guaranteed-income-supplement/benefit-amount.html","canada.ca"),
+ ("Allowance and Allowance for the Survivor","money","province","Federal · Canada-wide",
+  "The two OAS-program benefits for people aged 60 to 64 — too young for OAS. The Allowance is for the spouse or partner of someone who receives OAS and is eligible for GIS. The Allowance for the Survivor is for a widowed 60-to-64-year-old who has not remarried or entered a new common-law relationship. Both are income-tested and stop at 65.",
+  "Maximums for October–December 2026: up to $1,448.06 a month for the Allowance (combined income under $42,768) and up to $1,726.18 for the Allowance for the Survivor (income under $31,152). Since October 1, 2025, people under a sponsorship agreement cannot receive these benefits during the sponsorship.",
+  "https://www.canada.ca/en/services/benefits/publicpensions/old-age-security/guaranteed-income-supplement/allowance-survivor/eligibility.html","canada.ca"),
+ ("Canada Pension Plan (CPP) retirement pension","money","province","Federal · Canada-wide",
+  "A monthly, taxable retirement pension based on your contributions, earnings and the age you start it — startable from 60 to 70, with 65 as the standard age. Service Canada decides; it is separate from OAS.",
+  "Maximum at age 65: $1,507.65 a month (January 2026). The official average for new beneficiaries at 65 was $858.34 (July 2026) — most people receive less than the maximum.",
+  "https://www.canada.ca/en/services/benefits/publicpensions/cpp/payment-amounts.html","canada.ca"),
+ ("Canadian Dental Care Plan (CDCP)","money","province","Federal · Canada-wide",
+  "Federal help with oral-health costs for Canadian residents of any age who have no access to private dental insurance and lower family income. Seniors were the first group enrolled, but it is not seniors-only. The plan decides.",
+  "All four must hold: no access to private dental insurance or coverage, a tax return filed in Canada by you (and a spouse or partner), adjusted family net income under $90,000, and Canadian residency for tax purposes. Coverage runs in annual periods ending June 30, with renewal required.",
+  "https://www.canada.ca/en/services/benefits/dental/dental-care-plan/qualify.html","canada.ca"),
+ ("Disability Tax Credit (DTC)","money","province","Federal · Canada-wide",
+  "A non-refundable federal tax credit for a person with a severe and prolonged impairment in physical or mental functions — or a supporting family member they depend on. Approval also opens the door to the Registered Disability Savings Plan and the Canada Disability Benefit. The CRA, not the medical practitioner, decides.",
+  "Apply with Form T2201: Part A by you, Part B by a medical practitioner. Being approved is about how the impairment affects daily life — marked restrictions in things like walking, hearing, dressing, feeding or mental functions — not about a diagnosis name alone.",
+  "https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/rc4064/disability-related-information.html","canada.ca"),
+ ("Canada Caregiver Credit","money","province","Federal · Canada-wide",
+  "A non-refundable federal tax credit if you support a spouse, partner or dependant who has a mental or physical infirmity and relies on you regularly for food, shelter and clothing. It is a different, lower bar than the Disability Tax Credit, and no T2201 is automatically required.",
+  "Amounts on the CRA page when checked on 2026-12-21: $2,687 on the main dependant lines and up to $8,601 for a spouse or eligible dependant. Claimed on the tax return (Schedule 5); the CRA may ask for a signed statement from a medical practitioner.",
+  "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/canada-caregiver-amount.html","canada.ca"),
+ ("Ontario Electricity Support Program (OESP)","money","province","Province-wide",
+  "A monthly credit on the electricity bill for households whose size and after-tax income fall within the program's levels. It is not seniors-specific — seniors qualify on the same income test. You must apply; the program decides.",
+  "Standard credits run $35–$75 a month, with higher credits ($52–$113) for Indigenous households, electric-heat users and people using certain electricity-intensive medical devices. Credits last two years before reapplying — or five years if you are 65 or over.",
+  "https://www.oeb.ca/rates-and-your-bill/help-low-income-consumers/ontario-electricity-support-program","oeb.ca"),
+ ("Home renovation tax credits — federal (HATC &amp; MHRTC)","housing","province","Federal · Canada-wide",
+  "Two different credits for a qualifying person who is 65 or older, or eligible for the Disability Tax Credit. The Home Accessibility Tax Credit (HATC) helps pay for permanent renovations that make an existing home safer or more accessible. The Multigenerational Home Renovation Tax Credit (MHRTC) is for creating a self-contained secondary unit so that person can live with family. The CRA decides both.",
+  "HATC: claim up to $20,000 a year in eligible expenses, as a non-refundable credit. MHRTC: refundable, 14.5% of up to $50,000 in qualifying costs (maximum $7,250), once per qualifying person in their lifetime. From the 2026 tax year, the same expense can no longer be claimed as both a home accessibility expense and a medical expense.",
+  "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-31285-home-accessibility-expenses.html","canada.ca"),
+ ("Toronto property tax increase cancellation and deferral","housing","regional","City of Toronto only",
+  "For Toronto homeowners who own and occupy their principal residence and are low-income seniors (65+, or 60–64 receiving GIS or the Allowance; the deferral and rebates also include people 50+ receiving a registered pension) or people receiving disability benefits. The City decides. Other municipalities run their own programs, or none — there is no single Ontario-wide deferral.",
+  "Combined household income must not exceed $62,000, and you must reapply every year. Cancellation removes the year's tax increase; deferral postpones it. The City is not accepting 2026 applications — it will begin accepting applications for these programs in spring 2027.",
+  "https://www.toronto.ca/services-payments/property-taxes-utilities/property-tax/property-tax-water-solid-waste-relief-and-rebate-programs/property-tax-and-utility-relief-program/","toronto.ca"),
+]
+NAV_CAT_LABEL=dict(NAV_CATS)
+nav_rows="".join(f'''<div class="row" data-ncat="{c}" data-nreg="{rg}"{find_attr(nm,who,facts)}>
+ <span class="grow"><b class="t">{nm}</b><p>{who}</p>
+ <p style="margin-top:6px">{facts}</p>
+ <p style="margin-top:7px"><span class="tag">{NAV_CAT_LABEL[c]}</span> <span class="tag teal">{rlab}</span> <span class="tag teal">Checked 2026-12-21 · {src}</span></p></span>
+ <span style="flex:none"><a class="btn grey" href="{url}" rel="noopener">Official page</a></span></div>''' for nm,c,rg,rlab,who,facts,url,src in NAV_PROGRAMS)
+def _chips(bar_id, items):
+    return f'<div class="filterbar" id="{bar_id}" role="group" aria-label="Filter the navigator">' + "".join(
+      f'<button type="button" class="fchip {"on" if i==0 else ""}" data-nv="{v}" aria-pressed="{"true" if i==0 else "false"}">{t}</button>' for i,(t,v) in enumerate(items)) + "</div>"
+write("navigator.html", page("Funding & service navigator","navigator", f'''
+<section class="surface sheet">
+ {shead("Funding &amp; service navigator","Ontario and federal programs for staying at home, getting care, adapting a home and making the money reach. Each one is checked against its official source on 2026-12-21, with the official link on the entry. <b>This is general information, not an eligibility decision:</b> every program decides for itself, and nothing here promises that you qualify. This site is a community project — it is not a government service and is not affiliated with any program listed.")}
+ <div class="pad" style="padding:0 22px 16px">{crisis_block(compact=True)}</div>
+ <div class="pad" style="padding:0 22px 4px">
+  <div style="display:flex;gap:10px;align-items:center;background:#f0efec;border-radius:99px;padding:4px 8px 4px 18px">{ic("search")}
+  <input id="nq" type="search" aria-label="Search the navigator" placeholder="Search programs — try “respite”, “wheelchair”, “dental”, “Toronto”…" style="border:0;background:transparent;padding:11px 4px;color:var(--ink)"></div>
+  <p class="sectlabel" style="padding-left:0">By need</p>
+  {_chips("ncatbar",[("All needs","all")]+[(lbl,v) for v,lbl in NAV_CATS])}
+  <p class="sectlabel" style="padding-left:0">By region</p>
+  {_chips("nregbar",[("All of Ontario","all"),("Province-wide","province"),("Varies locally","varies"),("Specific regions only","regional")])}
+  <p id="ncount" class="note" style="border:0;background:#fff;padding-left:0" role="status"></p>
+ </div>
+ {nav_rows}
+ <div class="empty" id="nores" style="display:none"><span class="nic vio">{ic("search")}</span><h3>Nothing matches that combination</h3><p>Try clearing the search, or widening the region filter. If a program should be here and is not, it may not have passed verification — we would rather leave a gap than guess.</p></div>
+ <p class="sectlabel">A program that has ended</p>
+ <div class="row" data-ncat="housing" data-nreg="province"{find_attr("Ontario Seniors Home Safety Tax Credit ended 2021 2022 home safety renovation")}><span class="grow"><b class="t">Ontario Seniors' Home Safety Tax Credit — ended</b>
+ <p>People still search for this one, so it is named here plainly: Ontario's own seniors' finances page lists it for the <b>2021 and 2022 tax years only</b>. Expenses from 2023 on do not qualify under it. The federal Home Accessibility Tax Credit (above) covers some of the same ground today.</p>
+ <p style="margin-top:5px"><span class="tag ex">Ended · do not plan around it</span> <span class="tag teal">Checked 2026-12-21 · ontario.ca</span></p></span>
+ <span style="flex:none"><a class="btn grey" href="https://www.ontario.ca/page/seniors-finances" rel="noopener">Official page</a></span></div>
+ <p class="note"><b>How this page is kept honest:</b> every entry was checked against its official source on 2026-12-21. The set is reviewed at least every six months, and whenever a program announces a change. Amounts are the official figures for the period stated on the entry. If an official page ever disagrees with this page, the official page is right. Review dates and sources for every entry are kept in the site's source register.</p>
+</section>
+<script>
+(function(){{
+ var rows=[].slice.call(document.querySelectorAll('[data-ncat]'));
+ var cat='all', reg='all', q='';
+ function apply(){{ var n=0; rows.forEach(function(r){{ var ok=(cat==='all'||r.dataset.ncat===cat)&&(reg==='all'||r.dataset.nreg===reg)&&(!q||(r.dataset.find||'').toLowerCase().indexOf(q)>-1); r.style.display=ok?'':'none'; if(ok)n++; }});
+  var nr=document.getElementById('nores'); if(nr)nr.style.display=n?'none':'';
+  var cnt=document.getElementById('ncount'); if(cnt)cnt.textContent=n+' of '+rows.length+' programs shown'; }}
+ function wire(id,set){{ var bar=document.getElementById(id); if(!bar)return;
+  bar.querySelectorAll('button').forEach(function(b){{ b.addEventListener('click',function(){{ bar.querySelectorAll('button').forEach(function(x){{x.classList.remove('on');x.setAttribute('aria-pressed','false');}}); b.classList.add('on'); b.setAttribute('aria-pressed','true'); set(b.dataset.nv); apply(); }}); }}); }}
+ wire('ncatbar',function(v){{cat=v;}}); wire('nregbar',function(v){{reg=v;}});
+ var inp=document.getElementById('nq'); if(inp)inp.addEventListener('input',function(){{ q=inp.value.toLowerCase().trim(); apply(); }});
+ apply();
+}})();
+</script>''', door="public"))
+
+write("aging.html", page("Aging in Place & Seniors","aging", f'''
+<section class="surface ghead"><div class="cover" style="height:150px">{fam_scene("Local seniors","home",1200,400,steps=("Stay home longer","Help in the home","Breaks for caregivers","Money, plainly"))}<span class="covtag">Photograph via Pexels · illustrative — not a member home</span></div>
+ <div class="body" style="padding-bottom:16px"><p class="gmeta">{ic("home","sm")} <b>New entry point</b> · Public · Free · No account needed for the guides and navigator</p>
+ <h1>Aging in place, seniors &amp; caregivers</h1>
+ <p class="desc" style="margin-top:7px">For Ontarians who want to stay in their own home as they age, and for the family members and friends who help them do it. Plain-language guidance, a funding and service navigator checked against official sources, and — behind the family door — peer support from people doing the same work. This is a community project, not a government service, and it is not affiliated with any program it links to.</p>
+ <div class="gacts" style="margin-top:14px"><a class="btn" href="navigator.html">Open the funding &amp; service navigator</a><a class="btn grey" href="guide-aging-home.html">Start with the guides</a></div>
+ </div></section>
+<section class="surface sheet" style="margin-top:14px">
+ <p class="sectlabel">Why this door exists — the numbers, with their sources</p>
+ <div class="row"><span class="grow"><b class="t">3.1 million Ontarians are 65 or older in 2025 — 4.6 million by 2051</b>
+ <p>Ontario's own projections put seniors at 18.9% of the population in 2025, rising to 22.7% by 2051. Source: Ontario Ministry of Finance, <i>Ontario Population Projections, 2025–2051</i> (published summer 2026) — checked 2026-12-21.</p></span></div>
+ <div class="row"><span class="grow"><b class="t">The 75+ group grows 84.3% between 2025 and 2044</b>
+ <p>From 1.37 million to 2.52 million — the ages where help at home is most often needed are the fastest-growing. Source: Canadian Institute for Health Information (CIHI), <i>Health System Context Series — Long-Term Care — Ontario</i> (November 2025) — checked 2026-12-21.</p></span></div>
+ <div class="row"><span class="grow"><b class="t">More than 50,000 people are waiting for long-term care in Ontario</b>
+ <p>Which is why staying home well, for longer, matters to so many families. Source: Ontario Long Term Care Association, citing the Ontario Ministry of Long-Term Care Client Profile Database (March 2026) — checked 2026-12-21.</p></span></div>
+ <p class="note">Every figure on this page is published with its source and the date we checked it. A figure we could not confirm at its primary source is not published — that rule has no exceptions for good stories.</p>
+</section>
+<section class="surface sheet" style="margin-top:14px">
+ <p class="sectlabel">Start where you are</p>
+ <a class="row" href="guide-aging-home.html">{fthumb("Aging","home")}<span class="grow"><b class="t">I'm a senior, planning to stay home</b><p>The doors in order: assessment, help in the home, equipment, changes to the house, staying connected.</p></span><span class="chev">{ic("chev")}</span></a>
+ <a class="row" href="guide-respite-seniors.html">{fthumb("Caregivers","binder")}<span class="grow"><b class="t">I care for a parent, spouse or friend</b><p>Respite and adult day programs, the Caregiver Helpline, peer support — and the tax credit that recognises the caring.</p></span><span class="chev">{ic("chev")}</span></a>
+ <a class="row" href="navigator.html">{fthumb("Navigator","door")}<span class="grow"><b class="t">I need to know what help and money exist</b><p>The funding &amp; service navigator: Ontario and federal programs, plain-language eligibility, official links, region filters.</p></span><span class="chev">{ic("chev")}</span></a>
+ <a class="row" href="directory.html">{fthumb("Local","door")}<span class="grow"><b class="t">I'm looking for services near me</b><p>The local resources directory — now including senior home support, accessible housing, home modifications and assistive technology. Listings appear only after verification; none exists yet.</p></span><span class="chev">{ic("chev")}</span></a>
+ <a class="row" href="operator-join.html">{fthumb("Operators","desk")}<span class="grow"><b class="t">I run senior or home-care services</b><p>Operators use the operator door — screened, private, and never able to see the family door. Senior-services operators are welcome in the same room as the roadmap grows.</p></span><span class="chev">{ic("chev")}</span></a>
+</section>
+<section class="surface sheet" style="margin-top:14px">
+ <p class="sectlabel">Two guides for this door · free · checked 2026-12-21</p>
+ {aging_guide_rows()}
+</section>
+<section class="surface sheet" style="margin-top:14px">
+ <p class="sectlabel">The community part — honestly</p>
+ <div class="pad" style="padding:2px 22px 18px">
+ <p style="font-size:14.5px;color:#2a2a27">Today, seniors and their caregivers join through the <a href="family-join.html" style="color:var(--vio-d);font-weight:750">family door</a>. Caregiver support and peer help already live there. The guides and navigator above stay public and free whether you join or not. A dedicated seniors and caregivers room — with its own moderation, reporting and anti-scam protections — is Phase 2 of this community's roadmap. It opens only after the need is validated, and nothing about it is promised or sold in advance.</p>
+ <p style="font-size:14.5px;color:#2a2a27;margin-top:10px">For organisations: the Ontario <b>Seniors Community Grant Program</b> funds local projects for older adults (grants of $1,000–$25,000 to not-for-profit groups, municipalities and Indigenous governing bodies). Its 2027–28 applications closed on December 17, 2026 — details on the <a href="https://www.ontario.ca/page/seniors-community-grant-program" rel="noopener" style="color:var(--vio-d);font-weight:750">official page</a>. It is a grant for organisations, not a benefit an individual can claim.</p>
+ </div>
+ <div class="pad" style="padding:0 22px 18px">{crisis_block(compact=True)}</div>
 </section>''', door="public"))
 
 # ---- public entry: the door choice ----
@@ -1407,6 +1653,18 @@ def door_panel(kind):
   <li>{ic("check")}<span>Nothing sold to families, no home promoted, no vacancy board</span></li>
   <li>{ic("check")}<span>Not for selling, recruiting, researching, or representing an operator</span></li></ul>
   <div class="gacts"><a class="btn" href="families.html">Look inside the family door</a><a class="btn grey" href="family-join.html">How joining works</a></div>
+ </div></section>'''
+    if kind=="seniors":
+        return f'''<section class="surface ghead doorpanel">
+ <div class="cover" style="height:132px">{fam_scene("Seniors at home","home",1200,380,steps=("Stay home longer","Help in the home","Breaks for caregivers"))}<span class="covtag">Photograph via Pexels · illustrative</span></div>
+ <div class="body" style="padding-bottom:18px">
+  <p class="gmeta">{ic("home","sm")} <b>Public entry point</b> · Free · New — from the 2027 roadmap</p>
+  <h2 class="doortitle">I'm aging in place — or caring for a senior</h2>
+  <p class="desc">For Ontarians staying in their own home as they age, and the family and friends who help them. Plain-language guides on getting help at home, equipment and home changes, respite, and the money programs underneath — plus a funding &amp; service navigator checked against official sources. Caregivers join through the family door today; a dedicated seniors room is Phase 2, after validation.</p>
+  <ul class="ticklist"><li>{ic("check")}<span>Guides and navigator are public and free — no account needed</span></li>
+  <li>{ic("check")}<span>Every program links to its official source, with the date it was checked</span></li>
+  <li>{ic("check")}<span>Not a government service, and no program here promises eligibility</span></li></ul>
+  <div class="gacts"><a class="btn" href="aging.html">Open the seniors &amp; caregivers entry</a><a class="btn grey" href="navigator.html">Funding &amp; service navigator</a></div>
  </div></section>'''
     return f'''<section class="surface ghead doorpanel">
  <div class="cover" style="height:132px">{scene("desk",1200,380)}<span class="covtag">Photograph via Pexels · illustrative</span></div>
@@ -1440,16 +1698,18 @@ def fam_reel_rail(href="family-watch.html"):
 
 write("index.html", page("Ontario families and small group-home operators, one community","feed", f'''
 <section class="hero">
- <p class="eyebrow">Ontario · Adult developmental services</p>
+ <p class="eyebrow">Ontario · Adult developmental services · Aging in place</p>
  <h1 class="display">A community for Ontario families and small group-home operators</h1>
  <p class="stand">Small homes, shared know-how — and a real home for the families who love the people in them. Guidance is public and free. The community is private, and its doors are permission walls, not labels — one private door per person. Everything member-written is reviewed before it appears; only host announcements and occasional screened events are shared.</p>
  <div class="tagrow"><span class="tag">Free</span><span class="tag">In formation — no members yet</span><span class="tag">Never an emergency line</span></div>
  <div class="btnrow"><a class="btn" href="family-join.html">I&rsquo;m a family member — join the family door</a><a class="btn grey" href="operator-join.html">I run a home — request a seat</a></div>
+ <p style="margin-top:12px;font-size:14.5px"><a href="aging.html" style="color:var(--vio-d);font-weight:750">Aging in place, or caring for a senior?</a> <span style="color:#3d3d38">Start at the new seniors &amp; caregivers entry.</span></p>
 </section>
 <div class="herophoto">{houses_svg()}<span class="covtag">Photograph: Irina Yankovaya via Pexels · illustrative — not a member home</span></div>
 <div class="feed">
  {door_panel("family")}
  {door_panel("operator")}
+ {door_panel("seniors")}
  <article class="surface post">
   <div class="pinbar">{ic("pin","sm")} Pinned by the host</div>
   {phead("H","dark","Host","Public · preview wording",'<span class="tag vio">Host</span><span class="tag">Disclosed interest</span>')}
@@ -1470,8 +1730,9 @@ write("index.html", page("Ontario families and small group-home operators, one c
 write("join.html", page("Join — choose a door","join", f'''
 <section class="surface sheet">{shead("Which door is yours?","Two plain doors, and one private door per person. If you are both — an operator who is also a caregiver — you choose one door in writing. Switching means losing the other door first, with host review. Posts are reviewed before they appear, and this is never an emergency or reporting channel.","Joining · step 1")}
  <div class="pad" style="padding:0 22px 18px">{crisis_block(compact=True)}</div></section>
-<div class="feed">{door_panel("family")}{door_panel("operator")}
+<div class="feed">{door_panel("family")}{door_panel("operator")}{door_panel("seniors")}
 <section class="surface sheet"><p class="sectlabel">What happens next, either door</p>
+ {listrows(["<b>Seniors and their caregivers</b> join through the family door — caregiver support already lives there. The <a href=\"aging.html\">seniors &amp; caregivers entry</a> and the <a href=\"navigator.html\">funding navigator</a> are public and need no application at all."])}
  {listrows(["A short application on this website. Collecting less is the safety feature — families are never asked for a loved one's name, diagnosis, address or story.",
   "A human conflict check: right door, no selling or researching, no access already held at the other door.",
   "An individual email invite carrying only your door's access. No public or shareable invite links, ever.",
@@ -1867,7 +2128,11 @@ fam_find += [("Announcements","Shared, host-led. House rules and what changed.",
  ("Help & crisis routes","9-1-1, 9-8-8, 8-1-1, 2-1-1, complaints and the Ombudsman.","Help","help.html","Help","binder"),
  ("Services","Free guidance. Nothing sold to families; future navigation only if lawful and verified.","Services","family-services.html","Services","desk"),
  ("Join the family door","Light screening. Collecting less is the safety feature.","Join","family-join.html","Join","door"),
- ("After you apply — the whole path","Steps 2 and 3, what the invite carries, and your first week inside.","Join","family-welcome.html","Join","door")]
+ ("After you apply — the whole path","Steps 2 and 3, what the invite carries, and your first week inside.","Join","family-welcome.html","Join","door"),
+ ("Aging in Place & Seniors","The public entry point for seniors and their caregivers — guides, navigator, local resources.","Aging in place","aging.html","Seniors","home"),
+ ("Aging in place at home: the doors, in order","Ontario Health atHome, community supports, equipment, home changes, money.","Guide · Aging in place","guide-aging-home.html","Aging","home"),
+ ("Respite and breaks when you care for a senior","atHome respite, adult day programs, the Caregiver Helpline, the caregiver credit.","Guide · Caregivers","guide-respite-seniors.html","Caregivers","binder"),
+ ("Funding & service navigator","Ontario and federal programs, official links, checked 2026-12-21.","Navigator","navigator.html","Navigator","door")]
 fsrows="".join(f'''<a class="row" href="{h}"{find_attr(t,d,c)}>{fthumb(lab,k)}
  <span class="grow"><b class="t">{t}</b><p>{d}</p></span><span class="tag">{c}</span></a>''' for t,d,c,h,lab,k in fam_find)
 write("family-search.html", page("Discover","search", f'''
