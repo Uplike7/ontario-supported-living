@@ -1,7 +1,7 @@
 /* Ontario Supported Living — minimal preview service worker.
    Caches the public guides shell for offline reading. Public pages only:
    the script is registered solely on pages built with door="public". */
-const CACHE = "osl-public-v13";
+const CACHE = "osl-public-v14";
 const CORE = [
   "./",
   "index.html",

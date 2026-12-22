@@ -475,6 +475,24 @@ button.fchip:hover{background:#f1f1ee}button.fchip.on:hover{background:#3a3633}
  a{color:#000;text-decoration:underline}
  .cover img{max-height:180px;object-fit:cover}
 }
+/* ==== V14: print, made real for the pages families actually print —
+   the guides and the funding navigator. Paper is a first-class surface
+   for this audience: official links print as URLs (a printed navigator
+   entry is useless without the address), filter/search chrome goes,
+   rows never split across pages, sources stay attached to figures. ==== */
+@media print{
+ @page{margin:17mm 15mm}
+ body{font-size:11pt;line-height:1.5}
+ h1{font-size:20pt}.display{font-size:24pt}
+ .navtools,.nqwrap,.watchfeed,.reels,.vid,.wrow,.story,.btnrow{display:none !important}
+ .navlist .row,.ledger figure,.crisis,.row{break-inside:avoid}
+ .navlist a[href^="http"]::after,.prose a[href^="http"]::after{content:" (" attr(href) ")";font-size:8.5pt;color:#444;word-break:break-all}
+ .srcnote,.ledger .foot{color:#333}
+ .ledger{border-top:2px solid #000}
+ .photoband{display:none}
+ .crisis{border:1.5px solid #000;background:#fff !important}
+ .tag{border:1px solid #999;background:#fff;color:#000}
+}
 /* V9.1: larger hit area for the preview switcher links */
 .pswitch a{display:inline-block;padding:7px 5px}
 
@@ -522,3 +540,71 @@ button.fchip:hover{background:#f1f1ee}button.fchip.on:hover{background:#3a3633}
 .navlist .sectlabel{padding-left:4px;padding-right:4px}
 .navlist .note{background:transparent;padding-left:4px;padding-right:4px}
 .navlist .empty{border-top:0}
+
+/* ==== V14: kill the surviving template openings (anti-AI pass, round 3).
+   The two public hubs stop opening as cover cards: guidance becomes a
+   search-led library head, aging a numbers-led head whose ledger is the
+   opening. The two member doors stop sharing one ghead: families get a
+   slim ruled door bar (the warmth moves into the pinned post's photo),
+   operators get a desk head with a ruled status ledger and no cover.
+   Watch stops mimicking video: written explainers become reading rows,
+   and the feed rails become a caption-below shelf. Post-header pills
+   flatten to plain label text; guide rows trade their pill triple for
+   one plain meta line. Interior materials unchanged. ==== */
+.libhead{padding:14px 4px 6px;border-top:2px solid var(--ink)}
+.libhead .eyebrow{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent-t)}
+.libhead h1{font-family:Georgia,"Iowan Old Style",serif;font-size:34px;line-height:1.12;font-weight:700;letter-spacing:-.01em;margin-top:8px}
+.libhead .stand{font-size:15.5px;color:#3d3d38;max-width:64ch;margin-top:9px;line-height:1.6}
+.bigsearch{display:flex;gap:10px;align-items:center;background:var(--well);border:1px solid var(--line2);border-radius:12px;padding:7px 10px 7px 18px;margin-top:20px;box-shadow:var(--shadow-well)}
+.bigsearch input{flex:1;min-width:0}
+.numhead{padding:16px 4px 2px}
+.numhead h1{font-family:Georgia,"Iowan Old Style",serif;font-size:34px;line-height:1.12;font-weight:700;letter-spacing:-.01em;margin-top:6px}
+.numhead .desc{font-size:15px;color:#3d3d38;max-width:64ch;margin-top:9px;line-height:1.6}
+.numhead .gmeta{margin:0}
+.numhead .gacts{margin-top:16px}
+.photoband{position:relative;border-radius:var(--r-panel);overflow:hidden;margin-top:18px;height:210px}
+.photoband .ph{position:absolute;inset:0}
+.photoband .covtag{position:absolute;right:12px;bottom:12px;background:rgba(20,19,17,.78);color:#fff;font-size:11px;font-weight:600;padding:5px 10px;border-radius:7px}
+.doorbar{border-top:2px solid var(--ink);padding:16px 4px 0}
+.doorbar h1{font-size:25px;font-weight:700}
+.doorbar .desc{font-size:14.5px;color:#3d3d38;max-width:62ch}
+.doorbar .metaline{margin-top:14px}
+.doorbar .gacts{margin:14px 0 2px}
+.deskhead .body{padding:18px 20px 0}
+.deskhead .tabs{flex-wrap:wrap;height:auto}
+.deskrow{display:flex;gap:24px;align-items:flex-start}
+.deskrow .grow{flex:1;min-width:0}
+.dstatus{flex:none;width:216px;border-left:1px solid var(--line);padding-left:18px;display:grid;gap:11px;align-content:start;margin:2px 0 0}
+.dstatus div{margin:0}
+.dstatus dt{font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--faint);font-weight:700}
+.dstatus dd{margin:2px 0 0;font-weight:650;font-size:14px;line-height:1.4}
+.rowmeta{display:flex;gap:5px 16px;flex-wrap:wrap;align-items:baseline;margin-top:5px;font-size:12.5px;color:var(--ink2)}
+.rowmeta .cat{font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink2);font-size:11px}
+.phead .tag,.bub .tag{background:transparent;border:0;padding:0;border-radius:0;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--faint)}
+.watchfeed{display:grid;gap:12px;justify-items:stretch}
+.wrow{display:flex;background:var(--surface);border-radius:var(--r-panel);overflow:hidden;box-shadow:var(--shadow-lift);text-align:left}
+.wrow .wth{flex:none;width:232px;position:relative;display:block}
+.wrow .wth .ph{position:absolute;inset:0}
+.wrow .wth .typocover{position:absolute;inset:0;height:100%;padding:18px 20px}
+.wrow .wbd{padding:15px 18px 16px;min-width:0}
+.wrow .wkick{font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--faint);font-weight:700}
+.wrow h3{font-size:16.5px;margin-top:5px}
+.wrow .wbd p{font-size:13.5px;color:var(--ink2);margin-top:5px;line-height:1.55}
+.reels{gap:12px}
+.reel{width:248px;background:var(--surface);box-shadow:var(--shadow-lift)}
+.reel .rimg{display:block;position:relative;aspect-ratio:8/5}
+.reel .rimg .ph{position:absolute;inset:0}
+.reel .rimg .typocover{position:absolute;inset:0;height:100%;padding:16px 18px}
+.reel .rcap{position:static;background:none;color:var(--ink);padding:11px 13px 13px;display:block}
+.reel .rcap b{color:var(--ink);font-size:14px}
+.reel .rcap small{color:var(--ink2);font-size:12px;white-space:normal}
+@media(max-width:760px){
+ .libhead h1,.numhead h1{font-size:27px}
+ .photoband{height:150px}
+ .deskrow{flex-direction:column;gap:14px}
+ .dstatus{width:auto;border-left:0;border-top:1px solid var(--line);padding:12px 0 0;grid-template-columns:1fr 1fr 1fr;width:100%}
+ .dstatus dd{font-size:13px}
+ .wrow{flex-direction:column}
+ .wrow .wth{width:100%;height:158px}
+ .reel{width:218px}
+}

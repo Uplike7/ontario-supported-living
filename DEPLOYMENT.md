@@ -175,3 +175,55 @@ deploy only, via the vault-token wrangler wrapper with explicit
 page titles + "Preview · V13" strip + noindex header. Launch build rebuilt
 to parity locally, NOT deployed. Full report:
 ~/workspace/goals/managed-care-documentation-service-for-group-homes/files/community-v13-build-2026-12-21/REPORT.md
+
+# Preview deployment — V14, 2026-12-22 (launch development)
+
+V14 kills the surviving V13 tells and builds the launch machinery.
+Design: guidance hub opens as a search-led library head (no cover card);
+aging hub opens with its sourced statistics ledger (numbers first,
+standfirst and CTAs after); the operator door opens as a desk head with a
+ruled status ledger (Cost / Opens / Members) and no cover; the family door
+opens bare and ruled, its cover photo moved into the pinned host post;
+operator work rooms lose their cover band. "Watch" is renamed "Lessons"
+everywhere (filenames unchanged) — the pages are written explainers and
+now say so; watch rows are landscape reading rows with per-item
+standfirsts; decorative pill triples became plain ruled meta lines.
+Independent panel: doors GONE; hubs and Watch NOTICEABLE (shared hub
+skeleton, Watch survivors) — post-panel fixes applied (aging numbers now
+lead, family-watch boilerplate replaced, tab-bar wrap defect fixed) and
+verified in the final screenshots; panel verdicts stand as written in the
+report folder.
+
+Launch build (local only, NOT deployed): sitemap.xml (38 URLs) and
+robots.txt are now GENERATED from the SEO table and the built file set;
+admin.html is deleted from launch-site/ at finalisation; public pages
+carry canonical + OG + Twitter meta and Organization/WebSite JSON-LD
+(no FAQ JSON-LD — no page has a genuine FAQ section; none fabricated);
+in-system 404.html (keeps noindex in launch dress); print stylesheet
+verified on guides + navigator; form endpoint implemented in
+launch-assets/_worker.js (POST /api/apply only, inert 503 without
+BREVO_API_KEY / NOTIFY_EMAIL / FROM_EMAIL, Brevo contact + notification
+when configured; preview behaviour untouched). LAUNCH-FLIP.md in the repo
+root is the mechanical go-live sequence. Independent launch audit:
+9/10 SHIP-WITH-FIXES; its two doc-wording minors and one worker hardening
+were fixed in this build.
+
+Name & domain research pack (research only — nothing bought, registered
+or filed): ontariosupportedliving.ca and .com both unregistered at live
+RDAP check 2026-12-22; direct CIPO / Corporations Canada / Ontario
+Business Names searches NOT PERFORMED (JavaScript-only forms; indexed-web
+search found no exact-name record); NUANS not bought. Labelled research,
+not a legal clearance. Full pack in the report folder.
+
+QA: full Playwright regression — ALL CLEAN (87 pages × 1280/390, one H1,
+noindex, "Preview · V14" strip, 0 overflow, 0 JS errors; leak baselines
+exact; form empty-submit error visible; 0 broken internal links).
+Performance vs V9 baselines: no page regressed (methods in the report).
+Service worker cache: osl-public-v14. Preview deployed only, via the
+vault-token wrangler wrapper with explicit --branch main, project
+`ontario-supported-living-preview`; verified live by page titles +
+"Preview · V14" strip + noindex header (deployments 11e8da7b, 7d696884,
+95313195). Launch build rebuilt to parity locally, NOT deployed.
+Better Design hosted calls this build: 7 (cumulative December ≤85 of
+300). Full report:
+~/workspace/goals/managed-care-documentation-service-for-group-homes/files/community-v14-build-2026-12-22/REPORT.md

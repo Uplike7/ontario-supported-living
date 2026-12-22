@@ -15,10 +15,13 @@ SITE.mkdir(parents=True, exist_ok=True)
 LAUNCH = "--launch" in sys.argv
 OUT = BASE/"launch-site" if LAUNCH else SITE
 OUT.mkdir(parents=True, exist_ok=True)
-# FORM WIRING (launch build only): set this ONE constant to the Brevo form endpoint URL
-# when wiring applications (LAUNCH-SWITCH.md Step 3). Empty = forms show the honest
-# "applications open at launch" state and save on-device; a submission is never silently lost.
-FORM_ENDPOINT = ""
+# FORM WIRING (launch build only): forms POST to this same-origin route, served by
+# the launch build's _worker.js (launch-assets/_worker.js, copied into launch-site/
+# at launch finalisation). The worker is INERT without its Brevo secrets: it answers
+# 503 and the form keeps its honest on-device save + "not received yet" message, so
+# a submission is never silently lost. Wiring = setting the worker's secrets at
+# launch (LAUNCH-FLIP.md), not editing this constant. Preview builds never inject it.
+FORM_ENDPOINT = "/api/apply"
 # PLACEHOLDER canonical base — swap to the real custom domain at launch, in this one place.
 CANON_BASE = "https://ontario-supported-living-preview.pages.dev"
 CONF_H = "Saved on this device — applications open at launch" if LAUNCH else "Saved on this device — preview only"
@@ -176,7 +179,7 @@ ARTICLES=[
 ]
 NAME="Ontario Supported Living"
 
-NAV=[("operators.html","Feed","home","vio","feed"),("watch.html","Watch","video","coral","watch"),
+NAV=[("operators.html","Feed","home","vio","feed"),("watch.html","Lessons","book","coral","watch"),
  ("spaces.html","Spaces","users","teal","spaces"),("education.html","Learn","book","pink","learn"),
  ("events.html","Events &amp; live","cal","amber","events"),("resources.html","Files &amp; tools","folder","blue","files"),
  ("members.html","Membership","users","vio","members"),("services.html","Services","brief","dark","services"),
@@ -259,7 +262,7 @@ def aging_guide_rows(cat_attr=False):
     for n,(h,src,t,d,cat,k,steps) in enumerate(AGING_GUIDES,1):
         a=find_attr(t,d,cat) if cat_attr else ""
         r+=f'''<a class="row"{a} href="{h}">{fthumb(cat,k)}<span class="grow"><b class="t">{n}. {t}</b><p>{d}</p>
-        <p style="margin-top:5px"><span class="tag">{cat}</span> <span class="tag teal">Free · public</span> <span class="tag teal">Checked 2026-12-21 · official sources</span></p></span>
+        <p class="rowmeta"><span class="cat">{cat}</span><span>Free · public</span><span class="srcnote">Checked 2026-12-21 · official sources</span></p></span>
         <span class="chev">{ic("chev")}</span></a>'''
     return r
 FAM_SPACES=[
@@ -270,7 +273,7 @@ FAM_SPACES=[
  ("family-support.html","Caregiver Support","binder","Caregivers","Peer support for the strain of caring and waiting. Not counselling, not crisis care."),
  ("family-stories.html","Stories","table","Stories","Opt-in stories, edited with the author first. Non-identifying, or it does not run."),
  ("family-events.html","Events &amp; Live Q&amp;A","table","Live Q&A","Family-only sessions with questions submitted and screened beforehand."),
- ("family-watch.html","Watch","phone","Watch","Written explainers for families — read them now. No video is claimed."),
+ ("family-watch.html","Lessons","phone","Lessons","Written explainers for families — read them now. No video is claimed."),
 ]
 CRISIS_ROWS=[("Immediate danger","Call 9-1-1."),
  ("Thinking about suicide, or worried about someone","Call or text 9-8-8 — Canada's Suicide Crisis Helpline, 24/7, bilingual."),
@@ -289,7 +292,7 @@ DOOR_NAV={
   ("checklists.html","Checklists &amp; glossary","file","blue","checklists"),("directory.html","Local resources","pinloc","teal","directory"),
   ("jobs.html","Support worker jobs","brief","amber","jobs"),("housing-finder.html","Housing &amp; respite finder","pinloc","teal","finder"),
  ("help.html","Help &amp; crisis routes","shield","coral","help"),("join.html","Join — choose a door","plus","vio","join")],
- "family":[("families.html","Feed","home","vio","feed"),("family-watch.html","Watch","video","coral","watch"),
+ "family":[("families.html","Feed","home","vio","feed"),("family-watch.html","Lessons","book","coral","watch"),
   ("family-spaces.html","Spaces","users","teal","spaces"),("guidance.html","Guidance","book","pink","guidance"),
   ("family-events.html","Events &amp; live Q&amp;A","cal","amber","events"),("directory.html","Local resources","pinloc","blue","directory"),
   ("family-services.html","Services","brief","dark","services"),("caregiver-community.html","Caregiver community","users","pink","caregiver"),
@@ -375,8 +378,8 @@ def rail(door="operator", crisis=True):
     </aside>'''
 
 TOPNAV={"public":[("index.html","Home","home","feed"),("guidance.html","Guidance","book","guidance"),("directory.html","Local resources","pinloc","directory"),("help.html","Help","shield","help"),("join.html","Join","plus","join")],
- "family":[("families.html","Feed","home","feed"),("family-watch.html","Watch","video","watch"),("family-spaces.html","Spaces","users","spaces"),("family-events.html","Events","cal","events"),("family-search.html","Discover","compass","search")],
- "operator":[("operators.html","Feed","home","feed"),("watch.html","Watch","video","watch"),("spaces.html","Spaces","users","spaces"),("events.html","Events","cal","events"),("search.html","Discover","compass","search")]}
+ "family":[("families.html","Feed","home","feed"),("family-watch.html","Lessons","book","watch"),("family-spaces.html","Spaces","users","spaces"),("family-events.html","Events","cal","events"),("family-search.html","Discover","compass","search")],
+ "operator":[("operators.html","Feed","home","feed"),("watch.html","Lessons","book","watch"),("spaces.html","Spaces","users","spaces"),("events.html","Events","cal","events"),("search.html","Discover","compass","search")]}
 MENUS={
  "public":[("guidance.html","Family guidance","book","pink","guidance","Seven free guides, official sources"),
   ("aging.html","Aging in place &amp; seniors","home","teal","aging","Staying home, respite, senior caregivers"),
@@ -419,7 +422,7 @@ def page(title, active, main, with_rail=True, door="operator", rail_crisis=True,
     sb,search_href,search_txt,bell_href,cta_href,cta_txt = DOOR_META[door]
     topnav="".join(f'<a class="{"on" if k==active else ""}" href="{h}" aria-label="{t}">{ic(i)}</a>' for h,t,i,k in TOPNAV[door])
     if door=="family":
-        bn_items=[("families.html","Feed","home","feed"),("family-watch.html","Watch","video","watch")]
+        bn_items=[("families.html","Feed","home","feed"),("family-watch.html","Lessons","book","watch")]
         bn_center=f'<a class="create" href="family-ask.html" aria-label="Ask for guidance"><i>{ic("plus")}</i>Ask</a>'
         bn_4=f'<a class="{"on" if active=="spaces" else ""}" href="family-spaces.html">{ic("users")}Spaces</a>'
         prof="family-profile.html"
@@ -429,7 +432,7 @@ def page(title, active, main, with_rail=True, door="operator", rail_crisis=True,
         bn_4=f'<a class="{"on" if active=="directory" else ""}" href="directory.html">{ic("pinloc")}Local</a>'
         prof="join.html"
     else:
-        bn_items=[("operators.html","Feed","home","feed"),("watch.html","Watch","video","watch")]
+        bn_items=[("operators.html","Feed","home","feed"),("watch.html","Lessons","book","watch")]
         bn_center=f'<a class="create" href="operator-join.html" aria-label="Request a seat"><i>{ic("plus")}</i>Join</a>'
         bn_4=f'<a class="{"on" if active=="spaces" else ""}" href="spaces.html">{ic("users")}Spaces</a>'
         prof="profile.html"
@@ -456,7 +459,7 @@ def page(title, active, main, with_rail=True, door="operator", rail_crisis=True,
 <title>{title} — {NAME} (preview)</title><meta name="description" content="{desc}">
 <meta name="robots" content="noindex"><meta name="theme-color" content="#1b1b19"><link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="style.css"></head><body>
 <a class="skip" href="#main">Skip to main content</a>
-<div class="pstrip"><b>Preview · V13</b> &nbsp;Not launched · name not cleared · nothing posted or bought yet<span class="psx"> · examples are labelled</span><br><span class="pswitch">Preview switcher: {sw}</span></div>
+<div class="pstrip"><b>Preview · V14</b> &nbsp;Not launched · name not cleared · nothing posted or bought yet<span class="psx"> · examples are labelled</span><br><span class="pswitch">Preview switcher: {sw}</span></div>
 <header class="top"><div class="topin">
  <a class="logo" href="index.html"><span class="mark"><i>{ic("home")}</i></span>
  <span><span class="nm">{NAME}</span><br><span class="sb">{sb}</span></span></a>
@@ -612,6 +615,15 @@ def _ld(name, title, desc, url):
     return _json.dumps(d, ensure_ascii=False)
 
 def launch_transform(name, content):
+    if name == "404.html":
+        # The error page ships in production dress but stays out of the index:
+        # strip the preview strip and footer wording, keep its noindex meta.
+        content = re.sub(r'<div class="pstrip">.*?</div>\s*', '', content, count=1, flags=re.S)
+        content = re.sub(r"<title>.*?</title>", "<title>Page not found — Ontario Supported Living</title>", content, count=1)
+        content = content.replace("Preview only — not launched. “Ontario Supported Living” is a preview name; clearance is outstanding. Nothing here collects real applications yet.",
+                                  "Ontario Supported Living — a free Ontario community for families and screened operators. Applications are reviewed by a human, in batches.")
+        content = content.replace('</body>', f'<script>window.OSL_FORM_ENDPOINT="{FORM_ENDPOINT}";</script></body>', 1)
+        return content
     if name in PUBLIC_PAGES:
         title, desc, ogt, _k = SEO[name]
         content = re.sub(r"<title>.*?</title>", "<title>"+title+"</title>", content, count=1)
@@ -619,11 +631,22 @@ def launch_transform(name, content):
         content = content.replace('<meta name="robots" content="noindex">', '', 1)
         content = re.sub(r'<div class="pstrip">.*?</div>\s*', '', content, count=1, flags=re.S)
         url = CANON_BASE + ("/" if name == "index.html" else "/" + name[:-5])
+        ogimg = CANON_BASE + "/img/hero-toronto-street.jpg"
         head = (f'<link rel="canonical" href="{url}">'
                 f'<meta property="og:title" content="{title}"><meta property="og:description" content="{desc}">'
-                f'<meta property="og:type" content="{ogt}"><meta property="og:url" content="{url}">')
+                f'<meta property="og:type" content="{ogt}"><meta property="og:url" content="{url}">'
+                f'<meta property="og:image" content="{ogimg}"><meta property="og:site_name" content="{NAME}">'
+                f'<meta property="og:locale" content="en_CA">'
+                f'<meta name="twitter:card" content="summary_large_image">'
+                f'<meta name="twitter:title" content="{title}"><meta name="twitter:description" content="{desc}">'
+                f'<meta name="twitter:image" content="{ogimg}">')
         ld = _ld(name, title, desc, url)
         if ld: head += f'<script type="application/ld+json">{ld}</script>'
+        if name == "index.html":
+            import json as _json2
+            ws = {"@context":"https://schema.org","@type":"WebSite","name":NAME,"url":CANON_BASE+"/",
+                  "inLanguage":"en-CA","publisher":{"@type":"Organization","name":NAME,"url":CANON_BASE+"/"}}
+            head += f'<script type="application/ld+json">{_json2.dumps(ws, ensure_ascii=False)}</script>'
         content = content.replace('</head>', head + '</head>', 1)
         content = content.replace("Preview only — not launched. “Ontario Supported Living” is a preview name; clearance is outstanding. Nothing here collects real applications yet.",
                                   "Ontario Supported Living — a free Ontario community for families and screened operators. Applications are reviewed by a human, in batches.")
@@ -638,7 +661,7 @@ def write(name, content):
 
 # ---------------- FEED ----------------
 stories_data=[("Start here","door","operator-start.html",1),("Month-end","desk","space-month-end.html",1),
- ("QAM & policy","binder","spaces.html#qam",1),("Watch","phone","watch.html",1),
+ ("QAM & policy","binder","spaces.html#qam",1),("Lessons","phone","watch.html",1),
  ("Live session","table","events.html",0),("Files","clock","resources.html",0),("Learn","binder","education.html",0)]
 stories="".join(f'''<a class="story" href="{h}"><span class="ring {"" if on else "plain"}"><span>{t[:1]}</span></span><small>{t}</small></a>''' for t,k,h,on in stories_data)
 
@@ -648,25 +671,31 @@ reels_data=[("Time one home, together","Written explainer · read it now","desk"
  ("The binder half the team works around","Written explainer · read it now","phone"),
  ("Findable beats dressed up","Written explainer · read it now","door")]
 def reel_rail():
-    r="".join(f'''<a class="reel" href="education.html">{scene(k,540,960)}
-     <span class="rplay">{ic("book","sm")} Read</span>
+    r="".join(f'''<a class="reel" href="education.html"><span class="rimg">{scene(k,480,300)}</span>
      <span class="rcap"><b>{t}</b><small>{s}</small></span></a>''' for t,s,k in reels_data)
-    return f'''<section><div class="secthead"><h2>Watch</h2><a href="watch.html">Open Watch</a></div>
+    return f'''<section><div class="secthead"><h2>Lessons</h2><a href="watch.html">Open lessons</a></div>
     <div class="reels">{r}</div>
     <p style="font-size:12.5px;color:var(--mut);padding:2px 2px 0">These topics are published as written explainers you can read now. No video has been filmed and none is claimed — the artwork is illustrative cover art only.</p></section>'''
 
 index_main=f'''
-<section class="surface ghead">
- <div class="cover">{houses_svg(img="operators")}<span class="covtag">Illustrative photograph — not a member home</span></div>
+<section class="surface deskhead">
  <div class="body">
-  <h1>Operators</h1>
-  <p class="gmeta">{ic("lock","sm")} <b>Private door</b> · Screened members only · Ontario · Adult developmental services · 1–15 homes · Families cannot see this</p>
-  <p class="desc">A free community for operators running supported group-living or intensive-support homes — peer help, short teaching, blank tools and a monthly live working session. Optional paid operator help is clearly labelled, client information never goes in here, and nothing is ever sold to families.</p>
-  <p class="gmeta" style="margin-top:10px"><span class="tag teal">Free</span><span class="tag vio">Opens at 25 verified founding people</span><span class="tag">No members yet</span></p>
+  <div class="deskrow">
+   <div class="grow">
+    <h1>Operators</h1>
+    <p class="gmeta">{ic("lock","sm")} <b>Private door</b> · Screened members only · Ontario · Adult developmental services · 1–15 homes · Families cannot see this</p>
+    <p class="desc">A free community for operators running supported group-living or intensive-support homes — peer help, short teaching, blank tools and a monthly live working session. Optional paid operator help is clearly labelled, client information never goes in here, and nothing is ever sold to families.</p>
+   </div>
+   <dl class="dstatus">
+    <div><dt>Cost</dt><dd>Free</dd></div>
+    <div><dt>Opens</dt><dd>At 25 verified founding people</dd></div>
+    <div><dt>Members</dt><dd>None yet</dd></div>
+   </dl>
+  </div>
   <div class="gacts"><a class="btn" href="operator-join.html">{ic("plus","sm")} Request a seat</a>
   <a class="btn grey" href="education.html">{ic("book","sm")} Start learning</a>
   <a class="btn grey" href="search.html" aria-label="Search the operator door">{ic("search","sm")}</a></div>
-  <nav class="tabs"><a class="on" href="operators.html">Feed</a><a href="watch.html">Watch</a><a href="spaces.html">Spaces</a><a href="education.html">Learn</a><a href="events.html">Events</a><a href="resources.html">Files</a><a href="members.html">Membership</a><a href="services.html">Services</a></nav>
+  <nav class="tabs"><a class="on" href="operators.html">Feed</a><a href="watch.html">Lessons</a><a href="spaces.html">Spaces</a><a href="education.html">Learn</a><a href="events.html">Events</a><a href="resources.html">Files</a><a href="members.html">Membership</a><a href="services.html">Services</a></nav>
  </div>
 </section>
 
@@ -841,8 +870,8 @@ def op_space(file, slug, title, kind, desc, rules, links, first_action):
     linkrows="".join(f'<a class="row" href="{h}">{gthumb(k)}<span class="grow"><b class="t">{t}</b><p>{d}</p></span><span class="chev">{ic("chev")}</span></a>' for h,t,d,k in links)
     rules_html="".join(f"<p>{r}</p>" for r in rules)
     write(file, page(title.replace("&amp;","&"),"spaces", f'''
-<section class="surface ghead"><div class="cover" style="height:150px">{scene(kind,1200,400)}<span class="covtag">Illustrative photograph</span></div>
- <div class="body"><p class="crumb"><a href="spaces.html">Spaces</a> › {title}</p>
+<section class="surface ghead">
+ <div class="body" style="padding-top:18px"><p class="crumb"><a href="spaces.html">Spaces</a> › {title}</p>
  <h1>{title}</h1>
  <p class="gmeta">{ic("lock","sm")} <b>Private space</b> · Operator door only · Post approval on</p>
  <p class="desc">{desc}</p>
@@ -912,13 +941,11 @@ vids=""
 for t,s,k,href in [("Time one home, together","Assembly, gaps, duplicates, chasing hours — the four numbers.","desk","article-month-end.html"),
  ("Whose rule is it, really?","Regulation, contract, policy or habit. Source the field first.","binder","article-qam-log.html"),
  ("Roles decided on a calm day","Short clocks are rehearsal problems, in general terms only.","clock","article-clocks.html")]:
-    vids+=f'''<article class="vid">{scene(k,720,1280)}
-     <div class="vtop"><span class="tag teal">Written explainer</span></div>
-     
-     <div class="vcap"><b>@host · Learn</b><p><b style="display:inline">{t}</b> — {s}</p>
-     <p style="margin-top:9px"><a class="btn" style="padding:8px 14px" href="{href}">Read the lesson</a></p></div></article>'''
-write("watch.html", page("Watch","watch", f'''
-<div class="secthead"><h1 class="watchtitle">Watch</h1><a href="education.html">All lessons</a></div>
+    vids+=f'''<article class="wrow"><a class="wth" href="{href}" aria-label="Read: {t}">{scene(k,640,360)}</a>
+     <div class="wbd"><h3>{t}</h3><p>{s}</p>
+     <p style="margin-top:10px"><a class="btn grey" style="padding:8px 14px" href="{href}">Read the lesson</a></p></div></article>'''
+write("watch.html", page("Lessons","watch", f'''
+<div class="secthead"><h1 class="watchtitle">Lessons</h1><a href="education.html">All lessons</a></div>
 <p style="font-size:13.5px;color:var(--mut);padding:0 2px 14px">Short teaching for the way operators actually read between shifts. <b>No video has been filmed, and none is claimed.</b> Each topic below is a finished written explainer — open it and read it now. Blank material and fictional examples only, ever.</p>
 <div class="watchfeed">{vids}</div>'''))
 
@@ -1226,7 +1253,7 @@ for s,t,k,d in SPACES: find_items.append((t,d,"Space",SPACE_PAGES[s],k))
 for h,t,d,c,r,k in ARTICLES: find_items.append((t,d,"Lesson · "+c,h,k))
 find_items += [("Month-End Without the Chase","45-minute live working session. Date set when the founding group confirms.","Event","event-month-end.html","table"),
  ("Files & blank tools","Chase list, clock map, expiry tracker, self-check, checklist.","Files","resources.html","binder"),
- ("Watch","Written explainers — read them now. No video is claimed.","Watch","watch.html","phone"),
+ ("Lessons","Written explainers — read them now. No video is claimed.","Lessons","watch.html","phone"),
  ("Documentation diagnostic","The one proposed paid step. Not sellable today; price to be confirmed.","Services","services.html","desk"),
  ("CareDocs pilot","Gated. CareDocs cannot hold client records today.","Services","services.html","door"),
  ("Request a seat","Screening: Ontario, 1–15 homes, operating now.","Join","operator-join.html","door"),
@@ -1356,7 +1383,7 @@ def guide_rows(cat_attr=False):
     for n,(h,src,t,d,cat,k,steps) in enumerate(GUIDES,1):
         a=find_attr(t,d,cat) if cat_attr else ""
         r+=f'''<a class="row"{a} href="{h}">{fthumb(cat,k)}<span class="grow"><b class="t">{n}. {t}</b><p>{d}</p>
-        <p style="margin-top:5px"><span class="tag">{cat}</span> <span class="tag teal">Free · public</span> <span class="tag teal">Checked 2026-12-20 · official sources</span></p></span>
+        <p class="rowmeta"><span class="cat">{cat}</span><span>Free · public</span><span class="srcnote">Checked 2026-12-20 · official sources</span></p></span>
         <span class="chev">{ic("chev")}</span></a>'''
     return r
 
@@ -1394,12 +1421,14 @@ write("checklists.html", page("Checklists & glossary","checklists", f'''
 <section class="surface sheet" style="margin-top:14px"><p class="sectlabel">The guides behind these lists</p>{guide_rows()}</section>''', door="public"))
 
 write("guidance.html", page("Family guidance","guidance", f'''
-<section class="surface ghead"><div class="cover" style="height:150px">{_img("winter-couple.jpg","An older couple walking together on a wet Toronto sidewalk",1200,400)}<span class="covtag">Illustrative photograph — not a member home</span></div>
- <div class="body" style="padding-bottom:16px"><h1>Family guidance</h1>
- <p class="desc" style="margin-top:7px">The go-to, in order, for people in Ontario supporting an adult loved one with a developmental disability. Official sources named, limits printed in the guide, nothing sold. General information only — programs decide eligibility, and amounts and rules change, so check the official page before acting.</p>
- <div style="display:flex;gap:10px;align-items:center;background:#f0efec;border-radius:99px;padding:4px 8px 4px 18px;margin-top:16px">{ic("search")}
+<section class="libhead">
+ <p class="eyebrow">Public · Free · No account needed</p>
+ <h1>Family guidance</h1>
+ <p class="stand">The go-to, in order, for people in Ontario supporting an adult loved one with a developmental disability. Official sources named, limits printed in the guide, nothing sold. General information only — programs decide eligibility, and amounts and rules change, so check the official page before acting.</p>
+ <div class="bigsearch">{ic("search")}
  <input id="q" type="search" aria-label="Search" placeholder="Search the guides — try “Passport”, “ODSP”, “complaints”…" style="border:0;background:transparent;padding:11px 4px;color:var(--ink)"></div>
- </div></section>
+ <p class="srcnote" style="margin-top:10px">Seven guides, in the order families need them — each names its official sources and the date they were checked.</p>
+</section>
 <section class="bare">
  <div class="secthead"><h2>Seven guides — read in order, or jump to the fire</h2></div>
  {guide_rows(cat_attr=True)}
@@ -1408,7 +1437,8 @@ write("guidance.html", page("Family guidance","guidance", f'''
  <div class="empty" id="nores" style="display:none"><span class="nic vio">{ic("search")}</span><h3>Nothing matches</h3><p>Try DSO, Passport, ODSP, home, rights, 18 or caregiver.</p></div>
  <p class="note"><b>Where this stops:</b> children's services, retirement, long-term care and other provinces run different rulebooks. Where a need is mainly health or home care, the guides route to Ontario Health atHome, Health811 or 211 instead of pretending DSO covers everything.</p>
 </section>
-<section class="surface sheet" style="margin-top:14px">
+<section class="surface sheet" style="margin-top:14px;overflow:hidden">
+ <div class="cover" style="height:132px">{_img("winter-couple.jpg","An older couple walking together on a wet Toronto sidewalk",1200,400)}<span class="covtag">Illustrative photograph — not a member home</span></div>
  <p class="sectlabel">Aging in place · new — seniors &amp; their caregivers</p>
  <a class="row" data-find="Aging in place seniors caregivers entry point staying home" href="aging.html">{fthumb("Seniors","home")}<span class="grow"><b class="t">Aging in Place &amp; Seniors — the entry point</b><p>Routes for seniors, families, caregivers and operators, with the numbers behind the door.</p></span><span class="chev">{ic("chev")}</span></a>
  {aging_guide_rows(cat_attr=True)}
@@ -1732,13 +1762,11 @@ write("navigator.html", page("Funding & service navigator","navigator", f'''
 </script>''', door="public"))
 
 write("aging.html", page("Aging in Place & Seniors","aging", f'''
-<section class="surface ghead"><div class="cover" style="height:150px">{_img("snow-shovel.jpg","A man clearing snow with a snowblower outside a Toronto-area home at dusk",1200,400)}<span class="covtag">Illustrative photograph — not a member home</span></div>
- <div class="body" style="padding-bottom:16px"><p class="gmeta">{ic("home","sm")} <b>New entry point</b> · Public · Free · No account needed for the guides and navigator</p>
+<section class="numhead">
+ <p class="gmeta">{ic("home","sm")} <b>New entry point</b> · Public · Free · No account needed for the guides and navigator</p>
  <h1>Aging in place, seniors &amp; caregivers</h1>
- <p class="desc" style="margin-top:7px">For Ontarians who want to stay in their own home as they age, and for the family members and friends who help them do it. Plain-language guidance, a funding and service navigator checked against official sources, and — behind the family door — peer support from people doing the same work. This is a community project, not a government service, and it is not affiliated with any program it links to.</p>
- <div class="gacts" style="margin-top:14px"><a class="btn" href="navigator.html">Open the funding &amp; service navigator</a><a class="btn grey" href="guide-aging-home.html">Start with the guides</a></div>
- </div></section>
-<section class="ledger">
+</section>
+<section class="ledger" style="margin-top:0;border-top:none">
  <h2>Why this door exists — the numbers, with their sources</h2>
  <div class="lrow2">
   <figure><div class="fig">3.1M → 4.6M</div><figcaption>Ontarians aged 65 or older in 2025, rising by 2051 — 18.9% of the population in 2025, then 22.7%.</figcaption></figure>
@@ -1748,9 +1776,14 @@ write("aging.html", page("Aging in Place & Seniors","aging", f'''
  </div>
  <div class="foot">
   <span>Sources: Ontario Ministry of Finance, <i>Ontario Population Projections, 2025–2051</i> (published summer 2026) · CIHI, <i>Health System Context Series — Long-Term Care — Ontario</i> (November 2025) · Ontario Long Term Care Association, citing the Ontario Ministry of Long-Term Care Client Profile Database (March 2026) · CIHI, Caregiver Distress data table (created 2026-10-28). All checked 2026-12-21.</span>
-  <span>Every figure on this page is published with its source and the date we checked it. A figure we could not confirm at its primary source is not published — that rule has no exceptions for good stories.</span>
+  <span>Every figure on this page is published with its source and the date we checked it. A figure we could not confirm at its primary source is not published.</span>
  </div>
 </section>
+<section class="bare" style="padding-top:16px">
+ <p class="desc" style="font-size:15.5px;color:var(--mut);max-width:720px">For Ontarians who want to stay in their own home as they age, and for the family members and friends who help them do it. Plain-language guidance and a funding and service navigator, checked against official sources. Behind the family door, peer support from people doing the same work. This is a community project, not a government service, and it is not affiliated with any program it links to.</p>
+ <div class="gacts" style="margin-top:12px"><a class="btn" href="navigator.html">Open the funding &amp; service navigator</a><a class="btn grey" href="guide-aging-home.html">Start with the guides</a></div>
+</section>
+<div class="photoband">{_img("snow-shovel.jpg","A man clearing snow with a snowblower outside a Toronto-area home at dusk",1200,420)}<span class="covtag">Illustrative photograph — not a member home</span></div>
 <section class="surface sheet" style="margin-top:14px">
  <p class="sectlabel">Start where you are</p>
  <a class="row" href="guide-aging-home.html">{fthumb("Aging","home")}<span class="grow"><b class="t">I'm a senior, planning to stay home</b><p>The doors in order: assessment, help in the home, equipment, changes to the house, staying connected.</p></span><span class="chev">{ic("chev")}</span></a>
@@ -1832,10 +1865,9 @@ fam_reels_data=[("DSO is the door","Written explainer · read it now","desk","gu
  ("Speaking up is in the rules","Written explainer · read it now","table","guide-rights.html","Rights"),
  ("Apply at 16, not 18","Written explainer · read it now","phone","guide-transition.html","Transitions")]
 def fam_reel_rail(href="family-watch.html"):
-    r="".join(f'''<a class="reel" href="{href}">{fam_scene(lab,k,540,960)}
-     <span class="rplay">{ic("play","sm")} Watch</span>
+    r="".join(f'''<a class="reel" href="{href}"><span class="rimg">{fam_scene(lab,k,480,300)}</span>
      <span class="rcap"><b>{t}</b><small>{s}</small></span></a>''' for t,s,k,g,lab in fam_reels_data)
-    return f'''<section><div class="secthead"><h2>Watch</h2><a href="{href}">Open Watch</a></div>
+    return f'''<section><div class="secthead"><h2>Lessons</h2><a href="{href}">Open lessons</a></div>
     <div class="reels">{r}</div>
     <p style="font-size:12.5px;color:var(--mut);padding:2px 2px 0">These topics are published as written guides you can read now. No video has been filmed and none is claimed — the artwork is illustrative cover art only.</p></section>'''
 
@@ -1896,7 +1928,7 @@ def fam_actions(href="family-ask.html"):
     <a class="pact" href="{href}">{ic("comment")} Comment</a>
     <button class="pact" disabled title="Private-door content is never shared out">{ic("share")} Share</button>
     <button class="pact" data-like aria-pressed="false">{ic("save")} Save</button></div>'''
-def fam_composer(prompt="Ask a general question… (reviewed before it appears)"):
+def fam_composer(prompt="Ask a general question…"):
     return f'''<section class="surface composer">
   <div class="in"><span class="av grey">You</span><button class="box" disabled>{prompt}</button></div>
   <div class="acts">
@@ -1907,21 +1939,18 @@ def fam_composer(prompt="Ask a general question… (reviewed before it appears)"
   </div>
   <p style="font-size:12px;color:var(--faint);padding:2px 4px 6px">Composer is a preview. At launch: uploads off, no photos or documents, and a human reviews every post and comment before it appears.</p>
  </section>'''
-FAM_TABS='<nav class="tabs"><a class="{a}" href="families.html">Feed</a><a href="family-watch.html">Watch</a><a href="family-spaces.html">Spaces</a><a href="guidance.html">Guidance</a><a href="family-events.html">Events</a><a href="directory.html">Local</a><a href="family-services.html">Services</a></nav>'
+FAM_TABS='<nav class="tabs"><a class="{a}" href="families.html">Feed</a><a href="family-watch.html">Lessons</a><a href="family-spaces.html">Spaces</a><a href="guidance.html">Guidance</a><a href="family-events.html">Events</a><a href="directory.html">Local</a><a href="family-services.html">Services</a></nav>'
 
 write("families.html", page("Families & Loved Ones","feed", f'''
-<section class="surface ghead">
- <div class="cover">{houses_svg(img="families")}<span class="covtag">Photograph: Ozge Alpaslan via Pexels · illustrative — not a member home</span></div>
- <div class="body">
+<section class="doorbar">
   <h1>Families &amp; Loved Ones</h1>
   <p class="gmeta">{ic("lock","sm")} <b>Private door</b> · Ontario · Adult developmental services · Operators cannot see this</p>
   <p class="desc">Your go-to for information and guidance, and people who get it. Plain-language guides with official sources, a safe place to ask general questions, caregiver support, moderated stories and live Q&amp;A. Free, nothing sold, no home promoted.</p>
-  <p class="gmeta" style="margin-top:10px"><span class="tag teal">Free</span><span class="tag vio">Reviewed before anything appears</span><span class="tag">No members yet</span></p>
+  <div class="metaline"><span><b>Free</b></span><span><b>Reviewed</b> before anything appears</span><span><b>No members yet</b></span></div>
   <div class="gacts"><a class="btn" href="family-start.html">{ic("compass","sm")} Start here</a>
   <a class="btn grey" href="guidance.html">{ic("book","sm")} The guides</a>
   <a class="btn grey" href="family-search.html" aria-label="Search your spaces and guides">{ic("search","sm")}</a></div>
   {FAM_TABS.format(a="on")}
- </div>
 </section>
 <div class="feed">
  {fam_composer()}
@@ -1932,6 +1961,9 @@ write("families.html", page("Families & Loved Ones","feed", f'''
   <div class="txt"><p>General information and peer support for people in Ontario supporting an adult loved one with a developmental disability. Not advice for one person, not counselling, not a crisis service, and not monitored around the clock.</p>
   <p><b>Share your experience, not their file.</b> No names, photos, addresses, assessments or identifying stories. A human reviews everything before it appears, so a mistake gets caught kindly, before anyone sees it.</p></div>
   <div style="margin-top:13px">{crisis_block(compact=True)}</div></div>
+  <a class="media" href="family-start.html">{_img("door-families.jpg","A two-storey brick house among winter shrubs on a snowy day",1200,675)}
+   <span class="cap"><small>START HERE</small><b>Welcome, house rules, crisis routes — the door, in order</b></span></a>
+  <p style="font-size:12px;color:var(--faint);padding:8px 16px 0">Photograph: Ozge Alpaslan via Pexels · illustrative — not a member home</p>
   {fam_actions("family-start.html")}
  </article>
  <article class="surface post">
@@ -2080,15 +2112,14 @@ write("family-spaces.html", page("Spaces","spaces", sheet(
  <p class="note"><b>Not monitored around the clock.</b> A forum is never an emergency line or a reporting channel. <a href="help.html" style="color:var(--vio-d);font-weight:750">Help &amp; crisis routes</a></p>'''), door="family"))
 
 # family watch / events
+FAM_WATCH_DESC={"guide-start-here.html":"Developmental Services Ontario is the single door to funded adult developmental services — who runs it, what to gather before you call, and what the call sets in motion.","guide-passport.html":"Passport funding reimburses support and participation costs. What counts, how claims work, and the mistakes that get claims refused.","guide-finding-home.html":"Funded vacancies and private homes are different markets with different protections. How each one actually works in Ontario, and the questions to ask before anyone signs."}
 fvids=""
 for t,s,k,g,lab in fam_reels_data[:3]:
-    fvids+=f'''<article class="vid">{fam_scene(lab,k,720,1280)}
-     <div class="vtop"><span class="tag teal">Written explainer</span></div>
-     <div class="vacts"><span>{ic("heart")}Like</span><span>{ic("comment")}Talk</span><span>{ic("save")}Save</span></div>
-     <div class="vcap"><b>@host · Guidance</b><p><b style="display:inline">{t}</b> — the guide underneath it is already written, with official sources.</p>
-     <p style="margin-top:9px"><a class="btn" style="padding:8px 14px" href="{g}">Read the guide</a></p></div></article>'''
-write("family-watch.html", page("Watch","watch", f'''
-<div class="secthead"><h1 class="watchtitle">Watch</h1><a href="guidance.html">All guides</a></div>
+    fvids+=f'''<article class="wrow"><a class="wth" href="{g}" aria-label="Read: {t}">{fam_scene(lab,k,640,360)}</a>
+     <div class="wbd"><h3>{t}</h3><p>{FAM_WATCH_DESC[g]}</p>
+     <p style="margin-top:10px"><a class="btn grey" style="padding:8px 14px" href="{g}">Read the guide</a></p></div></article>'''
+write("family-watch.html", page("Lessons","watch", f'''
+<div class="secthead"><h1 class="watchtitle">Lessons</h1><a href="guidance.html">All guides</a></div>
 <p style="font-size:13.5px;color:var(--mut);padding:0 2px 14px">Written explainers for the questions families actually search at midnight. <b>No video has been filmed, and none is claimed.</b> Each topic below is a finished written guide — open it and read it now. Never a real person or home on screen.</p>
 <div class="watchfeed">{fvids}</div>''', door="family"))
 
@@ -2930,6 +2961,21 @@ region_page("region-york-durham-peel.html","York–Durham–Peel",
     "navigator.html","This site · funding &amp; service navigator")])])
 print("V12 regional pages part 2 added")
 
+# ================= V14: 404 — in-system error page (both builds) =================
+write("404.html", page("Page not found","", f'''
+<section class="libhead">
+ <p class="eyebrow">404 · Not here</p>
+ <h1>This page isn't here</h1>
+ <p class="stand">The link may be old, the address may have a typo, or the page may have moved while the site was being rebuilt. Nothing is broken on your end. The doors that do exist:</p>
+</section>
+<section class="bare" style="margin-top:6px">
+ <a class="row" href="index.html"><span class="grow"><b class="t">Home</b><p>The front page — the three doors and what this community is.</p></span><span class="chev">{ic("chev")}</span></a>
+ <a class="row" href="guidance.html"><span class="grow"><b class="t">Family guidance</b><p>Seven plain-language guides for Ontario families, with official sources.</p></span><span class="chev">{ic("chev")}</span></a>
+ <a class="row" href="aging.html"><span class="grow"><b class="t">Aging in place &amp; seniors</b><p>The seniors &amp; caregivers entry point, and the funding &amp; service navigator.</p></span><span class="chev">{ic("chev")}</span></a>
+ <a class="row" href="join.html"><span class="grow"><b class="t">Join — choose a door</b><p>Families, or operators. One private door per person.</p></span><span class="chev">{ic("chev")}</span></a>
+ <a class="row" href="help.html"><span class="grow"><b class="t">Help &amp; crisis routes</b><p>If you came here looking for help: 9-1-1 for danger, 9-8-8 for suicide crisis, and every real door in one place.</p></span><span class="chev">{ic("chev")}</span></a>
+</section>''', door="public"))
+
 # ================= V5: Privacy Policy + Terms / Community Rules (public pages) =================
 def _legal(title, tagline, body):
     return page(title, "home", sheet(shead(title, tagline), f'<div class="prose">{body}</div>'),
@@ -2976,7 +3022,7 @@ print("legal pages added")
 
 print("done")
 
-# ================= V6 launch finalisation =================
+# ================= V6 launch finalisation (V14: sitemap/robots generated) =================
 if LAUNCH:
     import shutil as _sh
     for _a in ["style.css", "manifest.webmanifest", "sw.js", "icon-192.png", "icon-512.png"]:
@@ -2984,7 +3030,33 @@ if LAUNCH:
     for _d in ["downloads", "img", "fonts"]:
         _sh.copytree(SITE/_d, OUT/_d, dirs_exist_ok=True)
     (OUT/"_headers").write_text("/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: no-referrer\n")
-    _pack = BASE.parent.parent/"goals"/"managed-care-documentation-service-for-group-homes"/"files"/"production-traffic-pack-2026-12-21"/"launch-drafts"
-    (OUT/"robots.txt").write_text((_pack/"robots.txt").read_text())
-    (OUT/"sitemap.xml").write_text((_pack/"sitemap.xml").read_text())
-    print("launch finalisation: assets copied, _headers/robots/sitemap written")
+    # V14: the form endpoint worker ships with the launch build (inert without secrets).
+    _sh.copy2(BASE/"launch-assets"/"_worker.js", OUT/"_worker.js")
+    # V14: the moderation preview (admin.html) is a preview-judging tool that
+    # renders in operator chrome and names both doors' queues. It must never
+    # be publicly reachable in production — remove it from the launch output.
+    if (OUT/"admin.html").exists(): (OUT/"admin.html").unlink()
+    # V14: sitemap generated from the SEO table itself, so it can never drift
+    # from the set of pages that actually received production meta. (Before V14
+    # it was copied from a draft in an external pack folder outside the repo.)
+    _urls = [CANON_BASE + ("/" if n == "index.html" else "/" + n[:-5]) for n in SEO]
+    _sm = ['<?xml version="1.0" encoding="UTF-8"?>',
+           '<!-- Ontario Supported Living — LAUNCH sitemap, generated by build.py from the SEO table.',
+           '     Only indexable public pages. No member-door URL belongs in this file.',
+           '     Host is CANON_BASE in build.py — swap that one constant to the custom domain at launch. -->',
+           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+    _sm += [f"  <url><loc>{u}</loc></url>" for u in _urls]
+    _sm.append("</urlset>")
+    (OUT/"sitemap.xml").write_text("\n".join(_sm) + "\n")
+    # V14: robots generated from the built file set: every non-public HTML page
+    # (member-door shells, templates, admin, 404) is disallowed; the public
+    # layer is crawlable. Same source of truth as the sitemap, opposite sign.
+    _priv = sorted(p.name[:-5] for p in OUT.glob("*.html") if p.name not in PUBLIC_PAGES)
+    _rb = ["# Ontario Supported Living — LAUNCH robots.txt, generated by build.py.",
+           "# Public layer is crawlable. Member-door shells are disallowed here AND",
+           "# carry noindex in the build; in production they redirect to Circle / join.",
+           "User-agent: *", "Allow: /"]
+    _rb += [f"Disallow: /{n}" for n in _priv]
+    _rb += ["", f"Sitemap: {CANON_BASE}/sitemap.xml"]
+    (OUT/"robots.txt").write_text("\n".join(_rb) + "\n")
+    print(f"launch finalisation: assets + _worker.js copied, sitemap ({len(_urls)} URLs) + robots ({len(_priv)} disallowed) generated")
