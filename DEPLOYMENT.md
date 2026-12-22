@@ -121,3 +121,36 @@ empty states are the honest state; no analytics, tracking, referral mechanics,
 affiliate links, signups or payments anywhere. Launch build rebuilt to parity
 locally, NOT deployed. Preview deploy only, via the vault-token wrangler
 wrapper, project `ontario-supported-living-preview`.
+
+---
+
+# Preview deployment — V12, 2026-12-21 (content depth pass)
+
+V12 deepens the content layer on the owner's standing direction ("Keep
+building"): the CIHI caregiver-distress item closed, six regional resource
+pages, 16 new navigator entries, and two more seniors guides (86 pages total).
+
+CIHI closure: OLTCA's 46.8% does not verify at CIHI. CIHI's current data
+table (created 2026-10-28, linked from its indicator page) publishes Ontario
+2024–25 as 48.2% (67,116 of 127,557). The site publishes 48.2%; neither 46.8%
+nor the intermediate 44.7% reading appears anywhere on the site. Full audit
+trail in content/00-source-register.md.
+
+New pages (8): region-toronto, region-ottawa, region-hamilton-niagara,
+region-waterloo-wellington, region-london-middlesex, region-york-durham-peel,
+guide-home-safety, guide-caregiver-90-days. Navigator: 41 checked entries
+(39 live + 2 ended). Service worker cache: osl-public-v12. Launch sitemap
+draft: 38 URLs; launch build rebuilt to parity locally, NOT deployed.
+
+QA: full Playwright regression — 0 problems (one H1, noindex, V12 strip, no
+overflow at 1280/390 on all 86 pages; leak baselines exact; forms degrade
+gracefully; 0 broken internal links). Every new external link live-checked;
+one dead Toronto URL replaced, one unresolvable domain (Oshawa OSCC) cut.
+Better Design check-comprehension on the regional template + guide 14:
+0 critical; long sentences split; density class accepted with reasons.
+Independent audit: 8.5/10 SHIP-WITH-FIXES; all six minors fixed or
+back-filled in the register before deploy. Preview deploy only, via the
+vault-token wrangler wrapper with explicit --branch main, project
+`ontario-supported-living-preview`. Verified live by page titles + version
+strip (not status codes). Full report:
+~/workspace/goals/managed-care-documentation-service-for-group-homes/files/community-v12-build-2026-12-21/
