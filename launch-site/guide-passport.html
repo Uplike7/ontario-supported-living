@@ -2,6 +2,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Passport Funding in Ontario: $5,665–$45,604, What It Pays For, and How Claims Work — Ontario Supported Living</title><meta name="description" content="Ontario's Passport program in plain language: current amounts, what Passport can pay for, how claiming actually works, and the deadlines that make families lose money.">
 <meta name="theme-color" content="#1b1b19"><link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="style.css"><link rel="canonical" href="https://ontario-supported-living-preview.pages.dev/guide-passport"><meta property="og:title" content="Passport Funding in Ontario: $5,665–$45,604, What It Pays For, and How Claims Work — Ontario Supported Living"><meta property="og:description" content="Ontario's Passport program in plain language: current amounts, what Passport can pay for, how claiming actually works, and the deadlines that make families lose money."><meta property="og:type" content="article"><meta property="og:url" content="https://ontario-supported-living-preview.pages.dev/guide-passport"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Passport Funding in Ontario: $5,665–$45,604, What It Pays For, and How Claims Work", "url": "https://ontario-supported-living-preview.pages.dev/guide-passport", "inLanguage": "en-CA", "isPartOf": {"@type": "WebSite", "name": "Ontario Supported Living", "url": "https://ontario-supported-living-preview.pages.dev/"}, "about": "Developmental services in Ontario"}</script></head><body>
+<a class="skip" href="#main">Skip to main content</a>
 <header class="top"><div class="topin">
  <a class="logo" href="index.html"><span class="mark"><i><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg></i></span>
  <span><span class="nm">Ontario Supported Living</span><br><span class="sb">Ontario · Adult developmental services</span></span></a>
@@ -11,14 +12,14 @@
  <a class="btn" href="join.html">Join</a>
  <a class="av grey" href="join.html" aria-label="Your profile preview">You</a></div>
 </div><div class="helpstrip"><svg class="ic sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 5.5v6c0 4.5 3 7.8 7 9.5 4-1.7 7-5 7-9.5v-6z"/><path d="m9 11.5 2.2 2.2L15.5 9.5"/></svg><span><b>Need help now?</b> Immediate danger <b>9-1-1</b> · Suicide crisis <b>9-8-8</b> · <a href="help.html">All help routes</a></span></div></header>
-<div class="pubwrap"><main class="pmain">
+<div class="pubwrap"><main class="pmain" id="main">
 <article class="surface sheet">
  <div class="shead"><p class="crumb"><a href="guidance.html">Family guidance</a> › Funding · Guide 2 of 7</p>
  <h1>Passport funding, in plain language</h1><p class="desc">A reimbursement program: amounts as ontario.ca printed them, what it can pay for, and the paperwork rhythm.</p>
  <div class="phead" style="margin-top:16px"><span class="av dark">H</span>
  <span><span class="who">Host <span class="tag teal">Checked 2026-12-20</span></span>
  <span class="meta">Ontario · Adult developmental services · General information · Official sources re-checked 2026-12-20, printed in the guide</span></span></div></div>
- <div class="media" style="margin:0"><img class="ph" src="img/guide-odsp.jpg" alt="Hands managing paperwork in close view, folders and forms on a desk" width="1200" height="675" style="aspect-ratio:1200/675" loading="lazy"><span class="covtag" style="position:absolute;right:12px;bottom:12px;background:rgba(10,8,18,.72);color:#fff;font-size:11px;font-weight:700;padding:5px 10px;border-radius:7px">Illustrative cover · no real person, home or record</span></div>
+ <div class="media" style="margin:0"><img class="ph" src="img/md/guide-odsp.jpg" alt="Hands managing paperwork in close view, folders and forms on a desk" width="1200" height="675" style="aspect-ratio:1200/675" loading="lazy"><span class="covtag" style="position:absolute;right:12px;bottom:12px;background:rgba(10,8,18,.72);color:#fff;font-size:11px;font-weight:700;padding:5px 10px;border-radius:7px">Illustrative cover · no real person, home or record</span></div>
  <div class="prose"><p class="fine"><i>General information, not financial or eligibility advice. Amounts below are what ontario.ca printed when checked 2026-12-15 — confirm before you plan around them.</i></p>
 <p>Passport helps adults 18 or older with a developmental disability take part in their communities and live as independently as possible. It also helps caregivers take a break. It is funded by the Ontario government and administered by local Passport agencies.</p>
 <p>The single most important thing to understand: <b>Passport is a reimbursement program.</b> You submit invoices and receipts for admissible (allowed) expenses, and admissible expenses are reimbursed up to the annual funding allocation. That means cash flow and paperwork are part of the program, not an afterthought. If paying first is a hardship, raise it with your Passport agency early and ask what options exist — do not quietly go without.</p>
@@ -87,4 +88,16 @@ document.querySelectorAll('[data-preview-form]').forEach(f=>{
   if(conf){conf.hidden=false;conf.innerHTML='<h3>Saved on this device — applications open at launch</h3><p>Applications are not being received yet: the form endpoint is not connected, so nothing was sent. Your answers were saved only in this browser so they are not lost — download a copy below. When applications open, this same form will send.</p><p style="margin-top:10px"><button type="button" class="btn grey" data-export>Download a copy of my preview application</button></p>';
    const b=conf.querySelector('[data-export]');if(b)b.addEventListener('click',()=>{const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='ontario-supported-living-preview-application.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)});}
   if(conf)conf.scrollIntoView({behavior:'smooth',block:'center'});});});
+document.querySelectorAll('[data-pref]').forEach(el=>{
+ const key='osl-pref-'+el.dataset.pref;
+ try{const v=localStorage.getItem(key);if(v!==null)el.checked=(v==='1');}catch(_){}
+ el.addEventListener('change',()=>{try{localStorage.setItem(key,el.checked?'1':'0');}catch(_){}});});
+document.querySelectorAll('[data-rsvp]').forEach(group=>{
+ const key='osl-rsvp-'+group.dataset.rsvp;const state=group.querySelector('[data-rsvp-state]');
+ const btns=[...group.querySelectorAll('button[data-choice]')];
+ const apply=v=>{btns.forEach(b=>{const on=b.dataset.choice===v;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);});
+  if(state)state.textContent=v?('Your answer on this device: '+v+'. Nothing is sent — registration opens at launch.'):'You have not answered on this device yet.';};
+ let saved=null;try{saved=localStorage.getItem(key);}catch(_){}
+ apply(saved||'');
+ btns.forEach(b=>b.addEventListener('click',()=>{const v=b.dataset.choice;try{localStorage.setItem(key,v);}catch(_){}apply(v);}));});
 </script><script>if("serviceWorker" in navigator&&location.protocol.indexOf("http")==0){navigator.serviceWorker.register("sw.js").catch(function(){})}</script><script>window.OSL_FORM_ENDPOINT="";</script></body></html>

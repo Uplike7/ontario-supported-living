@@ -15,12 +15,15 @@
   li::before{content:"";position:absolute;left:2px;top:9px;width:16px;height:16px;border:2px solid #17131f;border-radius:3px}
   .warn{background:#fdf6e3;border:1px solid #e5cf8a;border-radius:8px;padding:12px 14px;font-size:14px}
   footer{margin-top:30px;font-size:12.5px;color:#55525e}
-  @media print{body{margin:0}.warn{border-color:#999}}
+  @media print{body{margin:0}.warn{border-color:#999}li{break-inside:avoid}h2{break-after:avoid}.printbtn{display:none}}
+  @page{margin:18mm 16mm}
+  .printbtn{font:inherit;font-size:14px;font-weight:700;background:#292524;color:#fff;border:0;border-radius:10px;padding:11px 18px;cursor:pointer;margin:0 0 18px}
 </style>
 </head>
 <body>
 <h1>Documentation self-check</h1>
 <p class="sub">Blank tool · Ontario Supported Living · Print it, work through it, file it in your own system. General information only — check anything that matters against the current official source.</p>
+<button class="printbtn" onclick="window.print()">Print this sheet</button>
 
 <p class="warn"><b>Blank by design.</b> This sheet names categories, never people. Complete it inside your organization's own systems — never share a filled copy.</p>
 

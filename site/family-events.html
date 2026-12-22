@@ -2,7 +2,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Events & live Q&A — Ontario Supported Living (preview)</title><meta name="description" content="One Ontario supported-living community, two private doors: families and loved ones, and screened operators running 1–15 homes.">
 <meta name="robots" content="noindex"><meta name="theme-color" content="#1b1b19"><link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="style.css"></head><body>
-<div class="pstrip"><b>Preview · V8.1</b> &nbsp;Not launched · name not cleared · nothing posted or bought yet<span class="psx"> · examples are labelled</span><br><span class="pswitch">Preview switcher: <a class="" href="index.html">Public</a> · <a class="on" href="families.html">Families</a> · <a class="" href="operators.html">Operators</a></span></div>
+<a class="skip" href="#main">Skip to main content</a>
+<div class="pstrip"><b>Preview · V9</b> &nbsp;Not launched · name not cleared · nothing posted or bought yet<span class="psx"> · examples are labelled</span><br><span class="pswitch">Preview switcher: <a class="" href="index.html">Public</a> · <a class="on" href="families.html">Families</a> · <a class="" href="operators.html">Operators</a></span></div>
 <header class="top"><div class="topin">
  <a class="logo" href="index.html"><span class="mark"><i><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg></i></span>
  <span><span class="nm">Ontario Supported Living</span><br><span class="sb">Families &amp; Loved Ones · private door</span></span></a>
@@ -20,12 +21,12 @@
         <p class="sidenote"><svg class="ic sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg> Operators cannot see these spaces — not the names, posts, search results or notifications. You cannot see theirs either.</p>
         <h4>One rulebook, for now</h4>
         <a class="srow" href="family-spaces.html#later"><span class="nic teal" style="width:38px;height:38px;border-radius:10px;display:grid;place-items:center"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-5.6-7-11a7 7 0 0 1 14 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg></span><span>Ontario · Adult developmental services<small>Other sectors and provinces, later rooms</small></span></a>
-        <p class="sidefoot">“Ontario Supported Living” is a preview name only. Domain, business-name and trademark clearance are outstanding.<br><br>Never post identifying information about a person. General information only.</p></aside><main class="main">
+        <p class="sidefoot">“Ontario Supported Living” is a preview name only. Domain, business-name and trademark clearance are outstanding.<br><br>Never post identifying information about a person. General information only.</p></aside><main class="main" id="main">
 <section class="surface ghead"><div class="cover" style="height:170px"><img class="ph" src="img/door-operators.jpg" alt="A historic brick house behind a small wooden fence and front garden in Toronto" width="1200" height="440" style="aspect-ratio:1200/440" loading="lazy"><span class="covtag">Illustration · no real person or home</span></div>
  <div class="body"><p class="gmeta"><span class="tag coral">Family live Q&amp;A</span><span class="tag teal">Founding session</span></p>
  <h1>DSO, Step by Step</h1>
  <p class="desc" style="margin-top:7px">A family-only session: the application door, the three proofs, the assessor meetings, and what to do while you wait. The first date is set when the founding group confirms. Questions are submitted and screened beforehand — no open-mic case discussion, ever.</p>
- <div class="gacts"><a class="btn" href="family-join.html">Join the family door</a><a class="btn grey" href="guide-start-here.html">Read the guide first</a></div>
+ <div class="gacts"><a class="btn" href="family-join.html">Join the family door</a><a class="btn grey" href="event-dso.html">Full session page &amp; RSVP</a><a class="btn grey" href="guide-start-here.html">Read the guide first</a></div>
  <nav class="tabs"><a class="on" href="family-events.html">Family sessions</a><a href="family-events.html#shared">Shared events</a><a href="family-watch.html">Shorts</a><a href="guidance.html">Guides</a></nav></div></section>
 <section class="surface sheet" style="margin-top:14px">
  <p class="sectlabel">First session · founding group</p>
@@ -96,4 +97,16 @@ document.querySelectorAll('[data-preview-form]').forEach(f=>{
   if(conf){conf.hidden=false;conf.innerHTML='<h3>Saved on this device — preview only</h3><p>This form works as a preview: your answers were saved only in this browser (localStorage). Nothing was transmitted, no account was created, and applications open for real at launch.</p><p style="margin-top:10px"><button type="button" class="btn grey" data-export>Download a copy of my preview application</button></p>';
    const b=conf.querySelector('[data-export]');if(b)b.addEventListener('click',()=>{const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='ontario-supported-living-preview-application.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)});}
   if(conf)conf.scrollIntoView({behavior:'smooth',block:'center'});});});
+document.querySelectorAll('[data-pref]').forEach(el=>{
+ const key='osl-pref-'+el.dataset.pref;
+ try{const v=localStorage.getItem(key);if(v!==null)el.checked=(v==='1');}catch(_){}
+ el.addEventListener('change',()=>{try{localStorage.setItem(key,el.checked?'1':'0');}catch(_){}});});
+document.querySelectorAll('[data-rsvp]').forEach(group=>{
+ const key='osl-rsvp-'+group.dataset.rsvp;const state=group.querySelector('[data-rsvp-state]');
+ const btns=[...group.querySelectorAll('button[data-choice]')];
+ const apply=v=>{btns.forEach(b=>{const on=b.dataset.choice===v;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);});
+  if(state)state.textContent=v?('Your answer on this device: '+v+'. Nothing is sent — registration opens at launch.'):'You have not answered on this device yet.';};
+ let saved=null;try{saved=localStorage.getItem(key);}catch(_){}
+ apply(saved||'');
+ btns.forEach(b=>b.addEventListener('click',()=>{const v=b.dataset.choice;try{localStorage.setItem(key,v);}catch(_){}apply(v);}));});
 </script></body></html>

@@ -2,7 +2,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Caregiver support: getting help before you break — Ontario Supported Living (preview)</title><meta name="description" content="One Ontario supported-living community, two private doors: families and loved ones, and screened operators running 1–15 homes.">
 <meta name="robots" content="noindex"><meta name="theme-color" content="#1b1b19"><link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="style.css"></head><body>
-<div class="pstrip"><b>Preview · V8.1</b> &nbsp;Not launched · name not cleared · nothing posted or bought yet<span class="psx"> · examples are labelled</span><br><span class="pswitch">Preview switcher: <a class="on" href="index.html">Public</a> · <a class="" href="families.html">Families</a> · <a class="" href="operators.html">Operators</a></span></div>
+<a class="skip" href="#main">Skip to main content</a>
+<div class="pstrip"><b>Preview · V9</b> &nbsp;Not launched · name not cleared · nothing posted or bought yet<span class="psx"> · examples are labelled</span><br><span class="pswitch">Preview switcher: <a class="on" href="index.html">Public</a> · <a class="" href="families.html">Families</a> · <a class="" href="operators.html">Operators</a></span></div>
 <header class="top"><div class="topin">
  <a class="logo" href="index.html"><span class="mark"><i><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg></i></span>
  <span><span class="nm">Ontario Supported Living</span><br><span class="sb">Ontario · Adult developmental services</span></span></a>
@@ -12,14 +13,14 @@
  <a class="btn" href="join.html">Join</a>
  <a class="av grey" href="join.html" aria-label="Your profile preview">You</a></div>
 </div><div class="helpstrip"><svg class="ic sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 5.5v6c0 4.5 3 7.8 7 9.5 4-1.7 7-5 7-9.5v-6z"/><path d="m9 11.5 2.2 2.2L15.5 9.5"/></svg><span><b>Need help now?</b> Immediate danger <b>9-1-1</b> · Suicide crisis <b>9-8-8</b> · <a href="help.html">All help routes</a></span></div></header>
-<div class="pubwrap"><main class="pmain">
+<div class="pubwrap"><main class="pmain" id="main">
 <article class="surface sheet">
  <div class="shead"><p class="crumb"><a href="guidance.html">Family guidance</a> › Caregivers · Guide 7 of 7</p>
  <h1>Caregiver support: getting help before you break</h1><p class="desc">Real Ontario doors for the person doing the caring — respite, helplines, and your own health.</p>
  <div class="phead" style="margin-top:16px"><span class="av dark">H</span>
  <span><span class="who">Host <span class="tag teal">Checked 2026-12-20</span></span>
  <span class="meta">Ontario · Adult developmental services · General information · Official sources re-checked 2026-12-20, printed in the guide</span></span></div></div>
- <div class="media" style="margin:0"><img class="ph" src="img/guide-caregiver.jpg" alt="White hydrangeas in the front garden of a classic Toronto house" width="1200" height="675" style="aspect-ratio:1200/675" loading="lazy"><span class="covtag" style="position:absolute;right:12px;bottom:12px;background:rgba(10,8,18,.72);color:#fff;font-size:11px;font-weight:700;padding:5px 10px;border-radius:7px">Illustrative cover · no real person, home or record</span></div>
+ <div class="media" style="margin:0"><img class="ph" src="img/md/guide-caregiver.jpg" alt="White hydrangeas in the front garden of a classic Toronto house" width="1200" height="675" style="aspect-ratio:1200/675" loading="lazy"><span class="covtag" style="position:absolute;right:12px;bottom:12px;background:rgba(10,8,18,.72);color:#fff;font-size:11px;font-weight:700;padding:5px 10px;border-radius:7px">Illustrative cover · no real person, home or record</span></div>
  <div class="prose"><p class="fine"><i>General information and peer support, not medical or mental-health treatment. If you are in crisis, use the numbers at the top. Sources checked 2026-12-15.</i></p>
 <p><b>Immediate danger: 9-1-1. Thinking about suicide, or worried about someone who is: call or text 9-8-8</b> — Canada&#x27;s Suicide Crisis Helpline, 24 hours a day, 7 days a week, bilingual, available to anyone in Canada. Kids Help Phone: 1-800-668-6868. Hope for Wellness Help Line, available to all Indigenous peoples across Canada: 1-855-242-3310.</p>
 <p>This community is not a crisis service and is not monitored for emergencies. The people above are.</p>
@@ -84,4 +85,16 @@ document.querySelectorAll('[data-preview-form]').forEach(f=>{
   if(conf){conf.hidden=false;conf.innerHTML='<h3>Saved on this device — preview only</h3><p>This form works as a preview: your answers were saved only in this browser (localStorage). Nothing was transmitted, no account was created, and applications open for real at launch.</p><p style="margin-top:10px"><button type="button" class="btn grey" data-export>Download a copy of my preview application</button></p>';
    const b=conf.querySelector('[data-export]');if(b)b.addEventListener('click',()=>{const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='ontario-supported-living-preview-application.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)});}
   if(conf)conf.scrollIntoView({behavior:'smooth',block:'center'});});});
+document.querySelectorAll('[data-pref]').forEach(el=>{
+ const key='osl-pref-'+el.dataset.pref;
+ try{const v=localStorage.getItem(key);if(v!==null)el.checked=(v==='1');}catch(_){}
+ el.addEventListener('change',()=>{try{localStorage.setItem(key,el.checked?'1':'0');}catch(_){}});});
+document.querySelectorAll('[data-rsvp]').forEach(group=>{
+ const key='osl-rsvp-'+group.dataset.rsvp;const state=group.querySelector('[data-rsvp-state]');
+ const btns=[...group.querySelectorAll('button[data-choice]')];
+ const apply=v=>{btns.forEach(b=>{const on=b.dataset.choice===v;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);});
+  if(state)state.textContent=v?('Your answer on this device: '+v+'. Nothing is sent — registration opens at launch.'):'You have not answered on this device yet.';};
+ let saved=null;try{saved=localStorage.getItem(key);}catch(_){}
+ apply(saved||'');
+ btns.forEach(b=>b.addEventListener('click',()=>{const v=b.dataset.choice;try{localStorage.setItem(key,v);}catch(_){}apply(v);}));});
 </script><script>if("serviceWorker" in navigator&&location.protocol.indexOf("http")==0){navigator.serviceWorker.register("sw.js").catch(function(){})}</script></body></html>
