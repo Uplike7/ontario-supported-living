@@ -251,3 +251,37 @@ validation retry; cumulative December ≤89 of 300). Full report:
 ~/workspace/goals/managed-care-documentation-service-for-group-homes/files/community-v15-build-2026-12-22/REPORT.md
 
 V15 preview deployment verified live 2026-12-22: deployment 8b35910b (branch main); titles + "Preview · V15" / "Aperçu · V15" strips confirmed on index, region-northern-ontario, region-eastern-ontario, guide-leaving-hospital and fr-aging; x-robots-tag noindex intact.
+
+V16 (2026-12-22, commit 002e7c4): regional round 3 (Windsor–Essex,
+Halton, Simcoe–Muskoka, Peterborough–Kawarthas–Haliburton; thirteen
+regions total), guides 18 (powers of attorney & substitute
+decision-makers — informational only, explicit not-legal-advice framing)
+and 19 (driving after 80 — built on the ontario.ca page updated
+2026-12-16, which replaced the group education session with an education
+video), French phase 2 (fr-navigator.html, fr-region-ottawa.html —
+official French wording where published, Muse-translated otherwise,
+PENDING bilingual human review = LAUNCH-FLIP gate 8; French stays out of
+the launch sitemap). Navigator now 43 live + 2 ended (rows to 45);
+launch sitemap 49 URLs. Strip reads "Preview · V16" (FR: "Aperçu · V16").
+QA: full Playwright regression — 102 pages × 1280/390, one H1, noindex,
+V16 strip, 0 overflow, 0 JS errors, 0 broken internal links; leak
+baselines exact (operator "passport" 0, "month-end" 3; family
+"diagnostic" 0, "passport" 4). Independent audit: 8.5/10
+SHIP-WITH-FIXES, 0 critical / 0 serious / 6 minor — fixable minors fixed
+in this build (SDA two-witness rule added to guide 18 from e-Laws;
+French navigator numbering matched to EN; Milton access+ Sunday
+inconsistency surfaced on-page). Better Design hosted check-comprehension
+on region-halton + guide 18: 0 critical on both; serious items fixed
+(HNHB spelled out, two long sentences split) or accepted as the standing
+directory/guide word-count class; calls this build: 5 (2 check-comprehension
++ 1 validation retry + 2 re-checks/extraction calls not counted — see
+report; cumulative December ≤94 of 300). Launch build rebuilt to parity
+locally, NOT deployed. Domain: DEFERRED by Captain's call 2026-12-22 —
+parked, nothing registered. Full report:
+~/workspace/goals/managed-care-documentation-service-for-group-homes/files/community-v16-build-2026-12-22/REPORT.md
+
+V16 preview deployment verified live 2026-12-22: deployment 53d4ad69
+(branch main); titles + "Preview · V16" / "Aperçu · V16" strips confirmed
+on index, all four new regional pages, guide-power-of-attorney,
+guide-driving-after-80, fr-navigator and fr-region-ottawa;
+x-robots-tag noindex intact.
