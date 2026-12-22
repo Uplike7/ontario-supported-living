@@ -1,7 +1,7 @@
 /* Ontario Supported Living — minimal preview service worker.
    Caches the public guides shell for offline reading. Public pages only:
    the script is registered solely on pages built with door="public". */
-const CACHE = "osl-public-v11";
+const CACHE = "osl-public-v12";
 const CORE = [
   "./",
   "index.html",
@@ -9,6 +9,16 @@ const CORE = [
   "guidance.html",
   "aging.html",
   "navigator.html",
+  "guide-aging-home.html",
+  "guide-respite-seniors.html",
+  "guide-home-safety.html",
+  "guide-caregiver-90-days.html",
+  "region-toronto.html",
+  "region-ottawa.html",
+  "region-hamilton-niagara.html",
+  "region-waterloo-wellington.html",
+  "region-london-middlesex.html",
+  "region-york-durham-peel.html",
   "checklists.html",
   "privacy.html",
   "terms.html",

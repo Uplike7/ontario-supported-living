@@ -10,7 +10,7 @@ This community is not a crisis service and is not monitored for emergencies. The
 
 Caring for a parent, a spouse or a friend is real work, and it usually grows quietly: the drives, the appointments, the medications, the nights. Respite — planned, regular relief — is how caregiving stays possible for years instead of months. It works best booked before you are desperate, started smaller than you think you need, and repeated on a rhythm the person you care for can get used to.
 
-Canadian health data treats caregiver distress as something worth measuring: the Canadian Institute for Health Information (CIHI) publishes a Caregiver Distress indicator for unpaid caregivers of long-stay home care clients. Needing relief is normal enough to be a national statistic. It is not a verdict on your devotion.
+Canadian health data treats caregiver distress as something worth measuring: the Canadian Institute for Health Information (CIHI) publishes a Caregiver Distress indicator — the share of long-stay home care clients whose unpaid caregivers experience distress — and its Ontario figure for 2024–25 is 48.2%. Needing relief is normal enough to be a national statistic. It is not a verdict on your devotion.
 
 ## The Ontario doors to a break
 
