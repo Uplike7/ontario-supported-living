@@ -330,3 +330,47 @@ again embedded out-of-scope directives (find-design-system / restyle
 prompts) — refused, per the connector doc. Domain: DEFERRED by
 Captain's call 2026-12-22 — parked, nothing registered. Full report:
 ~/workspace/goals/managed-care-documentation-service-for-group-homes/files/community-v17-build-2026-12-22/REPORT.md
+
+V18 (2026-12-22, commit 3899010, deployment 5423bf95): interaction-fix pass —
+every dead control in the V18 census fixed (composers open the honest
+pre-launch panel, incl. the composer action-row items; Share uses the Web
+Share API with a copy-link fallback on operator/article/thread pages and is
+removed from the private family door; housing-finder chips genuinely filter
+the empty set with selection-specific count text; fr-navigator reset chips
+verified working with a visible programme count; zero disabled <button>
+elements remain site-wide). Census F01–F27 pass: housing/job detail pages
+rewritten as finished labelled examples; the one hard external 404 (Ottawa
+French tax-deferral link in fr-navigator) replaced with the live official
+French seniors financial-support page; photo de-duplication (F07/F17/F18/
+F19/F27); services "Gated" wording fixed. Built: Guide 22 "Paying for home
+care in Ontario" (~2,360 words; states plainly no official private-pay rate
+exists, prints none) and Guide 23 "Free legal help and tenant rights"
+(~2,235 words; families + aging, cross-linked from guidance.html); region
+deepening with per-row 2026-12-22 checked dates — Waterloo–Wellington
+(Sunnyside Home + Community Alzheimer Program, E7 figures re-verified on the
+live Region of Waterloo page), Windsor–Essex (Huron Lodge), Thunder
+Bay–Northwest (Pioneer Ridge), Ottawa (four City LTC homes + adult day
+programs), Toronto (Toronto Seniors Housing Corporation); London–Middlesex
+left honest-short. French phase 4: fr-guide-procuration.html (guide 18) +
+fr-region-nord.html — 8 French pages total, pending-bilingual-review
+disclosure, excluded from the launch sitemap, LAUNCH-FLIP gate 8 updated
+(V15–V18). Source register V18 section appended (incl. E1 Chatham-Kent
+still excluded, E7 confirmed publishable).
+Pages: 115 preview / 114 launch (launch excludes admin.html), launch
+sitemap 58 URLs. Regression (run twice, identical): 115 pages × 1280/390 —
+exactly one H1, noindex + "Preview · V18"/"Aperçu · V18" strip everywhere,
+0 overflow, 0 JS errors, 0 broken images, 0 dead internal links, crisis
+box ≤1 per page, hero photo reuse ≤2, leak baselines exact (search.html
+passport 0 / month-end 3; family-search.html diagnostic 0 / passport 4),
+"46.8" nowhere. Interaction regression: 0 dead controls, 0 JS errors on
+click at both widths (74 composer controls, 17 share controls, 16/16
+housing chips, fr-navigator narrow + Tous/Partout resets, EN navigator
+filters, forms). Live verification on deployment 5423bf95 by title/strip/
+content: index, aging hub (local + strip check), guide-paying-home-care,
+guide-legal-help, fr-guide-procuration, fr-region-nord, housing-finder,
+caregiver-ask (member room), region-ottawa. Launch build rebuilt locally
+to parity, NOT deployed. Gates unchanged: Circle trial, lawyer, CA$495
+(unapproved test figure), moderator, founding gate, French bilingual
+review — none touched or claimed. Domain: DEFERRED — parked, nothing
+registered or researched. Full report:
+~/workspace/goals/managed-care-documentation-service-for-group-homes/files/community-v18-build-2026-12-22/BUILD.md
