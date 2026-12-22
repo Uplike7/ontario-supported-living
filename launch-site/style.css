@@ -655,3 +655,25 @@ button.fchip:hover{background:#f1f1ee}button.fchip.on:hover{background:#3a3633}
 .composer-note b{color:var(--ink)}
 .reels{scroll-snap-type:x mandatory;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}
 .reels>*{scroll-snap-align:start}
+
+/* V19: community-first visual system across existing page templates. */
+:root{--bg:#fafaf8;--surface:#fff;--well:#f1f4f0;--ink:#202724;--ink2:#414e47;--faint:#59635e;--line:#dce2dc;--line2:#ccd7ce;--primary:#235b48;--primary-fg:#fff;--accent:#235b48;--accent-t:#235b48;--vio:#235b48;--vio-d:#235b48;--vio-s:#e6eee8;--r-panel:8px;--r-row:6px;--r-ctl:7px;--shadow-xs:none;--shadow-lift:none;--shadow-cap:none;--shadow-thumb:none;--shadow-well:none}
+body{font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+.display,.sheet .shead h1,.doortitle,.typocover .tb,.storytile{font-family:inherit;letter-spacing:-.035em}
+.top{background:var(--bg)}.logo .nm{font-size:17px}.mark{background:var(--primary)}
+.btn:hover{background:#194936}.btn.grey:hover{background:var(--well)}
+.shell{grid-template-columns:230px minmax(0,1fr) 280px;gap:0;max-width:1440px}
+.shell>.side{border-right:1px solid var(--line);padding-right:16px}
+.shell>.main{padding-inline:28px}.shell>.rail{border-left:1px solid var(--line);padding-left:20px}
+.nrow .nic{background:transparent;border:0;width:24px;height:30px}
+.nrow.on,.nrow:hover,.srow:hover{background:#e6eee8;color:var(--primary);box-shadow:none}
+.nrow.on .nic{background:transparent;color:var(--primary)}
+.side h4,.rail h4{font-size:13px;letter-spacing:0;text-transform:none}
+.feed{gap:0}.feed>.post{background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;padding-block:22px;box-shadow:none}
+.post h3{font-size:20px;letter-spacing:-.025em}.post .pad{padding-inline:0}.post .pinbar{padding-inline:0}
+.hero,.sheet,.ghead,.doorpanel{box-shadow:none}
+.pmain .hero{background:transparent;border:0;padding-inline:0}
+.rail .surface{background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0}
+.reels{mask-image:none;-webkit-mask-image:none}
+@media(max-width:1100px){.shell{grid-template-columns:200px minmax(0,1fr)}.shell>.rail{display:none}}
+@media(max-width:760px){.shell{display:block;padding-inline:16px}.shell>.side{display:none}.shell>.main{padding-inline:0}.post h3{font-size:19px}.display{font-size:30px}}

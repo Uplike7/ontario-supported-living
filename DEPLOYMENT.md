@@ -396,3 +396,83 @@ name throughout), TTY untouched. Focused regression: guides 22/23 one H1,
 baselines exact (search passport 0 / month-end 3; family-search diagnostic
 0 / passport 4); "46.8" absent; in-flow typocover pages (article-clocks,
 checklists) re-checked clean. Launch build rebuilt locally, NOT deployed.
+
+## V19 — 2026-12-22 (GPT's community-first homepage + visual language, deployed by Muse)
+
+Preview deployment 678431fe (branch main) verified live 2026-12-22.
+Source: GitHub PR #2, branch chatgpt/community-v19, merged to main at
+b1a8c39. GPT's commits (229e313..20820cb): public homepage redesigned as
+a responsive community-first feed; V19 homepage integrated into the
+preview generator; V19 visual language applied across shared page
+templates; public discovery / direct access to free guidance improved.
+Local mirror fast-forwarded eae5572 -> b1a8c39 (no history rewritten).
+
+What actually changed (diff eae5572..b1a8c39, 4 files): build.py (new
+generated-homepage hero copy "Find support. Share knowledge. Build
+better care.", an explore nav on the generated homepage, family reel
+rail on the join-linked rail now links straight to the guide pages, and
+— preview builds only — site/index.html is overwritten with the
+standalone community-home-v19.html); community-home-v19.html (new,
+standalone homepage: own inline CSS, noindex meta, title "Community —
+Ontario Supported Living"); site/index.html (regenerated to that file);
+site/style.css (+22 lines: V19 visual system — deep-green primary
+#235b48 replacing the violet accents, flatter panels, wider shell).
+
+Version strip: GPT did NOT bump it — every generated page still reads
+"Preview · V18" / "Aperçu · V18". The new standalone homepage carries no
+version strip at all; it is labelled "Preview · Public guides only.
+Private discussions are not open yet." and its footer reads "Preview
+only". noindex intact everywhere (meta on every page + live
+x-robots-tag: noindex, nofollow, noarchive response header).
+
+Full regression on the V19 build (115 preview pages): static pass —
+exactly one H1 per page, noindex + strip on every generated page, 0 dead
+internal links, 0 broken images, crisis box <=1 per page, hero photo
+reuse <=2, "46.8" nowhere. Rendered pass (headless Chromium, all 115
+pages x 1280/390): 0 horizontal overflow, 0 JS errors, one H1
+everywhere. Interaction regression — every V18 fix re-clicked: all 16
+member-room composer buttons open the honest "Posting opens at launch"
+panel (32 clicks, both widths, 0 errors); all 17 Share buttons respond
+(clipboard tier unreachable in the headless file:// context, so the
+final fallback message was exercised; the share handler code is
+untouched by this diff and no Share button exists on the family door);
+housing-finder's 16 chips genuinely re-filter with selection-specific
+text (result set honestly empty); fr-navigator counts 45 -> 15 (money)
+-> Tous 45 -> region 27 -> Partout 45; EN navigator 45 -> 15 -> 45;
+live-search leak baselines exact (search.html passport 0 / month-end 3;
+family-search.html diagnostic 0 / passport 4); all 8 forms (7 pages,
+operator-join carries 2) submit to the honest on-device confirmation.
+New homepage exercised: Save toggles and persists across reload
+(localStorage), Saved tab filters 5 -> 1, header search filters the
+feed, nonsense query shows the empty state. Homepage eyeballed at
+1280 + 390: a real community feed (nav rail, feed, right rail; bottom
+nav on mobile), not blank or broken. Aging hub eyeballed at both
+widths in the new visual language; the V18 typocover fix still holds
+(cover bounding box inside its band).
+
+Noted changes (GPT's design calls, reported not altered): (1) the new
+homepage has no preview version strip and no full crisis box — the
+crisis route on desktop is the right rail's "Need help now? Emergency
+and support routes / Immediate danger: 911" (the rail hides at <=1050px;
+on mobile the crisis route is the footer Help link and the bottom nav);
+every other page keeps its crisis strip/box unchanged. (2) The V19 CSS
+flattens shadows and re-colours the shared templates site-wide (violet
+-> deep green) — that is the stated intent of GPT's "visual language
+across shared page templates" commit. (3) In the LAUNCH build only, the
+homepage's Lessons reels now link directly to the guide pages instead
+of join.html, and "Open lessons" points at guidance.html (preview
+homepage is the standalone file, so this shows only in launch-site).
+
+Live verification on deployment 678431fe by byte-identity with the
+verified local build: index (the V19 homepage), aging.html,
+guide-paying-home-care.html, fr-guide-procuration.html,
+housing-finder.html, caregiver-ask.html and style.css all byte-identical
+live; titles + V18 strips + noindex confirmed on each. Only 2 files
+changed in the deploy (index.html, style.css); 198 already uploaded.
+Launch build rebuilt locally to parity (114 pages, sitemap 58 URLs —
+GPT had not rebuilt it; launch-site/index.html + launch-site/style.css
+updated by the rebuild), NOT deployed. Gates unchanged: Circle trial,
+lawyer, CA$495 (unapproved test figure), moderator, founding gate,
+French bilingual review — none touched or claimed. Domain: DEFERRED —
+parked. Full report:
+~/workspace/goals/managed-care-documentation-service-for-group-homes/files/community-v19-deploy-2026-12-22/REPORT.md
