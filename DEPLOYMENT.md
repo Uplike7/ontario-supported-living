@@ -249,3 +249,5 @@ DEFERRED by Captain's call 2026-12-22 — nothing registered. Better Design
 hosted calls this build: 4 (list-tools + 2 check-comprehension + 1 failed
 validation retry; cumulative December ≤89 of 300). Full report:
 ~/workspace/goals/managed-care-documentation-service-for-group-homes/files/community-v15-build-2026-12-22/REPORT.md
+
+V15 preview deployment verified live 2026-12-22: deployment 8b35910b (branch main); titles + "Preview · V15" / "Aperçu · V15" strips confirmed on index, region-northern-ontario, region-eastern-ontario, guide-leaving-hospital and fr-aging; x-robots-tag noindex intact.
