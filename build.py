@@ -2013,19 +2013,19 @@ fam_reels_data=[("DSO is the door","Written explainer · read it now","desk","gu
  ("Speaking up is in the rules","Written explainer · read it now","table","guide-rights.html","Rights"),
  ("Apply at 16, not 18","Written explainer · read it now","phone","guide-transition.html","Transitions")]
 def fam_reel_rail(href="family-watch.html"):
-    r="".join(f'''<a class="reel" href="{href}"><span class="rimg">{fam_scene(lab,k,480,300)}</span>
+    r="".join(f'''<a class="reel" href="{g if href == 'join.html' else href}"><span class="rimg">{fam_scene(lab,k,480,300)}</span>
      <span class="rcap"><b>{t}</b><small>{s}</small></span></a>''' for t,s,k,g,lab in fam_reels_data)
-    return f'''<section><div class="secthead"><h2>Lessons</h2><a href="{href}">Open lessons</a></div>
+    return f'''<section><div class="secthead"><h2>Lessons</h2><a href="{'guidance.html' if href == 'join.html' else href}">Open lessons</a></div>
     <div class="reels">{r}</div>
     <p style="font-size:12.5px;color:var(--mut);padding:2px 2px 0">These topics are published as written guides you can read now. No video has been filmed and none is claimed — the artwork is illustrative cover art only.</p></section>'''
 
 write("index.html", page("Ontario families and small group-home operators, one community","feed", f'''
+<nav aria-label="Explore Ontario Supported Living" style="display:flex;flex-wrap:wrap;gap:12px 24px;padding:18px 0;border-bottom:1px solid var(--line2);font-weight:650"><a href="join.html">Community</a><a href="guidance.html">Discover</a><a href="navigator.html">Funding tools</a><a href="checklists.html">Checklists</a><a href="services.html">Operator services</a><a href="jobs.html">Jobs</a></nav>
 <section class="hero">
- <p class="eyebrow">Ontario · Adult developmental services · Aging in place</p>
- <h1 class="display">A community for Ontario families and small group-home operators</h1>
- <p class="stand">Small homes, shared know-how — and a real home for the families who love the people in them. Guidance is public and free. The community is private, and its doors are permission walls, not labels — one private door per person. Everything member-written is reviewed before it appears; only host announcements and occasional screened events are shared.</p>
+ <h1 class="display">Find support. Share knowledge. Build better care.</h1>
+ <p class="stand">Find practical Ontario resources, connect with people who understand your experience, and discover tools and services for everyday care. Public guidance is free. Private family and operator spaces are separate, with one door per person and moderated discussions.</p>
  <div class="metaline"><span><b>Free</b> — guidance and community</span><span><b>In formation</b> — no members yet</span><span><b>Never</b> an emergency line</span></div>
- <div class="btnrow"><a class="btn" href="family-join.html">I&rsquo;m a family member — join the family door</a><a class="btn grey" href="operator-join.html">I run a home — request a seat</a></div>
+ <div class="btnrow"><a class="btn" href="family-join.html">Explore family support</a><a class="btn grey" href="operator-join.html">Explore operator community</a></div>
  <p style="margin-top:12px;font-size:14.5px"><a href="aging.html" style="color:var(--vio-d);font-weight:750">Aging in place, or caring for a senior?</a> <span style="color:#3d3d38">Start at the new seniors &amp; caregivers entry.</span></p>
 </section>
 <div class="herophoto">{houses_svg()}<span class="covtag">Illustrative photograph — not a member home</span></div>
