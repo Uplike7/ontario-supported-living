@@ -374,3 +374,25 @@ to parity, NOT deployed. Gates unchanged: Circle trial, lawyer, CA$495
 review — none touched or claimed. Domain: DEFERRED — parked, nothing
 registered or researched. Full report:
 ~/workspace/goals/managed-care-documentation-service-for-group-homes/files/community-v18-build-2026-12-22/BUILD.md
+
+V18 fix pass (2026-12-22, commit e556c2e, deployment 6ea1ee35): post-audit
+surgical pass. Audit S1 fixed — the aging/fr-aging typographic covers no
+longer clip: site/style.css now scopes `.photoband:has(.typocover){height:auto}`
+and `.photoband .typocover{aspect-ratio:auto!important}`, so the cover flows
+at natural height inside the band instead of rendering 504px tall inside the
+210px overflow-hidden band. Pixel-verified locally (element screenshots at
+1280/390, EN + FR: headline bounding box inside the band, dark-pixel content
+present) and live-verified by byte-identity: the deployed aging.html,
+fr-aging.html, both new guide pages and style.css are byte-identical to the
+verified local build; titles + "Preview · V18"/"Aperçu · V18" strips and
+x-robots-tag noindex confirmed live. Better Design readability items fixed
+in source: guide 22's ~60-word homemaking-eligibility sentence split into
+three (eligibility conditions unchanged) and OHIP expanded at first use
+("the Ontario Health Insurance Plan (OHIP)"); guide 23's ~65-word opening
+sentence split into four, facts unchanged; acronym check — ACE, ACTO and
+ARCH already spelled out at first use, "LTB" never used as an acronym (full
+name throughout), TTY untouched. Focused regression: guides 22/23 one H1,
+0 overflow, 0 JS errors at both widths; 0 dead internal links; leak
+baselines exact (search passport 0 / month-end 3; family-search diagnostic
+0 / passport 4); "46.8" absent; in-flow typocover pages (article-clocks,
+checklists) re-checked clean. Launch build rebuilt locally, NOT deployed.
