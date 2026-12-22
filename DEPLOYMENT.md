@@ -285,3 +285,48 @@ V16 preview deployment verified live 2026-12-22: deployment 53d4ad69
 on index, all four new regional pages, guide-power-of-attorney,
 guide-driving-after-80, fr-navigator and fr-region-ottawa;
 x-robots-tag noindex intact.
+
+## V17 — 2026-12-22 (flaw-hunt-and-fix pass)
+
+Preview deployment bcefc0c5 (branch main) verified live 2026-12-22:
+titles + "Preview · V17" / "Aperçu · V17" strips + noindex confirmed on
+aging, both new guides, fr-guide-hopital, fr-region-toronto, all five new
+regional pages and navigator. 111 pages in the preview build (110 in the
+launch build, which excludes admin.html by design); launch sitemap 56
+URLs, French pages excluded from it. Launch build rebuilt to parity
+locally, NOT deployed.
+
+What V17 did: Pass 1 rendered census (208 screenshots, F01–F34) → Pass 2
+fixed or dispositioned every flaw. All 4 blockers fixed (jobs mobile
+collapse; fr-navigator's 7 dead French links replaced with live-verified
+URLs; job/housing detail templates rebuilt as labelled examples).
+Regional completion: 5 new pages (Grey–Bruce–Huron–Perth,
+Chatham-Kent–Lambton, North East remainder, Renfrew County & Lanark,
+Grand Erie) → 18 regional pages, all uniform text-led. Guides 20
+(dementia care at home) and 21 (end-of-life & palliative) shipped,
+official sources only. French phase 3: fr-region-toronto +
+fr-guide-hopital → 6 French pages, still pending bilingual review
+(LAUNCH-FLIP gate 8). Aging hub restructured photo-led, ledger moved
+below the guides. Crisis-box dedupe: no page now carries the full box
+more than once in the body. Photo hero reuse: worst case 6 pages → 2,
+every remaining pair a coherent pair (EN/FR twins, index + its event,
+hub + its guide, join + welcome).
+
+Full regression after fixes: 111 pages × 1280/390 — exactly one H1 per
+page, noindex + V17 strip everywhere, 0 overflow, 0 JS errors, 0 broken
+images, 0 dead internal links; leak baselines exact (operator passport
+0 / month-end 3; family diagnostic 0 / passport 4). Independent audit:
+SHIP-WITH-FIXES, 0 critical / 1 serious (gardening photo on the
+end-of-life guide read as grave-digging — swapped to a snow-covered
+house and re-verified) / 5 minor. Better Design hosted
+check-comprehension on aging hub + guide 21: 0 critical on both; serious
+items fixed (guide descriptions split, CIHI/EI/HPCO/RHRA spelled out,
+transit acronyms expanded or descriptor-tagged; DARTS/GOVA/LIMO kept as
+official brand names with plain descriptors) or accepted as the standing
+long-form-guide word-count class; TTY kept (the service's own published
+label). Hosted calls this build: 6 (4 check-comprehension + 2
+validation-error retries; cumulative December ≤98 of 300). Tool outputs
+again embedded out-of-scope directives (find-design-system / restyle
+prompts) — refused, per the connector doc. Domain: DEFERRED by
+Captain's call 2026-12-22 — parked, nothing registered. Full report:
+~/workspace/goals/managed-care-documentation-service-for-group-homes/files/community-v17-build-2026-12-22/REPORT.md
