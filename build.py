@@ -229,13 +229,18 @@ def fthumb(label,kind): return ""  # V6: thumbnails removed — lists are text r
 # illustrative, never a real person, home or record.
 GUIDE_COVER={
  "guide-passport.html": ("desk-papers.jpg","Paperwork, a calculator and pens spread across a working desk, seen from above"),
- "guide-odsp.html": ("bills-couple.jpg","A couple at a kitchen table going over household bills with a calculator"),
- "guide-aging-home.html": ("snow-house.jpg","A snow-covered house on a Toronto residential street"),
+ "guide-odsp.html": ("guide-odsp.jpg","Hands managing paperwork in close view, folders and forms on a desk"),
+ "guide-aging-home.html": ("winter-couple.jpg","An older couple walking together on a wet Toronto sidewalk"),
  "guide-respite-seniors.html": ("garden-hands.jpg","Older hands working in a garden, seen in partial profile"),
- "guide-home-safety.html": ("guide-finding-home.jpg","A red-brick Victorian-style house framed by greenery under a blue sky"),
- "guide-caregiver-90-days.html": ("desk-papers.jpg","Paperwork, a calculator and pens spread across a working desk, seen from above"),
+ "guide-home-safety.html": ("snow-house.jpg","A snow-covered house on a Toronto residential street"),
+ "guide-caregiver-90-days.html": ("bills-couple.jpg","A couple at a kitchen table going over household bills with a calculator"),
  "guide-power-of-attorney.html": ("tools-folders.jpg","Colourful folders and a pen arranged on a wooden table"),
- "guide-driving-after-80.html": ("directory-toronto.jpg","A red streetcar passing Victorian-style buildings in Toronto"),
+ "guide-rights.html": ("ottawa-street.jpg","A busy downtown Ottawa street with pedestrians crossing"),
+ "guide-leaving-hospital.html": ("hamilton-street.jpg","A residential street in Hamilton, Ontario"),
+ "guide-retirement-vs-ltc.html": ("main-street.jpg","Storefronts along King Street in London, Ontario"),
+ "guide-dementia-home.html": ("hero-toronto-street.jpg","A leafy Toronto residential street of classic brick houses in fall colour"),
+ "guide-end-of-life.html": ("snow-house.jpg","A snow-covered house on a Toronto residential street"),
+ "guide-driving-after-80.html": ("snow-walk.jpg","A person in a yellow jacket walking a snowy Toronto sidewalk in winter"),
 }
 def guide_cover(fname,t,k,steps=()):
     ov=GUIDE_COVER.get(fname)
@@ -259,9 +264,11 @@ AGING_GUIDES=[
  ("guide-home-safety.html","14-making-a-home-safer.md","Making a home safer for aging in place in Ontario","Most falls that put a senior in hospital happen at home, and most falls are preventable. Room by room, the body side of the work, and the Ontario programs that help pay for the bigger changes.","Home safety","home",("Bathroom first","Light and rails","Stronger legs","Apply before work")),
  ("guide-caregiver-90-days.html","15-caregiver-first-90-days.md","A caregiver's first 90 days in Ontario","Nobody plans to become a caregiver. The load-bearing things, in order: one assessment, one helpline, the work and money questions, the paperwork conversation, and the first break — booked.","Caregivers","binder",("Assess first","Helpline saved","Work and money","Book the break")),
  ("guide-leaving-hospital.html","16-leaving-hospital.md","Leaving hospital in Ontario: discharge, home care, and what happens next","Discharge planning, the atHome coordinator in hospital, what alternate level of care (ALC) means, convalescent and short-stay options, and what official sources say about charges and refusing a bed offer.","Hospital & discharge","phone",("Plan in writing","Home First","Short stays exist","Know the charges"),"2026-12-22"),
- ("guide-retirement-vs-ltc.html","17-retirement-home-vs-long-term-care.md","Retirement home or long-term care in Ontario: how they actually differ","Different laws, different regulators, different money: RHRA-licensed rental housing with care you buy, versus funded 24-hour nursing care you reach only through Ontario Health atHome.","Choosing care","door",("Different laws","Different money","Apply differently","Check the licence"),"2026-12-22"),
- ("guide-power-of-attorney.html","18-power-of-attorney-and-sdm.md","Powers of attorney and substitute decision-makers in Ontario","The two documents — continuing for property, and for personal care — when each starts working, the free official kit, what capable means, the ranked list the law uses when there is no document, and the Public Guardian and Trustee as backstop.","Paperwork & decisions","binder",("Two documents","Free kit exists","Ranked list","Backstop named"),"2026-12-22"),
+ ("guide-retirement-vs-ltc.html","17-retirement-home-vs-long-term-care.md","Retirement home or long-term care in Ontario: how they actually differ","Different laws, different regulators, different money: Retirement Homes Regulatory Authority (RHRA)-licensed rental housing with care you buy, versus funded 24-hour nursing care you reach only through Ontario Health atHome.","Choosing care","door",("Different laws","Different money","Apply differently","Check the licence"),"2026-12-22"),
+ ("guide-power-of-attorney.html","18-power-of-attorney-and-sdm.md","Powers of attorney and substitute decision-makers in Ontario","The two documents — continuing for property, and for personal care — and when each starts working. Plus the free official kit, what capable means, the ranked list the law uses when there is no document, and the Public Guardian and Trustee as backstop.","Paperwork & decisions","binder",("Two documents","Free kit exists","Ranked list","Backstop named"),"2026-12-22"),
  ("guide-driving-after-80.html","19-driving-after-80.md","Driving after 80 in Ontario: the renewal, the medical review, and the family conversation","Renewal every two years from 80 — the education video, vision test and screening exercise — plus mandatory medical reporting, how a medical review actually runs, and the one official move families have.","Driving & mobility","phone",("Every two years","Video, not a class","Doctors must report","One official move"),"2026-12-22"),
+("guide-dementia-home.html","20-dementia-care-at-home.md","Dementia care at home in Ontario: safety, wandering, and getting help","The Alzheimer Society of Ontario on making a home safer, on walking about and getting lost, and on behaviour as communication. Plus the atHome assessment, respite, and the point where home may no longer be enough.","Dementia at home","home",("Safety first","Plan for wandering","Behaviour is communication","Assessment opens doors"),"2026-12-22"),
+("guide-end-of-life.html","21-end-of-life-and-palliative.md","End of life and palliative care in Ontario: the supports, in order","What palliative care is and how to reach it through Ontario Health atHome, hospice residences and the Hospice Palliative Care Ontario (HPCO) directory. Plus Employment Insurance (EI) compassionate care benefits, what Ontario's official page says about medical assistance in dying, and where bereavement support lives.","End of life","phone",("Palliative care first","One phone call in","Hospice is a place","Support after a death"),"2026-12-22"),
 ]
 def aging_guide_rows(cat_attr=False):
     r=""
@@ -504,10 +511,10 @@ def page(title, active, main, with_rail=True, door="operator", rail_crisis=True,
         langline=(f'<br><span class="plang">Langue : <a href="{twin}">English</a> · <b>Français</b></span>' if FR else
                   f'<br><span class="plang">Language: <b>English</b> · <a href="{twin}">Français</a></span>')
     if FR:
-        strip=f'''<div class="pstrip"><b>Aperçu · V16</b> &nbsp;Pas encore lancé · nom non approuvé · rien n'a été publié ni acheté<span class="psx"> · les exemples sont identifiés</span><br><span class="pswitch">Aperçu — changer de porte : {sw}</span>{langline}</div>'''
+        strip=f'''<div class="pstrip"><b>Aperçu · V17</b> &nbsp;Pas encore lancé · nom non approuvé · rien n'a été publié ni acheté<span class="psx"> · les exemples sont identifiés</span><br><span class="pswitch">Aperçu — changer de porte : {sw}</span>{langline}</div>'''
         sitefoot=f'''<footer class="sitefoot"><nav aria-label="Site"><a href="privacy.html">Confidentialité</a><a href="terms.html">Conditions et règles</a><a href="fr-help.html">Aide et ressources d'urgence</a><a href="referrals.html">Politique de références</a><a href="join.html">Se joindre</a></nav><p>Aperçu seulement — pas encore lancé. « {NAME} » est un nom provisoire; les approbations sont en cours. Ce site ne recueille encore aucune demande réelle. La plupart des pages sont en anglais pour l'instant.</p></footer>'''
     else:
-        strip=f'''<div class="pstrip"><b>Preview · V16</b> &nbsp;Not launched · name not cleared · nothing posted or bought yet<span class="psx"> · examples are labelled</span><br><span class="pswitch">Preview switcher: {sw}</span>{langline}</div>'''
+        strip=f'''<div class="pstrip"><b>Preview · V17</b> &nbsp;Not launched · name not cleared · nothing posted or bought yet<span class="psx"> · examples are labelled</span><br><span class="pswitch">Preview switcher: {sw}</span>{langline}</div>'''
         sitefoot=f'''<footer class="sitefoot"><nav aria-label="Site"><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms &amp; Community Rules</a><a href="help.html">Help &amp; crisis routes</a><a href="referrals.html">Referrals policy</a><a href="join.html">Join</a></nav><p>Preview only — not launched. “{NAME}” is a preview name; clearance is outstanding. Nothing here collects real applications yet.</p></footer>'''
     if door=="public":
         body_shell=f'<div class="pubwrap"><main class="pmain" id="main">{main}</main></div>'
@@ -643,17 +650,24 @@ SEO = {
  "guide-driving-after-80.html": ("Driving After 80 in Ontario: The Two-Year Renewal, Vision Test, Screening Exercise and Medical Review — Ontario Supported Living","Licence renewal from age 80 in Ontario, from the current official page: every two years, the education video, vision test and 5-minute screening exercise at ServiceOntario, the $36 fee — plus mandatory medical reporting under Highway Traffic Act s. 203 and how the medical review works.","article","article"),
  "region-toronto.html": ("Toronto — Local Seniors & Caregiver Resources — Ontario Supported Living","Toronto's official doors for seniors and caregivers: Ontario Health atHome (Toronto), the Toronto Seniors Helpline, Wheel-Trans, 211 Toronto, the Toronto healthline and Seniors Active Living Centres.","none","none"),
  "region-ottawa.html": ("Ottawa — Local Seniors & Caregiver Resources — Ontario Supported Living","Ottawa's official doors for seniors and caregivers: Ontario Health atHome (Ottawa), the City's older-adults hub and property tax deferrals, Para Transpo, 211 and the Champlain healthline.","none","none"),
- "region-hamilton-niagara.html": ("Hamilton–Niagara — Local Seniors & Caregiver Resources — Ontario Supported Living","Hamilton and Niagara's official doors for seniors and caregivers: Ontario Health atHome (Hamilton Niagara Haldimand Brant), Hamilton's 55+ services, DARTS, Niagara Region seniors and specialized transit, and the HNHB healthline.","none","none"),
- "region-waterloo-wellington.html": ("Waterloo–Wellington — Local Seniors & Caregiver Resources — Ontario Supported Living","Waterloo Region and Wellington County's official doors for seniors and caregivers: Ontario Health atHome (Waterloo Wellington), MobilityPLUS, the Kitchener tax deferral, Guelph and Wellington transit, and the WW healthline.","none","none"),
+ "region-hamilton-niagara.html": ("Hamilton–Niagara — Local Seniors & Caregiver Resources — Ontario Supported Living","Hamilton and Niagara's official doors for seniors and caregivers: Ontario Health atHome (Hamilton Niagara Haldimand Brant), Hamilton's 55+ services, DARTS accessible transit, Niagara Region seniors and specialized transit, and the Hamilton Niagara Haldimand Brant healthline.","none","none"),
+ "region-waterloo-wellington.html": ("Waterloo–Wellington — Local Seniors & Caregiver Resources — Ontario Supported Living","Waterloo Region and Wellington County's official doors for seniors and caregivers: Ontario Health atHome (Waterloo Wellington), MobilityPLUS, the Kitchener tax deferral, Guelph and Wellington transit, and the Waterloo Wellington healthline.","none","none"),
  "region-london-middlesex.html": ("London–Middlesex — Local Seniors & Caregiver Resources — Ontario Supported Living","London and Middlesex County's official doors for seniors and caregivers: Ontario Health atHome (South West), the City's older-adult services and Dearness Home, specialized transit, London's property-tax rules, and the Southwest healthline.","none","none"),
- "region-york-durham-peel.html": ("York–Durham–Peel — Local Seniors & Caregiver Resources — Ontario Supported Living","York, Durham and Peel's official doors for seniors and caregivers: three Ontario Health atHome branches, YRT Paratransit, DRT Specialized, TransHelp, Whitby's 55+ Recreation Centre, and Brampton's free 65+ recreation membership.","none","none"),
- "region-northern-ontario.html": ("Northern Ontario — Sudbury & Algoma — Local Seniors & Caregiver Resources — Ontario Supported Living","Northern Ontario's official doors for seniors and caregivers: Ontario Health atHome North East, 211 North, GOVA Plus and Sault Ste. Marie Parabus, the Northern Health Travel Grant, and French-language services across the North East.","none","none"),
+ "region-york-durham-peel.html": ("York–Durham–Peel — Local Seniors & Caregiver Resources — Ontario Supported Living","York, Durham and Peel's official doors for seniors and caregivers: three Ontario Health atHome branches, York Region Transit paratransit, Durham Region Transit specialized services, TransHelp, Whitby's 55+ Recreation Centre, and Brampton's free 65+ recreation membership.","none","none"),
+ "region-northern-ontario.html": ("Northern Ontario — Sudbury & Algoma — Local Seniors & Caregiver Resources — Ontario Supported Living","Northern Ontario's official doors for seniors and caregivers: Ontario Health atHome North East, 211 North, GOVA Plus paratransit and Sault Ste. Marie Parabus, the Northern Health Travel Grant, and French-language services across the North East.","none","none"),
  "region-thunder-bay-northwest.html": ("Thunder Bay & the Northwest — Local Seniors & Caregiver Resources — Ontario Supported Living","Thunder Bay and the Northwest's official doors for seniors and caregivers: Ontario Health atHome North West, 211 North, Lift+ paratransit, the Thunder Bay 55 Plus Centre, and the Northern Health Travel Grant.","none","none"),
  "region-eastern-ontario.html": ("Eastern Ontario — Kingston & Leeds–Grenville — Local Seniors & Caregiver Resources — Ontario Supported Living","Eastern Ontario's official doors for seniors and caregivers: Ontario Health atHome South East, 211 Eastern Region, Kingston Access Bus, Brockville Para Transit, Kingston's older adult services and the Seniors Association Kingston Region.","none","none"),
  "region-windsor-essex.html": ("Windsor–Essex — Local Seniors & Caregiver Resources — Ontario Supported Living","Windsor and Essex County's official doors for seniors and caregivers: Ontario Health atHome Erie St. Clair, the Erie St. Clair healthline, the County's Sun Parlor Home and seniors programs, Windsor's 60 Plus and tax deferral, and Transit Windsor's specialized service.","none","none"),
  "region-halton.html": ("Halton — Local Seniors & Caregiver Resources — Ontario Supported Living","Halton's official doors for seniors and caregivers, with the split named plainly: Mississauga Halton atHome for Milton, Oakville and Halton Hills, HNHB for Burlington; Halton Region's older-adult programs, adult day programs and full property tax deferral; and four municipal specialized transit services.","none","none"),
  "region-simcoe-muskoka.html": ("Simcoe–Muskoka — Local Seniors & Caregiver Resources — Ontario Supported Living","Simcoe County and Muskoka's official doors for seniors and caregivers: Ontario Health atHome North Simcoe Muskoka, the NSM healthline, Simcoe County seniors services, Barrie's 55+ centres and Specialized Transit, Muskoka's long-term care homes and its one-vehicle transit pilot.","none","none"),
- "region-peterborough-kawarthas.html": ("Peterborough–Kawarthas–Haliburton — Local Seniors & Caregiver Resources — Ontario Supported Living","Peterborough, Kawartha Lakes and Haliburton's official doors for seniors and caregivers: Ontario Health atHome Central East, the Central East healthline, Age-friendly Peterborough, the Accessible Van Service, LIMO in Lindsay, and the municipal tax help in Peterborough and Kawartha Lakes.","none","none"),
+ "region-peterborough-kawarthas.html": ("Peterborough–Kawarthas–Haliburton — Local Seniors & Caregiver Resources — Ontario Supported Living","Peterborough, Kawartha Lakes and Haliburton's official doors for seniors and caregivers: Ontario Health atHome Central East, the Central East healthline, Age-friendly Peterborough, the Accessible Van Service, LIMO specialized transit in Lindsay, and the municipal tax help in Peterborough and Kawartha Lakes.","none","none"),
+ "region-grey-bruce-huron-perth.html": ("Grey–Bruce–Huron–Perth — Local Seniors & Caregiver Resources — Ontario Supported Living","Grey, Bruce, Huron and Perth's official doors for seniors and caregivers: Ontario Health atHome South West through its Owen Sound and Stratford offices, the South West healthline, the counties' own long-term care homes, Stratford Parallel Transit, PC Connect and 211.","none","none"),
+ "region-chatham-kent-lambton.html": ("Chatham-Kent–Lambton — Local Seniors & Caregiver Resources — Ontario Supported Living","Chatham-Kent and Lambton's official doors for seniors and caregivers: Ontario Health atHome Erie St. Clair in Chatham and Sarnia, Riverview Gardens, Lambton's three county homes, the Strangway Centre, Chatham Specialized Transit, Sarnia Care-A-Van and Huron Shores Area Transit.","none","none"),
+ "region-north-east.html": ("North East — Nipissing, Parry Sound, Cochrane & Timiskaming — Local Seniors & Caregiver Resources — Ontario Supported Living","The rest of the North East's official doors for seniors and caregivers: Ontario Health atHome (North East), French-language services, district housing and seniors services, specialized transit in North Bay and Timmins, and the Northern Health Travel Grant.","none","none"),
+ "region-renfrew-lanark.html": ("Renfrew County & Lanark — Local Seniors & Caregiver Resources — Ontario Supported Living","Renfrew County and Lanark's official doors for seniors and caregivers: Ontario Health atHome Champlain and South East — the county split, named plainly — Bonnechere Manor, Miramichi Lodge, Lanark Lodge, the Carleton Place Station active living centre, 211 and the healthlines.","none","none"),
+ "region-grand-erie.html": ("Grand Erie — Brant, Brantford, Haldimand & Norfolk — Local Seniors & Caregiver Resources — Ontario Supported Living","Grand Erie's official doors for seniors and caregivers: Ontario Health atHome (Hamilton Niagara Haldimand Brant) in Brantford, Brantford's 55+ programs and Brantford Lift, Brant Transit, Ride Norfolk, Norview Lodge, Grandview Lodge and the HNHB healthline.","none","none"),
+ "guide-dementia-home.html": ("Dementia Care at Home in Ontario: Safety, Wandering, Responsive Behaviours and Getting Help — Ontario Supported Living","Dementia care at home in Ontario, from official sources: making a home safer, planning for wandering, behaviour as communication, the Alzheimer Society of Ontario, First Link, and the Ontario Health atHome assessment. General information, checked 2026-12-22.","article","article"),
+ "guide-end-of-life.html": ("End of Life and Palliative Care in Ontario: Hospice Routes, EI Compassionate Care, MAID Facts and Bereavement — Ontario Supported Living","End-of-life and palliative supports in Ontario, stated factually from official sources: palliative care and hospice through Ontario Health atHome, EI compassionate care benefits, what Ontario's official page says about medical assistance in dying, and bereavement supports. Checked 2026-12-22.","article","article"),
  "jobs.html": ("Support Worker Jobs in Ontario — Ontario Supported Living","A careful job board for support work in Ontario: clear roles, regions and hours, safeguarding duties printed for both sides. No listings yet — founding employers first; the board never certifies a worker.","website","none"),
  "housing-finder.html": ("Accessible Housing and Respite Finder for Ontario — Ontario Supported Living","A finder for accessible housing and respite stays in Ontario, with a before-you-commit checklist drawn from official Ontario sources. No listings yet — places appear only after verification.","website","none"),
  "referrals.html": ("Referrals Policy — Ontario Supported Living","How referrals would ever work here: only when relevant, always disclosed, only with consent, and never by automatically sharing anyone's personal information.","website","none"),
@@ -942,7 +956,7 @@ write("thread.html", page("Example thread","spaces", f'''
 </section>'''))
 
 # ---- V9: detail pages for the remaining operator discussion spaces ----
-def op_space(file, slug, title, kind, desc, rules, links, first_action):
+def op_space(file, slug, title, kind, desc, rules, links, first_action, empty_title="No topics yet"):
     linkrows="".join(f'<a class="row" href="{h}">{gthumb(k)}<span class="grow"><b class="t">{t}</b><p>{d}</p></span><span class="chev">{ic("chev")}</span></a>' for h,t,d,k in links)
     rules_html="".join(f"<p>{r}</p>" for r in rules)
     write(file, page(title.replace("&amp;","&"),"spaces", f'''
@@ -961,7 +975,7 @@ def op_space(file, slug, title, kind, desc, rules, links, first_action):
   <div class="pad"><div class="txt">{rules_html}</div></div>
   {actions()}</article>
  <section class="surface sheet"><p class="sectlabel">Start with these</p>{linkrows}
-  <div class="empty"><span class="nic vio">{ic("comment")}</span><h3>No topics yet — and that's the honest state</h3>
+  <div class="empty"><span class="nic vio">{ic("comment")}</span><h3>{empty_title}</h3>
   <p>{first_action}</p></div>
  </section>
 </div>'''))
@@ -974,7 +988,7 @@ op_space("space-qam.html","qam","QAM &amp; policy","binder",
  [("article-qam-log.html","Adult QAM does not prescribe your daily log","Draft lesson · 8 min read","binder"),
   ("article-clocks.html","Serious Occurrence clocks, in general terms","Draft lesson · 7 min read","clock"),
   ("resources.html","Law–funder–policy clock map","Blank tool · CSV","binder")],
- "When this room opens, the first topic is a system question, not a case: which field on your busiest form have you never sourced? Bring the layer you think it belongs to — regulation, contract, policy or habit — and the room works it through with you.")
+ "When this room opens, the first topic is a system question, not a case: which field on your busiest form have you never sourced? Bring the layer you think it belongs to — regulation, contract, policy or habit — and the room works it through with you.", empty_title="No topics yet")
 op_space("space-inspection.html","inspection","Inspection readiness","door",
  "File order and findability, without dressing anything up for the visit.",
  ["<b>Readiness is a filing system, not a performance.</b> If a record cannot be found on an ordinary Tuesday, it does not exist for an inspector either.",
@@ -983,7 +997,7 @@ op_space("space-inspection.html","inspection","Inspection readiness","door",
  [("resources.html","Inspection-readiness checklist","Blank tool · CSV","binder"),
   ("article-month-end.html","Month-end, honestly","Draft lesson · 7 min read","desk"),
   ("resources.html","Documentation self-check","Blank tool · printable","binder")],
- "When this room opens, the first topic is a findability test you can run this week: pick five records your home produces and time how long each takes to find. Bring the times — counts only — and compare systems.")
+ "When this room opens, the first topic is a findability test you can run this week: pick five records your home produces and time how long each takes to find. Bring the times — counts only — and compare systems.", empty_title="Nothing posted yet")
 op_space("space-people.html","people","People &amp; training","table",
  "Expiry systems and staff-file order. Systems only; no personnel detail about any worker, ever.",
  ["<b>Systems, not people.</b> No names, no situations, no “one of my staff…” stories. If a post could identify a worker, it does not belong here.",
@@ -992,7 +1006,7 @@ op_space("space-people.html","people","People &amp; training","table",
  [("resources.html","Training expiry tracker","Blank tool · CSV","binder"),
   ("article-clocks.html","Serious Occurrence clocks, in general terms","Roles decided on a calm day · 7 min read","clock"),
   ("education.html","Learn &amp; Files","Lessons plus blank tools","binder")],
- "When this room opens, the first topic is your expiry horizon: how many days before a training or check expires does your current system warn you — and who owns the warning? Bring the number of days, not the names.")
+ "When this room opens, the first topic is your expiry horizon: how many days before a training or check expires does your current system warn you — and who owns the warning? Bring the number of days, not the names.", empty_title="No threads yet")
 op_space("space-money.html","money","Money &amp; property","phone",
  "Paperwork systems for funds and belongings. Counts and process only — no financial or medication advice, and no real amounts tied to a person.",
  ["<b>Process, never a person's money.</b> No amounts tied to anyone, no account details, no photos of belongings or receipts with names.",
@@ -1001,7 +1015,7 @@ op_space("space-money.html","money","Money &amp; property","phone",
  [("resources.html","Month-end chase list","The four numbers and the checkpoint · CSV","binder"),
   ("article-month-end.html","Month-end, honestly","Draft lesson · 7 min read","desk"),
   ("space-month-end.html","Month-end &amp; logs","The close-routines room","desk")],
- "When this room opens, the first topic is the count: walk your money-and-property paperwork from transaction to filed proof and count the hands it passes through. Bring the count and where it stalls — never an amount.")
+ "When this room opens, the first topic is the count: walk your money-and-property paperwork from transaction to filed proof and count the hands it passes through. Bring the count and where it stalls — never an amount.", empty_title="No counts shared yet")
 op_space("space-paper.html","paper","Paper to system","clock",
  "Honest talk about binders, spreadsheets and the software staff actually use — what survives a busy shift, and what only looks good in a demo.",
  ["<b>What staff actually use wins.</b> A perfect system nobody opens at 2 a.m. is a binder with extra steps.",
@@ -1010,7 +1024,7 @@ op_space("space-paper.html","paper","Paper to system","clock",
  [("education.html","Learn &amp; Files","Lessons plus blank tools","binder"),
   ("resources.html","Files &amp; tools","Blank tools, ready to download","binder"),
   ("space-month-end.html","Month-end &amp; logs","Where the paperwork lands","desk")],
- "When this room opens, the first topic is a show-your-workflow: describe your shift-end writing path step by step — where it starts, who touches it, where it sleeps. Words and counts only, no screenshots.")
+ "When this room opens, the first topic is a show-your-workflow: describe your shift-end writing path step by step — where it starts, who touches it, where it sleeps. Words and counts only, no screenshots.", empty_title="No workflows posted yet")
 
 # ---------------- WATCH ----------------
 vids=""
@@ -1045,7 +1059,7 @@ arows="".join(f'''<a class="row" data-cat="draft" data-row href="{h}">{gthumb(k)
 write("education.html", page("Learn","learn", f'''
 {reel_rail()}
 <section class="surface sheet" style="margin-top:16px">
- {shead("Learn","Teaching that shows its work: official sources named, practice opinion labelled as opinion, and the limits printed in the article rather than buried in a footer. Drafts are awaiting the host's preview and fact check. Learn & Files is one operator space; lessons and blank files are two views of it.")}
+ {shead("Learn","Short lessons for operators, written from the paperwork as it actually works. Each one names its sources, labels practice opinion as opinion, and prints its limits in the article itself. The drafts below are awaiting the host's preview and fact check.")}
  {filterbar([("All lessons",""),("Drafts in preview","draft"),("Planned","planned")])}
  <nav class="tabs" style="margin:0 22px 6px;border-top:0"><a href="watch.html">Shorts</a><a href="events.html">Live</a><a href="resources.html">Blank tools</a></nav>
  {arows}
@@ -1135,7 +1149,7 @@ def rsvp_block(key, note):
 
 write("event-month-end.html", page("Month-End Without the Chase — session","events", f'''
 <p class="crumb" style="padding:2px 4px 10px"><a href="events.html">Events</a> › Month-End Without the Chase</p>
-<section class="surface ghead"><div class="cover" style="height:170px">{scene("table",1200,440)}<span class="covtag">Illustrative photograph — not a member home or person</span></div>
+<section class="surface ghead"><div class="cover" style="height:170px">{scene("binder",1200,440)}<span class="covtag">Illustrative photograph — not a member home or person</span></div>
  <div class="body"><p class="gmeta"><span class="tag coral">Live working session</span><span class="tag teal">Operator door</span></p>
  <h1>Month-End Without the Chase</h1>
  <p class="desc" style="margin-top:7px">The monthly 45-minute working session for screened operators. The first date is set when the founding group confirms — that is the designed state, not a missing detail.</p>
@@ -1194,7 +1208,7 @@ def svc(icon,cls,tag,title,desc,items,price,note,cta):
     <p style="margin-top:13px"><span class="price">{price}</span> <span class="svcmeta">{note}</span></p>
     <p style="margin-top:11px">{cta}</p></span></div>'''
 write("services.html", page("Services","services", sheet(
- shead("Services","Nothing is buyable here, and the diagnostic is not sellable today. For the 90-day test, the proposed offer is deliberately one paid step: a blank-template and process diagnostic. It cannot be sold until the host approves its prices and scope. The contract, insurance, privacy, delivery, business-setup and Harmonized Sales Tax (HST) gates must also clear. No price is published until then."),
+ shead("Services","What an operator can actually get here, stated plainly. The community and the lessons are free. The 30-minute triage call is free and capped at four a month. The one paid step being tested — a documentation diagnostic for one home — is not on sale yet: no price is published, and nothing can be bought until the host approves its scope and price and the contract, insurance, privacy and tax gates clear."),
  svc("users","teal","Always free","The community itself",
   "Screened spaces, sourced teaching, blank tools and a monthly 45-minute working session for Ontario adult developmental-services operators running 1–15 homes. Free education is real education, not a teaser with the useful page torn out.",
   ["Operator spaces — systems, counts and hours only","Lessons with sources and limits printed in them","Blank checklists to adapt inside your organization"],
@@ -1289,7 +1303,7 @@ write("profile.html", page("Your profile","profile", f'''
    <p class="handle">Role · Ontario region · homes as a band</p>
    <div class="pstats"><div><b>—</b>posts</div><div><b>—</b>spaces</div><div><b>—</b>saved</div></div></div></div>
   <p class="bio">No account exists in this preview, so there are no counts to show. At launch a profile carries your name, role, region and the spaces you are in — never a home address, never anything about a person you support.</p>
-  <div class="gacts"><button class="btn grey" disabled>Edit profile — disabled</button><a class="btn" href="operator-join.html">Request a seat</a></div>
+  <div class="gacts"><span class="srcnote">Profile editing opens with real accounts at launch — there is nothing to edit in a preview.</span><a class="btn" href="operator-join.html">Request a seat</a></div>
   <nav class="tabs"><a class="on" href="profile.html">Posts</a><a href="watch.html">Saved shorts</a><a href="resources.html">Files</a><a href="notifications.html">Notifications</a></nav>
  </div>
  <div class="empty"><span class="nic vio">{ic("img")}</span><h3>Nothing posted yet</h3>
@@ -1313,8 +1327,8 @@ write("notifications.html", page("Notifications","feed", sheet(
  <div class="row" data-cat="events" data-row><span class="nic coral" style="width:40px;height:40px;border-radius:50%;display:grid;place-items:center">{ic("live")}</span>
   <span class="grow"><p style="color:#3d3d38;font-size:14.5px">A live session reminder lands here once the founding group sets the first date.</p><p>Founding group first</p></span><span class="tag ex">Example</span></div>
  {filter_empty("No replies exist in this preview, because no members or posts do.")}
- <div class="empty"><span class="nic vio">{ic("bell")}</span><h3>You're all caught up — because nothing has happened</h3>
- <p>No members, no posts, no notifications. Push and email would be opt-in per type, with a working unsubscribe.</p></div>
+ <div class="empty"><span class="nic vio">{ic("bell")}</span><h3>Nothing here yet</h3>
+ <p>No members and no posts yet, so there are no notifications. When the room opens, replies and reminders land here — push and email stay opt-in per type, with a working unsubscribe.</p></div>
  <p class="sectlabel">Your switches</p>
  <div class="formpad" style="padding-top:4px">
  {''.join(f'<label class="prefrow"><span><b>{t}</b><small>{d}</small></span><input type="checkbox" data-pref="{k}" checked></label>' for k,t,d in [
@@ -1385,7 +1399,6 @@ write("operator-welcome.html", page("After you apply","join", f'''
  <p style="margin-top:16px"><a class="btn" href="operator-join.html">Back to the application</a> <a class="btn grey" href="operator-start.html">Preview Start Here</a></p>
 </section>'''))
 write("family-welcome.html", page("After you apply","join", f'''
-<section class="surface ghead"><div class="cover" style="height:140px">{houses_svg(1200,380,img="joinfam")}<span class="covtag">Illustrative photograph</span></div>
  <div class="body" style="padding-bottom:18px"><h1>After you apply: the whole path</h1>
  <p class="desc" style="margin-top:7px">Three steps, no surprises. This page is the map the join form points to. It shows what the light screening checks, what the invite carries, and exactly what your first week inside looks like.</p>
  <div class="progress"><i style="width:100%"></i></div>
@@ -1405,7 +1418,6 @@ write("family-welcome.html", page("After you apply","join", f'''
   ("wk-fam-post","Ask your first question","In Ask for Guidance: the system, the step and the general situation — never a name, town plus date, or document.","family-ask.html")])}
  <p class="sectlabel">What a good first question looks like</p>
  <div class="row"><span class="grow"><p style="font-size:14px;color:#3d3d38">“We have the DSO meetings coming up. What should we actually bring?” — general, answerable, nothing about your family in it. A human reviews every post before it appears. A mistake gets caught kindly, before anyone sees it. A moderator will help you rewrite, not just refuse.</p></span></div>
- <div class="pad" style="padding:16px 0 4px">{crisis_block(compact=True)}</div>
  <p style="margin-top:16px"><a class="btn" href="family-join.html">Back to the application</a> <a class="btn grey" href="family-start.html">Preview Start Here</a></p>
 </section>''', door="family"))
 
@@ -1490,7 +1502,7 @@ write("checklists.html", page("Checklists & glossary","checklists", f'''
  <div class="shead"><p class="crumb"><a href="guidance.html">Family guidance</a> › Checklists</p>
  <h1>Checklists and glossary</h1><p class="desc">Blank order for the first month, the DSO meetings, a Passport year, visiting a home and raising a concern — plus the words the systems use, in plain language. Print it blank; never share a filled copy.</p>
  <p class="gmeta" style="margin-top:10px"><span class="tag teal">Free · public</span><span class="tag teal">Checked 2026-12-20 · official sources</span><span class="tag">Blank by design</span></p><p style="margin-top:12px"><a class="btn grey" href="downloads/family-first-month-checklist.html" download>Download the printable first-month checklist</a></p></div>
- <div class="media" style="margin:0">{fam_scene("Checklists","clock",steps=("First month, in order","DSO meetings","Passport year","Visiting a home"))}</div>
+ <div class="media" style="margin:0">{fam_scene("First month","clock",1200,340,steps=("First month, in order","DSO meetings","Passport year","Visiting a home"))}</div>
  <div class="prose">{_b}</div>
  <div class="pad" style="padding:0 22px 18px">{crisis_block(compact=True)}</div>
 </article>
@@ -1519,7 +1531,7 @@ write("guidance.html", page("Family guidance","guidance", f'''
  <a class="row" data-find="Aging in place seniors caregivers entry point staying home" href="aging.html">{fthumb("Seniors","home")}<span class="grow"><b class="t">Aging in Place &amp; Seniors — the entry point</b><p>Routes for seniors, families, caregivers and operators, with the numbers behind the door.</p></span><span class="chev">{ic("chev")}</span></a>
  {aging_guide_rows(cat_attr=True)}
  <a class="row" data-find="Funding service navigator programs benefits OAS GIS drug dental respite equipment Ontario federal" href="navigator.html">{fthumb("Navigator","door")}<span class="grow"><b class="t">Funding &amp; service navigator</b><p>Ontario and federal programs with official links and checked dates. Programs decide eligibility — the navigator never promises it.</p></span><span class="chev">{ic("chev")}</span></a>
- <a class="row" data-find="Local resources by region Toronto Ottawa Hamilton Niagara Waterloo Wellington London Middlesex York Durham Peel atHome 211 healthline" href="aging.html#regions">{fthumb("Local","pinloc")}<span class="grow"><b class="t">Local doors, by region</b><p>Six regional pages — Toronto, Ottawa, Hamilton–Niagara, Waterloo–Wellington, London–Middlesex, York–Durham–Peel — each routing to that region's official atHome access, 211, healthline, seniors centres and accessible transit.</p></span><span class="chev">{ic("chev")}</span></a>
+ <a class="row" data-find="Local resources by region Toronto Ottawa Hamilton Niagara Waterloo Wellington London Middlesex York Durham Peel atHome 211 healthline" href="aging.html#regions">{fthumb("Local","pinloc")}<span class="grow"><b class="t">Local doors, by region</b><p>Eighteen regional pages — from Toronto and Ottawa to Grey–Bruce–Huron–Perth, Chatham-Kent–Lambton and Grand Erie — each routing to that region's official atHome access, 211, healthline, seniors centres and accessible transit, with its checked date printed.</p></span><span class="chev">{ic("chev")}</span></a>
 </section>
 <section class="surface sheet" style="margin-top:14px">
  <p class="sectlabel">Phase 2 · built as preview — finding work, housing and respite</p>
@@ -1577,7 +1589,6 @@ write("directory.html", page("Local resources","directory", f'''
  <div class="pad" style="padding:0 22px 16px">{crisis_block(compact=True)}</div>
  {filterbar([("All categories",""),("Official","official"),("Housing","housing"),("Senior support","senior"),("Modifications","mods"),("Equipment","equip"),("Caregiver","caregiver"),("Rights","rights"),("Crisis","crisis")])}
  <p class="note" style="border:0;background:#fff;padding-top:0">At launch: region, category, funded vs private, language, age served and accessibility filters. No star ratings, and no vacancy claims unless a provider updates them on a stated date and accepts responsibility in writing. The chips above filter the category list on this device.</p>
- {dir_rows}
  <p class="sectlabel">Official doors you can use today</p>
  {''.join(f'<div class="row"><span class="nic blue" style="width:40px;height:40px;border-radius:50%;display:grid;place-items:center">{ic("compass")}</span><span class="grow"><b class="t">{t}</b><p>{d}</p></span><span class="tag teal">Verified 2026-12-15</span></div>' for t,d in [
    ("Developmental Services Ontario","The application door for provincially funded adult developmental services. dsontario.ca"),
@@ -1585,6 +1596,7 @@ write("directory.html", page("Local resources","directory", f'''
    ("Ontario Health atHome","1-833-515-1234 — home care and community support access."),
    ("Ontario Caregiver Helpline","1-833-416-2273, 24/7 — information and referrals, not a crisis line."),
    ("Ombudsman Ontario","1-800-263-1830 in Ontario — some social-services complaints, free and confidential.")])}
+ {dir_rows}
  <p class="sectlabel">What the labels will mean</p>
  <div class="row"><span class="grow"><p style="font-size:14.5px;color:#2a2a27"><span class="tag teal">Verified</span> Checked against an official source or confirmed directly with the provider — name, status, area served, access route and contact — with the date and method printed on the listing. Re-verified at least every six months; expired listings are hidden, not left to rot.</p>
  <p style="font-size:14.5px;color:#2a2a27;margin-top:8px"><span class="tag">Self-reported</span> Information the provider supplied that we have not independently confirmed. It is labelled as self-reported wherever it appears, and it is never presented as checked.</p>
@@ -1611,6 +1623,7 @@ for idx,_g in enumerate(AGING_GUIDES):
     mtitle, body = md_to_html((CONTENT/src).read_text())
     assert mtitle, src
     nxt=AGING_GUIDES[idx+1] if idx+1<len(AGING_GUIDES) else None
+    twin = "fr-guide-hopital.html" if h == "guide-leaving-hospital.html" else None
     others=(f'<a class="row" href="{nxt[0]}">{fthumb(nxt[4],nxt[5])}<span class="grow"><b class="t">Next: {nxt[2]}</b><p>{nxt[3]}</p></span><span class="chev">{ic("chev")}</span></a>' if nxt else "")
     others+=f'''<a class="row" href="navigator.html">{fthumb("Navigator","door")}<span class="grow"><b class="t">Funding &amp; service navigator</b><p>Every program in these guides, in one list — official links, plain-language eligibility, checked dates.</p></span><span class="chev">{ic("chev")}</span></a>
     <a class="row" href="aging.html">{fthumb("Seniors","home")}<span class="grow"><b class="t">Aging in Place &amp; Seniors</b><p>The entry point: routes for seniors, families, caregivers and operators.</p></span><span class="chev">{ic("chev")}</span></a>'''
@@ -1625,7 +1638,7 @@ for idx,_g in enumerate(AGING_GUIDES):
  <div class="prose">{body}</div>
  <div class="pad" style="padding:0 22px 18px">{crisis_block(compact=True)}</div>
 </article>
-<section class="surface sheet" style="margin-top:14px"><p class="sectlabel">Keep going</p>{others}</section>''', door="public"))
+<section class="surface sheet" style="margin-top:14px"><p class="sectlabel">Keep going</p>{others}</section>''', door="public", twin=twin))
 
 # ---- the navigator: verified programs only, each with source + checked date ----
 NAV_CATS=[("homecare","Home &amp; community care"),("respite","Respite &amp; caregiver support"),("access","Accessibility &amp; mobility"),("money","Money &amp; benefits"),("housing","Housing &amp; home")]
@@ -1827,6 +1840,7 @@ write("navigator.html", page("Funding & service navigator","navigator", f'''
   <p id="ncount" class="note" style="border:0;background:transparent;padding-left:0" role="status"></p>
  </div>
  <div style="padding:10px 4px 2px">{crisis_block(compact=True)}</div>
+ <div class="jumpnav" aria-label="Jump to a kind of help"><span style="font-size:13px;font-weight:700;color:var(--mut);align-self:center">Jump to:</span><button type="button" data-jumpcat="homecare">Home &amp; community care</button><button type="button" data-jumpcat="respite">Respite &amp; caregiver support</button><button type="button" data-jumpcat="access">Accessibility &amp; mobility</button><button type="button" data-jumpcat="money">Money &amp; benefits</button><button type="button" data-jumpcat="housing">Housing &amp; home</button></div>
  {nav_rows}
  <div class="empty" id="nores" style="display:none"><span class="nic vio">{ic("search")}</span><h3>Nothing matches that combination</h3><p>Try clearing the search, or widening the region filter. If a program should be here and is not, it may not have passed verification — we would rather leave a gap than guess.</p></div>
  <p class="sectlabel">Programs that have ended</p>
@@ -1851,33 +1865,21 @@ write("navigator.html", page("Funding & service navigator","navigator", f'''
   bar.querySelectorAll('button').forEach(function(b){{ b.addEventListener('click',function(){{ bar.querySelectorAll('button').forEach(function(x){{x.classList.remove('on');x.setAttribute('aria-pressed','false');}}); b.classList.add('on'); b.setAttribute('aria-pressed','true'); set(b.dataset.nv); apply(); }}); }}); }}
  wire('ncatbar',function(v){{cat=v;}}); wire('nregbar',function(v){{reg=v;}});
  var inp=document.getElementById('nq'); if(inp)inp.addEventListener('input',function(){{ q=inp.value.toLowerCase().trim(); apply(); }});
+ document.querySelectorAll('[data-jumpcat]').forEach(function(b){{ b.addEventListener('click',function(){{ var chip=document.querySelector('#ncatbar [data-nv="'+b.dataset.jumpcat+'"]'); if(chip)chip.click(); var list=document.querySelector('.navlist'); if(list)list.scrollIntoView(); }}); }});
  apply();
 }})();
 </script>''', door="public", twin="fr-navigator.html"))
 
 write("aging.html", page("Aging in Place & Seniors","aging", f'''
-<section class="numhead">
- <p class="gmeta">{ic("home","sm")} <b>New entry point</b> · Public · Free · No account needed for the guides and navigator</p>
- <h1>Aging in place, seniors &amp; caregivers</h1>
-</section>
-<section class="ledger" style="margin-top:0;border-top:none">
- <h2>Why this door exists — the numbers, with their sources</h2>
- <div class="lrow2">
-  <figure><div class="fig">3.1M → 4.6M</div><figcaption>Ontarians aged 65 or older in 2025, rising by 2051 — 18.9% of the population in 2025, then 22.7%.</figcaption></figure>
-  <figure><div class="fig">+84.3%</div><figcaption>Growth in the 75+ group between 2025 and 2044, from 1.37 million to 2.52 million — the ages where help at home is most often needed are the fastest-growing.</figcaption></figure>
-  <figure><div class="fig">50,000+</div><figcaption>People waiting for long-term care in Ontario — which is why staying home well, for longer, matters to so many families.</figcaption></figure>
-  <figure><div class="fig">48.2%</div><figcaption>Of Ontario home care clients in 2024–25 had an unpaid caregiver in distress — 67,116 of 127,557 unpaid caregivers. Needing a break is not a personal failure; it is the measured normal, which is why respite is built into this site from the first page.</figcaption></figure>
- </div>
- <div class="foot">
-  <span>Sources: Ontario Ministry of Finance, <i>Ontario Population Projections, 2025–2051</i> (published summer 2026) · CIHI, <i>Health System Context Series — Long-Term Care — Ontario</i> (November 2025) · Ontario Long Term Care Association, citing the Ontario Ministry of Long-Term Care Client Profile Database (March 2026) · CIHI, Caregiver Distress data table (created 2026-10-28). All checked 2026-12-21.</span>
-  <span>Every figure on this page is published with its source and the date we checked it. A figure we could not confirm at its primary source is not published.</span>
- </div>
+<div class="photoband" style="margin-top:0">{_img("snow-shovel.jpg","A man clearing snow with a snowblower outside a Toronto-area home at dusk",1200,560)}<span class="covtag">Illustrative photograph — not a member home</span></div>
+<section class="bare" style="padding-top:18px">
+ <p class="gmeta">{ic("home","sm")} <b>Public entry point</b> · Free · No account needed for the guides and navigator</p>
+ <h1 style="font-family:Georgia,serif;font-size:34px;line-height:1.15;margin-top:8px">Aging in place, seniors &amp; caregivers</h1>
 </section>
 <section class="bare" style="padding-top:16px">
  <p class="desc" style="font-size:15.5px;color:var(--mut);max-width:720px">For Ontarians who want to stay in their own home as they age, and for the family members and friends who help them do it. Plain-language guidance and a funding and service navigator, checked against official sources. Behind the family door, peer support from people doing the same work. This is a community project, not a government service, and it is not affiliated with any program it links to.</p>
  <div class="gacts" style="margin-top:12px"><a class="btn" href="navigator.html">Open the funding &amp; service navigator</a><a class="btn grey" href="guide-aging-home.html">Start with the guides</a></div>
 </section>
-<div class="photoband">{_img("snow-shovel.jpg","A man clearing snow with a snowblower outside a Toronto-area home at dusk",1200,420)}<span class="covtag">Illustrative photograph — not a member home</span></div>
 <section class="surface sheet" style="margin-top:14px">
  <p class="sectlabel">Start where you are</p>
  <a class="row" href="guide-aging-home.html">{fthumb("Aging","home")}<span class="grow"><b class="t">I'm a senior, planning to stay home</b><p>The doors in order: assessment, help in the home, equipment, changes to the house, staying connected.</p></span><span class="chev">{ic("chev")}</span></a>
@@ -1887,25 +1889,43 @@ write("aging.html", page("Aging in Place & Seniors","aging", f'''
  <a class="row" href="operator-join.html">{fthumb("Operators","desk")}<span class="grow"><b class="t">I run senior or home-care services</b><p>Operators use the operator door — screened, private, and never able to see the family door. Senior-services operators are welcome in the same room as the roadmap grows.</p></span><span class="chev">{ic("chev")}</span></a>
 </section>
 <section class="bare">
- <div class="secthead"><h2>Eight guides for this door</h2><span class="srcnote" style="margin-left:auto">Free · checked 2026-12-21–22</span></div>
+ <div class="secthead"><h2>Ten guides for this door</h2><span class="srcnote" style="margin-left:auto">Free · checked 2026-12-21–22</span></div>
  {aging_guide_rows()}
 </section>
 <section class="surface sheet" id="regions" style="margin-top:14px">
  <p class="sectlabel">Local doors, by region · official links only · each page shows its checked date</p>
  <a class="row" href="region-toronto.html">{fthumb("Toronto","pinloc")}<span class="grow"><b class="t">Toronto</b><p>Ontario Health atHome (Toronto), the Toronto Seniors Helpline, Wheel-Trans, 211 Toronto and the Toronto healthline.</p></span><span class="chev">{ic("chev")}</span></a>
  <a class="row" href="region-ottawa.html">{fthumb("Ottawa","pinloc")}<span class="grow"><b class="t">Ottawa</b><p>atHome (Ottawa), the City's older-adults hub and tax deferrals, Para Transpo, 211 and the Champlain healthline.</p></span><span class="chev">{ic("chev")}</span></a>
- <a class="row" href="region-hamilton-niagara.html">{fthumb("Hamilton–Niagara","pinloc")}<span class="grow"><b class="t">Hamilton–Niagara</b><p>atHome (Hamilton Niagara Haldimand Brant), Hamilton's 55+ services, DARTS, Niagara Region seniors and specialized transit, the HNHB healthline.</p></span><span class="chev">{ic("chev")}</span></a>
- <a class="row" href="region-waterloo-wellington.html">{fthumb("Waterloo–Wellington","pinloc")}<span class="grow"><b class="t">Waterloo–Wellington</b><p>atHome (Waterloo Wellington), MobilityPLUS, the Kitchener tax deferral, Guelph and Wellington transit, the WW healthline.</p></span><span class="chev">{ic("chev")}</span></a>
+ <a class="row" href="region-hamilton-niagara.html">{fthumb("Hamilton–Niagara","pinloc")}<span class="grow"><b class="t">Hamilton–Niagara</b><p>atHome (Hamilton Niagara Haldimand Brant), Hamilton's 55+ services, DARTS accessible transit, Niagara Region seniors and specialized transit, the Hamilton Niagara Haldimand Brant healthline.</p></span><span class="chev">{ic("chev")}</span></a>
+ <a class="row" href="region-waterloo-wellington.html">{fthumb("Waterloo–Wellington","pinloc")}<span class="grow"><b class="t">Waterloo–Wellington</b><p>atHome (Waterloo Wellington), MobilityPLUS, the Kitchener tax deferral, Guelph and Wellington transit, the Waterloo Wellington healthline.</p></span><span class="chev">{ic("chev")}</span></a>
  <a class="row" href="region-london-middlesex.html">{fthumb("London–Middlesex","pinloc")}<span class="grow"><b class="t">London–Middlesex</b><p>atHome (South West), the City's older-adult services and the Dearness Home, specialized transit, London's tax rules stated plainly, the Southwest healthline.</p></span><span class="chev">{ic("chev")}</span></a>
- <a class="row" href="region-york-durham-peel.html">{fthumb("York–Durham–Peel","pinloc")}<span class="grow"><b class="t">York–Durham–Peel</b><p>Three atHome branches, YRT Paratransit, DRT Specialized, TransHelp, Whitby's 55+ centre, Brampton's free 65+ membership.</p></span><span class="chev">{ic("chev")}</span></a>
- <a class="row" href="region-northern-ontario.html">{fthumb("Northern Ontario","pinloc")}<span class="grow"><b class="t">Northern Ontario — Sudbury &amp; Algoma</b><p>atHome North East, 211 North, GOVA Plus, Sault Ste. Marie Parabus, the Northern Health Travel Grant, French-language services.</p></span><span class="chev">{ic("chev")}</span></a>
+ <a class="row" href="region-york-durham-peel.html">{fthumb("York–Durham–Peel","pinloc")}<span class="grow"><b class="t">York–Durham–Peel</b><p>Three atHome branches, York Region Transit paratransit, Durham Region Transit specialized services, TransHelp, Whitby's 55+ centre, Brampton's free 65+ membership.</p></span><span class="chev">{ic("chev")}</span></a>
+ <a class="row" href="region-northern-ontario.html">{fthumb("Northern Ontario","pinloc")}<span class="grow"><b class="t">Northern Ontario — Sudbury &amp; Algoma</b><p>atHome North East, 211 North, GOVA Plus paratransit, Sault Ste. Marie Parabus, the Northern Health Travel Grant, French-language services.</p></span><span class="chev">{ic("chev")}</span></a>
  <a class="row" href="region-thunder-bay-northwest.html">{fthumb("Thunder Bay &amp; the Northwest","pinloc")}<span class="grow"><b class="t">Thunder Bay &amp; the Northwest</b><p>atHome North West, 211 North, Lift+ paratransit, the 55 Plus Centre, the Northern Health Travel Grant.</p></span><span class="chev">{ic("chev")}</span></a>
  <a class="row" href="region-eastern-ontario.html">{fthumb("Eastern Ontario","pinloc")}<span class="grow"><b class="t">Eastern Ontario — Kingston &amp; Leeds–Grenville</b><p>atHome South East, 211 Eastern Region, Kingston Access Bus, Brockville Para Transit, Kingston's older adult services.</p></span><span class="chev">{ic("chev")}</span></a>
  <a class="row" href="region-windsor-essex.html">{fthumb("Windsor–Essex","pinloc")}<span class="grow"><b class="t">Windsor–Essex</b><p>atHome Erie St. Clair, the County's Sun Parlor Home, Windsor's 60 Plus, the tax deferral, Transit Windsor's specialized service.</p></span><span class="chev">{ic("chev")}</span></a>
  <a class="row" href="region-halton.html">{fthumb("Halton","pinloc")}<span class="grow"><b class="t">Halton</b><p>Two atHome branches — the split named plainly — Halton Region's older-adult programs and full tax deferral, four municipal specialized transit services.</p></span><span class="chev">{ic("chev")}</span></a>
  <a class="row" href="region-simcoe-muskoka.html">{fthumb("Simcoe–Muskoka","pinloc")}<span class="grow"><b class="t">Simcoe–Muskoka</b><p>atHome North Simcoe Muskoka, Simcoe County seniors services, Barrie's 55+ centres and Specialized Transit, Muskoka's homes and transit pilot.</p></span><span class="chev">{ic("chev")}</span></a>
- <a class="row" href="region-peterborough-kawarthas.html">{fthumb("Peterborough–Kawarthas–Haliburton","pinloc")}<span class="grow"><b class="t">Peterborough–Kawarthas–Haliburton</b><p>atHome Central East, Age-friendly Peterborough, the Accessible Van Service, LIMO in Lindsay, municipal tax help in both cities.</p></span><span class="chev">{ic("chev")}</span></a>
- <p class="note">Every regional page links only to official government, health-system or municipal pages — or to 211 and the regional healthline, the designated directories — each with its checked date shown on the page (2026-12-21 for the first six regions, 2026-12-22 for the seven added in V15–V16). No private providers are listed — verified listings belong to the directory, and none exists yet.</p>
+ <a class="row" href="region-peterborough-kawarthas.html">{fthumb("Peterborough–Kawarthas–Haliburton","pinloc")}<span class="grow"><b class="t">Peterborough–Kawarthas–Haliburton</b><p>atHome Central East, Age-friendly Peterborough, the Accessible Van Service, LIMO specialized transit in Lindsay, municipal tax help in both cities.</p></span><span class="chev">{ic("chev")}</span></a>
+ <a class="row" href="region-grey-bruce-huron-perth.html">{fthumb("Grey–Bruce–Huron–Perth","pinloc")}<span class="grow"><b class="t">Grey–Bruce–Huron–Perth</b><p>Ontario Health atHome South West through its Owen Sound and Stratford offices, four counties' own long-term care homes, Stratford's Parallel Transit and PC Connect, and 211.</p></span><span class="chev">{ic("chev")}</span></a>
+ <a class="row" href="region-chatham-kent-lambton.html">{fthumb("Chatham-Kent–Lambton","pinloc")}<span class="grow"><b class="t">Chatham-Kent–Lambton</b><p>Ontario Health atHome Erie St. Clair, Riverview Gardens and Chatham-Kent's seniors page, Lambton County's three homes, Chatham Specialized Transit, Sarnia's Care-A-Van and Strangway Centre, and 211.</p></span><span class="chev">{ic("chev")}</span></a>
+ <a class="row" href="region-north-east.html">{fthumb("North East — Nipissing, Parry Sound, Cochrane & Timiskaming","pinloc")}<span class="grow"><b class="t">North East — Nipissing, Parry Sound, Cochrane & Timiskaming</b><p>atHome North East in North Bay, Parry Sound and Timmins, French-language services, district housing boards, ParaBus and Timmins' accessible transit, and the Northern Health Travel Grant.</p></span><span class="chev">{ic("chev")}</span></a>
+ <a class="row" href="region-renfrew-lanark.html">{fthumb("Renfrew County & Lanark","pinloc")}<span class="grow"><b class="t">Renfrew County & Lanark</b><p>Pembroke, Renfrew, Arnprior, Carleton Place, Perth and Smiths Falls: the Champlain / South East atHome split named plainly, county long-term care homes and day programs, 211 Eastern, and Pembroke's handi-bus and on-demand transit.</p></span><span class="chev">{ic("chev")}</span></a>
+ <a class="row" href="region-grand-erie.html">{fthumb("Grand Erie — Brant, Brantford, Haldimand & Norfolk","pinloc")}<span class="grow"><b class="t">Grand Erie — Brant, Brantford, Haldimand & Norfolk</b><p>Brantford, Paris, Simcoe, Delhi, Dunnville and Caledonia: the atHome Hamilton Niagara Haldimand Brant office in Brantford, Brantford Lift, Brant Transit, Ride Norfolk, county seniors' centres, both county long-term care homes, and Brantford's tax deferral.</p></span><span class="chev">{ic("chev")}</span></a>
+ <p class="note">Every regional page links only to official government, health-system or municipal pages — or to 211 and the regional healthline, the designated directories — each with its checked date shown on the page (2026-12-21 for the first six regions, 2026-12-22 for the twelve added in V15–V17). No private providers are listed — verified listings belong to the directory, and none exists yet.</p>
+</section>
+<section class="ledger" style="margin-top:14px">
+ <h2>The numbers behind this door</h2>
+ <div class="lrow2">
+  <figure><div class="fig">3.1M → 4.6M</div><figcaption>Ontarians aged 65 or older in 2025, rising by 2051 — 18.9% of the population in 2025, then 22.7%.</figcaption></figure>
+  <figure><div class="fig">+84.3%</div><figcaption>Growth in the 75+ group between 2025 and 2044, from 1.37 million to 2.52 million — the ages where help at home is most often needed are the fastest-growing.</figcaption></figure>
+  <figure><div class="fig">50,000+</div><figcaption>People waiting for long-term care in Ontario — which is why staying home well, for longer, matters to so many families.</figcaption></figure>
+  <figure><div class="fig">48.2%</div><figcaption>Of Ontario home care clients in 2024–25 had an unpaid caregiver in distress — 67,116 of 127,557 unpaid caregivers. Needing a break is not a personal failure; it is the measured normal, which is why respite is built into this site from the first page.</figcaption></figure>
+ </div>
+ <div class="foot">
+  <span>Sources: Ontario Ministry of Finance, <i>Ontario Population Projections, 2025–2051</i> (published summer 2026) · Canadian Institute for Health Information (CIHI), <i>Health System Context Series — Long-Term Care — Ontario</i> (November 2025) · Ontario Long Term Care Association, citing the Ontario Ministry of Long-Term Care Client Profile Database (March 2026) · CIHI, Caregiver Distress data table (created 2026-10-28). All checked 2026-12-21.</span>
+  <span>Every figure on this page is published with its source and the date we checked it. A figure we could not confirm at its primary source is not published.</span>
+ </div>
 </section>
 <section class="surface sheet" style="margin-top:14px">
  <p class="sectlabel">The community part — honestly</p>
@@ -1921,7 +1941,6 @@ write("aging.html", page("Aging in Place & Seniors","aging", f'''
 def door_panel(kind):
     if kind=="family":
         return f'''<section class="surface ghead doorpanel">
- <div class="cover" style="height:132px">{fam_scene("Caregivers","binder",1200,380,steps=("Start here","Ask safely","Finding a home","Caregiver support"))}<span class="covtag">Illustrative photograph</span></div>
  <div class="body" style="padding-bottom:18px">
   <p class="gmeta">{ic("lock","sm")} <b>Private door</b> · Free · Reviewed before anything appears</p>
   <h2 class="doortitle">I'm here for a loved one</h2>
@@ -1933,7 +1952,6 @@ def door_panel(kind):
  </div></section>'''
     if kind=="seniors":
         return f'''<section class="surface ghead doorpanel">
- <div class="cover" style="height:132px">{fam_scene("Seniors at home","home",1200,380,steps=("Stay home longer","Help in the home","Breaks for caregivers"))}<span class="covtag">Illustrative photograph</span></div>
  <div class="body" style="padding-bottom:18px">
   <p class="gmeta">{ic("home","sm")} <b>Public entry point</b> · Free · New — from the 2027 roadmap</p>
   <h2 class="doortitle">I'm aging in place — or caring for a senior</h2>
@@ -1944,7 +1962,6 @@ def door_panel(kind):
   <div class="gacts"><a class="btn" href="aging.html">Open the seniors &amp; caregivers entry</a><a class="btn grey" href="navigator.html">Funding &amp; service navigator</a></div>
  </div></section>'''
     return f'''<section class="surface ghead doorpanel">
- <div class="cover" style="height:132px">{scene("desk",1200,380)}<span class="covtag">Illustrative photograph</span></div>
  <div class="body" style="padding-bottom:18px">
   <p class="gmeta">{ic("lock","sm")} <b>Private door</b> · Free · Screened · 1–15 homes, operating now</p>
   <h2 class="doortitle">I run homes</h2>
@@ -1994,7 +2011,7 @@ write("index.html", page("Ontario families and small group-home operators, one c
   <div class="pad"><h3>Why two doors, and why they never see each other</h3>
   <div class="txt"><p>Families will only speak plainly where operators are not reading. Operators will only compare systems honestly where families are not. So each door is private to its own people: spaces, search, notifications, member lists, all of it. And anyone with operator access is ineligible for the private family spaces. The host and named moderators are the disclosed exception.</p>
   <p class="pullq">Families will only speak plainly where operators are not reading.</p>
-  <p>What is shared is safe and boring by design: host announcements, and occasional joint information sessions with questions submitted and screened first. No shared discussion feed, no vacancy board, no matching families to homes.</p>
+  <p>What crosses between the doors is deliberately small: host announcements, and occasional joint information sessions with questions submitted and screened first. No shared discussion feed, no vacancy board, no matching families to homes.</p>
   <p><b>General information only</b>, not advice for one person. Not monitored around the clock, never an emergency or reporting channel.</p></div></div>
  </article>
  {fam_reel_rail(href="join.html")}
@@ -2061,7 +2078,7 @@ write("families.html", page("Families & Loved Ones","feed", f'''
   <div class="pad"><h3>Welcome. What this room is, and what it can never be</h3>
   <div class="txt"><p>General information and peer support for people in Ontario supporting an adult loved one with a developmental disability. Not advice for one person, not counselling, not a crisis service, and not monitored around the clock.</p>
   <p><b>Share your experience, not their file.</b> No names, photos, addresses, assessments or identifying stories. A human reviews everything before it appears, so a mistake gets caught kindly, before anyone sees it.</p></div>
-  <div style="margin-top:13px">{crisis_block(compact=True)}</div></div>
+</div>
   <a class="media" href="family-start.html">{_img("door-families.jpg","A two-storey brick house among winter shrubs on a snowy day",1200,675)}
    <span class="cap"><small>START HERE</small><b>Welcome, house rules, crisis routes — the door, in order</b></span></a>
   <p style="font-size:12px;color:var(--faint);padding:8px 16px 0">Photograph: Ozge Alpaslan via Pexels · illustrative — not a member home</p>
@@ -2114,7 +2131,7 @@ write("families.html", page("Families & Loved Ones","feed", f'''
 def fam_space(file,title,kind,label,desc,rules,links,empty_title,empty_text,extra="",composer=True,active="spaces"):
     linkrows="".join(f'<a class="row" href="{h}">{fthumb(lab,k)}<span class="grow"><b class="t">{t}</b><p>{d}</p></span><span class="chev">{ic("chev")}</span></a>' for h,t,d,lab,k in links)
     write(file, page(title.replace("&amp;","&"),active, f'''
-<section class="surface ghead"><div class="cover" style="height:150px">{fam_scene(label,kind,1200,400)}<span class="covtag">Illustrative photograph</span></div>
+<section class="surface ghead">
  <div class="body"><p class="crumb"><a href="family-spaces.html">Spaces</a> › {title}</p>
  <h1>{title}</h1>
  <p class="gmeta">{ic("lock","sm")} <b>Private · family door only</b> · Reviewed before anything appears · No identifying detail</p>
@@ -2125,7 +2142,7 @@ def fam_space(file,title,kind,label,desc,rules,links,empty_title,empty_text,extr
  <article class="surface post"><div class="pinbar">{ic("pin","sm")} Pinned by the host</div>
   {phead("H","dark","Host",title+" · preview wording",'<span class="tag vio">House rules</span>')}
   <div class="pad"><div class="txt">{''.join(f"<p>{r}</p>" for r in rules)}</div>
-  <div style="margin-top:13px">{crisis_block(compact=True)}</div></div></article>
+</div></article>
  {extra}
  <section class="surface sheet"><p class="sectlabel">Start with these</p>{linkrows}
   <div class="empty"><span class="nic vio">{ic("comment")}</span><h3>{empty_title}</h3><p>{empty_text}</p></div>
@@ -2271,6 +2288,7 @@ write("event-dso.html", page("DSO, Step by Step — session","events", f'''
 
 # shared announcements, rendered inside each door's walls
 def announcements(file, door, events_href):
+    crisis_html = '' if door == "family" else '<div style="margin-top:13px">' + crisis_block(compact=True) + '</div>' 
     write(file, page("Announcements","announce", f'''
 <section class="surface sheet">{shead("Announcements","The one feed both doors read: house rules, what changed, and session dates once they are real. Host posts only, comments reviewed first or off. No member announcements, no marketing, no cases.","Shared · host-led")}
  <article class="post" style="border-top:1px solid var(--line)">
@@ -2278,7 +2296,7 @@ def announcements(file, door, events_href):
   <div class="pad"><h3>Two doors, one set of house rules</h3>
   <div class="txt"><p>Each private door stays private — spaces, search, notifications and member lists included. Aggregate learning across doors is host-written and general (“families keep asking how visits work”), never quotes, screenshots or thinly disguised cases.</p>
   <p>Everything member-written is reviewed before it appears. No chat rooms, member direct messages off, live questions screened first. Not monitored around the clock; never an emergency line or a reporting channel.</p></div>
-  <div style="margin-top:13px">{crisis_block(compact=True)}</div></div>
+  {crisis_html}</div>
  </article>
  <a class="row" href="{events_href}">{gthumb("table")}<span class="grow"><b class="t">Shared Events</b><p>Occasional, screened, safe for both doors. None scheduled.</p></span><span class="chev">{ic("chev")}</span></a>
  <div class="empty"><span class="nic vio">{ic("bell")}</span><h3>No real announcements yet</h3>
@@ -2329,7 +2347,6 @@ write("family-services.html", page("Services","services", sheet(
  <div class="row"><span class="grow"><p style="font-size:14px;color:#3d3d38">The host's disclosed interest is paid <b>operator</b> services, sold on operator value inside the operator door and on this website — never in family or shared spaces. The documentation diagnostic is not sellable today and CareDocs is gated and can hold no client records. If families ever had reason to suspect this door exists to feed operators, both doors would deserve to die.</p></span></div>'''), door="family"))
 
 write("family-join.html", page("Join the family door","join", f'''
-<section class="surface ghead"><div class="cover" style="height:140px">{houses_svg(1200,380,img="joinfam")}<span class="covtag">Illustrative photograph</span></div>
  <div class="body" style="padding-bottom:18px"><h1>Join the family door</h1>
  <p class="desc" style="margin-top:7px">Light, humane screening. We ask who you are in general terms — never your loved one's name, diagnosis, address, funding status or story. Collecting less is the safety feature.</p>
  <div class="progress"><i style="width:33%"></i></div>
@@ -2355,7 +2372,6 @@ write("family-join.html", page("Join the family door","join", f'''
   "Invites are individual, by email, carrying only this door's access. No shareable invite links.",
   "Email consent is separate and unchecked by default, with a working unsubscribe. Family and operator lists are never cross-mailed.",
   "Guidance stays public and free whether you join or not."])}
- <div class="pad" style="padding:16px 22px 20px">{crisis_block(compact=True)}</div>
 </section>''', door="family"))
 
 write("family-profile.html", page("Your profile","profile", f'''
@@ -2366,7 +2382,7 @@ write("family-profile.html", page("Your profile","profile", f'''
    <p class="handle">Display name · family door · region at most</p>
    <div class="pstats"><div><b>—</b>posts</div><div><b>—</b>spaces</div><div><b>—</b>saved</div></div></div></div>
   <p class="bio">No account exists in this preview, so there are no counts to show. At launch a family profile holds the minimum: a display name, your door, region at most — never an address, never anything about your loved one. Operators cannot see it.</p>
-  <div class="gacts"><button class="btn grey" disabled>Edit profile — disabled</button><a class="btn" href="family-join.html">How joining works</a></div>
+  <div class="gacts"><span class="srcnote">Profile editing opens with real accounts at launch — there is nothing to edit in a preview.</span><a class="btn" href="family-join.html">How joining works</a></div>
   <nav class="tabs"><a class="on" href="family-profile.html">Posts</a><a href="guidance.html">Saved guides</a><a href="family-notifications.html">Notifications</a><a href="help.html">Help</a></nav>
  </div>
  <div class="empty"><span class="nic vio">{ic("img")}</span><h3>Nothing posted yet</h3>
@@ -2386,8 +2402,8 @@ write("family-notifications.html", page("Notifications","notifications", sheet(
  <div class="row" data-cat="events" data-row><span class="nic coral" style="width:40px;height:40px;border-radius:50%;display:grid;place-items:center">{ic("live")}</span>
   <span class="grow"><p style="color:#3d3d38;font-size:14.5px">A family live Q&amp;A reminder lands here once the founding group sets the first date.</p><p>Founding group first</p></span><span class="tag ex">Example</span></div>
  {filter_empty("No replies exist in this preview, because no members or posts do.")}
- <div class="empty"><span class="nic vio">{ic("bell")}</span><h3>You're all caught up — because nothing has happened</h3>
- <p>No members, no posts, no notifications. Push and email would be opt-in per type, with a working unsubscribe.</p></div>
+ <div class="empty"><span class="nic vio">{ic("bell")}</span><h3>Nothing here yet</h3>
+ <p>No members and no posts yet, so there are no notifications. When the room opens, replies and reminders land here — push and email stay opt-in per type, with a working unsubscribe.</p></div>
  <p class="sectlabel">Your switches</p>
  <div class="formpad" style="padding-top:4px">
  {''.join(f'<label class="prefrow"><span><b>{t}</b><small>{d}</small></span><input type="checkbox" data-pref="{k}" checked></label>' for k,t,d in [
@@ -2417,8 +2433,10 @@ fam_find += [("Announcements","Shared, host-led. House rules and what changed.",
  ("Retirement home or long-term care: how they actually differ","RHRA versus LTC licensing, who pays for what, eligibility, official finders, current LTC charges.","Guide · Choosing care","guide-retirement-vs-ltc.html","Choosing care","door"),
  ("Powers of attorney and substitute decision-makers","The two documents, when each starts working, the free kit, capacity, the ranked SDM list, the Public Guardian and Trustee.","Guide · Paperwork & decisions","guide-power-of-attorney.html","Paperwork","binder"),
  ("Driving after 80: the renewal, the medical review, and the family conversation","Two-year renewal from 80, the education video, vision test and screening exercise, mandatory medical reporting, functional assessments.","Guide · Driving & mobility","guide-driving-after-80.html","Driving","phone"),
+ ("Dementia care at home: safety, wandering, and getting help","Making a home safer, planning for wandering, behaviour as communication, the Alzheimer Society of Ontario and the atHome assessment.","Guide · Dementia at home","guide-dementia-home.html","Dementia","home"),
+ ("End of life and palliative care: the supports, in order","Palliative care and hospice through atHome, EI compassionate care, the official facts on medical assistance in dying, bereavement supports.","Guide · End of life","guide-end-of-life.html","End of life","phone"),
  ("Funding & service navigator","Ontario and federal programs, official links, checked 2026-12-21.","Navigator","navigator.html","Navigator","door"),
- ("Local resources by region","Nine regions: Toronto, Ottawa, Hamilton–Niagara, Waterloo–Wellington, London–Middlesex, York–Durham–Peel, Northern Ontario, Thunder Bay & the Northwest, Eastern Ontario — official atHome, 211, healthline, seniors centres, accessible transit.","Local","aging.html#regions","Local","pinloc"),
+ ("Local resources by region","Eighteen regional pages — official atHome branches, 211, healthlines, seniors centres, accessible transit and municipal tax help, each with its checked date.","Local","aging.html#regions","Local","pinloc"),
  ("Seniors & caregivers community","Phase 2 preview: a dedicated room set for people caring for a senior — peer support, ask safely, breaks and respite planning. Family door only; reviewed before anything appears.","Space · family door","caregiver-community.html","Community","users"),
  ("Caregiver Start Here — seniors & caregivers","House rules, anti-scam protections, escalation routes, and what this room can never be.","Space · family door","caregiver-start.html","Community","shield"),
  ("Caregiver Peer Support","Peer support for the strain of caring for a senior. Not counselling, not crisis care.","Space · family door","caregiver-peer.html","Community","users"),
@@ -2483,7 +2501,6 @@ CG_SCAM = '''
 
 CG_ESCALATION = '''
  <section class="surface sheet"><p class="sectlabel">When it is bigger than this room — escalation</p>
-  <div class="pad" style="padding:2px 22px 18px">''' + crisis_block() + '''</div>
   <div class="row"><span class="grow"><p style="font-size:14px;color:#3d3d38">Concerns about a service itself go through the agency's own complaints process first, then the ministry or Ombudsman Ontario (1-800-263-1830) — full routes on the <a href="help.html" style="color:var(--vio-d);font-weight:750">help page</a>. This room never investigates a case, never contacts a named home to “check”, and never counsels in private messages. A moderator who sees danger acts on the fixed safeguarding reply, not on discussion.</p></span></div>
  </section>'''
 
@@ -2495,7 +2512,7 @@ def cg_report_strip():
 def cg_space(file, title, kind, label, desc, rules, links, empty_title, empty_text, extra=""):
     linkrows = "".join(f'<a class="row" href="{h}">{fthumb(lab,k)}<span class="grow"><b class="t">{t}</b><p>{d}</p></span><span class="chev">{ic("chev")}</span></a>' for h,t,d,lab,k in links)
     write(file, page(title, "caregiver", f'''
-<section class="surface ghead"><div class="cover" style="height:150px">{fam_scene(label,kind,1200,400)}<span class="covtag">Illustrative photograph</span></div>
+<section class="surface ghead">
  <div class="body"><p class="crumb"><a href="caregiver-community.html">Seniors &amp; caregivers community</a> › {title}</p>
  <h1>{title}</h1>
  <p class="gmeta">{ic("lock","sm")} <b>Private · family door only</b> · Phase 2 preview simulation · Reviewed before anything appears · No identifying detail</p>
@@ -2507,7 +2524,7 @@ def cg_space(file, title, kind, label, desc, rules, links, empty_title, empty_te
  <article class="surface post"><div class="pinbar">{ic("pin","sm")} Pinned by the host</div>
   {phead("H","dark","Host",title+" · preview wording",'<span class="tag vio">House rules</span>')}
   <div class="pad"><div class="txt">{''.join(f"<p>{r}</p>" for r in rules)}</div>
-  <div style="margin-top:13px">{crisis_block(compact=True)}</div></div></article>
+</div></article>
  {extra}
  <section class="surface sheet"><p class="sectlabel">Start with these</p>{linkrows}
   <div class="empty"><span class="nic vio">{ic("comment")}</span><h3>{empty_title}</h3><p>{empty_text}</p></div>
@@ -2516,7 +2533,7 @@ def cg_space(file, title, kind, label, desc, rules, links, empty_title, empty_te
 </div>''', door="family"))
 
 write("caregiver-community.html", page("Seniors & caregivers community", "caregiver", f'''
-<section class="surface ghead"><div class="cover" style="height:150px">{fam_scene("Caregivers","binder",1200,400)}<span class="covtag">Illustrative photograph — not a member home</span></div>
+<section class="surface ghead">
  <div class="body"><p class="crumb"><a href="aging.html">Aging in place</a> › Community</p>
  <h1>Seniors &amp; caregivers community</h1>
  <p class="gmeta">{ic("lock","sm")} <b>Private · inside the family door</b> · Phase 2 preview simulation · Reviewed before anything appears</p>
@@ -2615,7 +2632,6 @@ write("caregiver-report.html", page("Report a concern", "caregiver", f'''
   "Anything suggesting abuse, neglect or imminent harm gets the fixed safeguarding reply with real routes — the community does not investigate, and does not contact a named home to “check”.",
   "The moderation log records the date, room, action and reason category only — no copied post content, no client detail."],
   icon="shield", cls="coral")}
- <div class="pad" style="padding:16px 22px 20px">{crisis_block(compact=True)}</div>
 </section>''', door="family"))
 
 # ---- public report route (listings, jobs, directory) ----
@@ -2642,7 +2658,7 @@ JOB_LANES = [
  ("overnight","Overnight support","Nights · casual","Province-wide templates","Awake or sleep-in overnight presence so a caregiver can sleep. The real post must say which — they are different jobs."),
  ("driver","Driver / community outings","Casual · part-time","Province-wide templates","Rides to appointments and programs, and help getting in and out safely. Vehicle, insurance and licence duties belong on the real post."),
 ]
-job_lane_rows = "".join(f'''<div class="row" data-jrole="{r}" data-row><span class="nic amber" style="width:44px;height:44px;border-radius:12px;display:grid;place-items:center">{ic("brief")}</span>
+job_lane_rows = "".join(f'''<div class="row stack" data-jrole="{r}" data-row><span class="nic amber" style="width:44px;height:44px;border-radius:12px;display:grid;place-items:center">{ic("brief")}</span>
  <span class="grow"><b class="t">{t}</b><p>{d}</p>
  <p style="margin-top:6px"><span class="tag">{hrs}</span> <span class="tag">{reg}</span> <span class="tag ex">Role template — not an opening</span></p></span>
  <span style="flex:none"><a class="btn grey" href="job-detail.html">See the post template</a></span></div>''' for r,t,hrs,reg,d in JOB_LANES)
@@ -2658,9 +2674,7 @@ write("jobs.html", page("Support worker jobs", "jobs", f'''
  </div>
  {job_lane_rows}
  <div class="empty" id="jores" style="display:none"><span class="nic vio">{ic("search")}</span><h3>No role template matches</h3><p>Try a shorter word — or clear the search. Openings themselves: there are none yet, under any filter.</p></div>
- <div class="empty"><span class="nic amber">{ic("brief")}</span><h3>No openings yet — founding employers first</h3>
- <p>The board opens to a small set of founding employers whose posts can be reviewed properly. No job is invented to make the board look busy, and no employer is listed who has not posted.</p>
- <p style="margin-top:14px"><a class="btn" href="job-post.html">Post a job — employer flow</a></p></div>
+ <div class="row"><span class="grow"><b class="t">No openings yet — founding employers first</b><p>The board opens to a small set of founding employers whose posts can be reviewed properly. No job is invented to make the board look busy, and no employer is listed who has not posted.</p></span><span style="flex:none"><a class="btn" href="job-post.html">Post a job — employer flow</a></span></div>
  <p class="sectlabel">Safeguarding — both sides, in plain language</p>
  <div class="row"><span class="grow"><b class="t">The board does not certify workers</b>
  <p>Vetting is the employer's duty, and it stays the employer's duty. Before anyone works in a home, the employer interviews them, checks references, and runs the checks the role requires — including a police or vulnerable-sector check where the role calls for one. A post appearing here means it passed a wording and completeness review, nothing more. Employers also carry their own obligations under Ontario's Employment Standards Act, 2000 (ESA) — the official guide is linked below.</p></span></div>
@@ -2685,14 +2699,15 @@ write("jobs.html", page("Support worker jobs", "jobs", f'''
 
 write("job-detail.html", page("Job post — template", "jobs", f'''
 <section class="surface sheet">
- {shead("Job post — template","This page is the template every real post will follow. The brackets are fields, not a job: no employer has posted, nobody is hiring through this page, and the Apply button does not exist until a real, reviewed post does.")}
- <div class="row"><span class="grow"><b class="t">[Role — set by the employer]</b>
- <p>[Region — city or area only, never a home address] · [Hours — full-time / part-time / casual, days and times] · [Pay — range or rate, set by the employer and printed here; a post without pay does not run at launch]</p>
- <p style="margin-top:6px"><span class="tag ex">Template — not an opening</span> <span class="tag">Reviewed before it appears</span></p></span></div>
+ {shead("Job post — template","This page is the template every real post will follow. It is a worked example of the shape, not a job: no employer has posted, nobody is hiring through this page, and the Apply button does not exist until a real, reviewed post does.")}
+ <div class="specbar">{ic("shield","sm")} Example template — not a real job post</div>
+ <div class="row"><span class="grow"><p class="flab">Role</p><p class="fval">Set by the employer, in plain language — for example, “Personal support worker”.</p>
+ <p class="flab" style="margin-top:10px">Region · Hours · Pay</p><p class="fval">City or area only, never a home address · full-time, part-time or casual, with days and times · a range or rate, printed on the post — a post without pay does not run at launch.</p>
+ <p style="margin-top:8px"><span class="tag ex">Template — not an opening</span> <span class="tag">Reviewed before it appears</span></p></span></div>
  <p class="sectlabel">The work</p>
- <div class="row"><span class="grow"><p style="font-size:14.5px;color:#2a2a27">[Duties in plain language: the actual tasks, the setting, who the worker reports to, and what a normal shift looks like. No duties are implied beyond this list.]</p></span></div>
+ <div class="row"><span class="grow"><p class="flab">Duties</p><p class="fval">Written by the employer: the actual tasks, the setting, who the worker reports to, and what a normal shift looks like. No duties are implied beyond this list.</p></span></div>
  <p class="sectlabel">What the employer requires</p>
- <div class="row"><span class="grow"><p style="font-size:14.5px;color:#2a2a27">[Credentials, experience, language, driver's licence or vehicle — only what the role genuinely requires. The employer verifies every one of them; the board does not.]</p></span></div>
+ <div class="row"><span class="grow"><p class="flab">Requirements</p><p class="fval">Credentials, experience, language, driver's licence or vehicle — only what the role genuinely requires. The employer verifies every one of them; the board does not.</p></span></div>
  <p class="sectlabel">Before you apply — read this</p>
  {listrows([
   "<b>The board does not certify workers, and a post is not a reference.</b> The employer interviews, checks references and runs the checks the role requires.",
@@ -2744,6 +2759,10 @@ finder_check_rows = "".join(f'''<div class="row"><span class="nic teal" style="w
 write("housing-finder.html", page("Housing & respite finder", "finder", f'''
 <section class="surface sheet">
  {shead("Accessible housing &amp; respite finder","One finder for two searches families actually make: an accessible place to live, and a short respite stay that gives a caregiver a real break. Search by region, type and accessibility features below. <b>There are no listings yet.</b> Places appear only after verification — and the checklist under the search is the part worth using today.")}
+ <p class="sectlabel">Before you commit — the checklist</p>
+ <p class="note" style="border:0;background:#fff">Drawn from official Ontario sources only, checked 2026-12-21. It works for a listing found anywhere — here, through 211, or on a fridge-door recommendation.</p>
+ {finder_check_rows}
+ <p class="note">If an official page ever disagrees with this checklist, the official page is right. Found a problem with this page itself? <a href="reports.html" style="color:var(--vio-d);font-weight:700">Report it here</a>.</p>
  <div class="pad" style="padding:0 22px 4px">
   <p class="sectlabel" style="padding-left:0">Type</p>
   {_chips("ftypebar",[("Accessible housing","housing"),("Respite stay","respite")])}
@@ -2753,13 +2772,10 @@ write("housing-finder.html", page("Housing & respite finder", "finder", f'''
   {_chips("ffeatbar",[("Any features","all"),("Step-free entry","stepfree"),("Roll-in shower","rollin"),("Elevator access","elevator"),("24-hour support","support"),("Meals included","meals"),("Short stay / trial","shortstay")])}
   <p id="fcount" class="note" style="border:0;background:#fff;padding-left:0" role="status"></p>
  </div>
+ <p class="sectlabel">The search — ready when verified places exist</p>
  <div class="empty"><span class="nic teal">{ic("pinloc")}</span><h3>No places listed yet — under every filter</h3>
  <p>That is the honest result today, whichever combination you choose above. Founding supply comes first: verified operators and providers, checked the directory way — confirmed directly, dated, re-verified on a schedule, hidden when expired. No place is invented to make the finder look useful.</p>
  <p style="margin-top:14px;display:flex;gap:9px;flex-wrap:wrap;justify-content:center"><a class="btn grey" href="directory.html">The directory — official doors today</a><a class="btn grey" href="housing-detail.html">See the listing template</a></p></div>
- <p class="sectlabel">Before you commit — the checklist</p>
- <p class="note" style="border:0;background:#fff">Drawn from official Ontario sources only, checked 2026-12-21. It works for a listing found anywhere — here, through 211, or on a fridge-door recommendation.</p>
- {finder_check_rows}
- <p class="note">If an official page ever disagrees with this checklist, the official page is right. Found a problem with this page itself? <a href="reports.html" style="color:var(--vio-d);font-weight:700">Report it here</a>.</p>
 </section>
 <script>
 (function(){{
@@ -2774,14 +2790,15 @@ write("housing-finder.html", page("Housing & respite finder", "finder", f'''
 
 write("housing-detail.html", page("Housing listing — template", "finder", f'''
 <section class="surface sheet">
- {shead("Housing / respite listing — template","This page is the template every real listing will follow. The brackets are fields, not a place: nothing here is for rent, no stay can be booked, and no provider stands behind this page.")}
- <div class="row"><span class="grow"><b class="t">[Place name — verified before it ever appears]</b>
- <p>[Type: accessible housing / respite stay] · [Region — area only] · <span class="tag teal">Verified [date] by [method]</span> or <span class="tag">Self-reported — not independently confirmed</span> · Sponsored listings, if ever offered, carry the label on the listing itself.</p>
- <p style="margin-top:6px"><span class="tag ex">Template — not a place</span></p></span></div>
+ {shead("Housing / respite listing — template","This page is the template every real listing will follow. It shows the shape and the labels, not a place: nothing here is for rent, no stay can be booked, and no provider stands behind this page.")}
+ <div class="specbar">{ic("shield","sm")} Example template — not a real place</div>
+ <div class="row"><span class="grow"><p class="flab">Place name</p><p class="fval">The real name appears only after verification — never before.</p>
+ <p class="flab" style="margin-top:10px">Type · Region · How it was checked</p><p class="fval">Accessible housing or respite stay · area only · <span class="tag teal">Verified — date and method printed here</span> or <span class="tag">Self-reported — not independently confirmed</span> · Sponsored listings, if ever offered, carry the label on the listing itself.</p>
+ <p style="margin-top:8px"><span class="tag ex">Template — not a place</span></p></span></div>
  <p class="sectlabel">The lived route</p>
- <div class="row"><span class="grow"><p style="font-size:14.5px;color:#2a2a27">[Step-free entry, door widths, bathroom set-up, elevator, lighting, distances — described as measured or as reported, and labelled which. Marketing words like “accessible” never appear without the specifics underneath them.]</p></span></div>
+ <div class="row"><span class="grow"><p class="flab">Access, as measured or as reported — labelled which</p><p class="fval">Step-free entry, door widths, bathroom set-up, elevator, lighting, distances. Marketing words like “accessible” never appear without the specifics underneath them.</p></span></div>
  <p class="sectlabel">Care, cost and leaving</p>
- <div class="row"><span class="grow"><p style="font-size:14.5px;color:#2a2a27">[Who provides care, if anyone — housing is not care unless a named provider says so. Full cost, what is extra, what happens as needs grow, and the exit terms, in writing.]</p></span></div>
+ <div class="row"><span class="grow"><p class="flab">Who provides care, what it costs, how you leave</p><p class="fval">Housing is not care unless a named provider says so. Full cost, what is extra, what happens as needs grow, and the exit terms — in writing.</p></span></div>
  <p class="sectlabel">Before you commit</p>
  <div class="row"><span class="grow"><p style="font-size:14.5px;color:#2a2a27">Run the finder's <a href="housing-finder.html" style="color:var(--vio-d);font-weight:750">before-you-commit checklist</a> against any real place — assessment first, kind of place, standard lease, fire safety, the lived route, everything in writing, and a 2-1-1 cross-check.</p></span></div>
  <p class="sectlabel">Something wrong with a listing?</p>
@@ -2819,7 +2836,7 @@ write("operator-resources.html", page("Resources & integrations", "opres", f'''
   ("book","pink","Lessons, with sources and limits printed in them","Month-end, QAM and the daily log, Serious Occurrence clocks — written from the paperwork as it actually works.","education.html"),
   ("folder","blue","Blank tools that download","Chase list, clock map, training-expiry tracker, inspection checklist, documentation self-check. Blank by design.","resources.html"),
   ("users","vio","The screened operator room — the design","Spaces for systems, counts and hours, reviewed before anything appears — a labelled simulation today. The real room opens only when 25 verified founding operators are committed.","spaces.html"),
-  ("brief","dark","Services, stated plainly","The diagnostic is not sellable today; the triage call is capped and free. Nothing is buyable here.","services.html"),
+  ("brief","dark","Services, stated plainly","The triage call is capped and free; the diagnostic is not on sale yet.","services.html"),
   ("brief","amber","The job board — as an employer","Founding employers first. Vetting stays the employer's duty; the board does not certify workers.","jobs.html")])}
  <p class="sectlabel">CareDocs — the honest position</p>
  <div class="row"><span class="nic coral" style="width:44px;height:44px;border-radius:12px;display:grid;place-items:center">{ic("shield")}</span>
@@ -2861,7 +2878,7 @@ def region_page(fname, rname, intro, groups, photo=None, checked="2026-12-21", t
         secs+='</section>\n'
     body=(shead(rname+" — local doors for seniors &amp; caregivers", intro,
                 '<a href="aging.html">Aging in place</a> › <a href="aging.html#regions">Local doors, by region</a>')
-      + (f'<div class="media" style="margin:0">{_img(photo[0],photo[1],1200,420)}</div>' if photo else '')
+      + ''
       + secs
       + f'''<section class="surface sheet" style="margin-top:14px">
  <p class="sectlabel">What this page is — and is not</p>
@@ -2897,7 +2914,7 @@ region_page("region-toronto.html","Toronto",
   ("Money, locally",[
    ("Toronto property tax, water &amp; solid waste relief",
     "The City of Toronto's relief programs for low-income seniors and people with disabilities — property tax increase cancellation or deferral, and water and solid waste rebates — are listed with the other municipal programs in the navigator.",
-    "navigator.html","This site · funding &amp; service navigator")])])
+    "navigator.html","This site · funding &amp; service navigator")])], twin="fr-region-toronto.html")
 
 region_page("region-ottawa.html","Ottawa",
  "Ottawa's care system runs through the Champlain branch of Ontario Health atHome, and the City runs one of the province's fuller older-adult programs — including real property tax deferrals. Ottawa's city services are offered in English and French.",
@@ -3321,6 +3338,243 @@ region_page("region-peterborough-kawarthas.html","Peterborough–Kawarthas–Hal
     "Peterborough's $424 property tax assistance credit and Kawartha Lakes' rebate of up to $300 for low-income seniors and people with disabilities are listed, with the other municipal programs, in the navigator.",
     "navigator.html","This site · funding &amp; service navigator")])], photo=None, checked="2026-12-22")
 print("V16 regional pages added")
+# ================= V17: regional completion (5 regions) =================
+region_page("region-grey-bruce-huron-perth.html","Grey–Bruce–Huron–Perth",
+ "Four rural counties, and home care here runs through a branch of Ontario Health atHome that is headquartered in London. The local offices that matter for this region are in Owen Sound and Stratford, and the Stratford office is the one the branch itself names for Grey, Bruce, Huron and Perth. Each county runs its own long-term care homes, transit is a patchwork of small services that do not join up, and no municipal tax relief program was verified on an official page for this page, so there is no money section here.",
+ [("Care and help at home",[
+   ("Ontario Health atHome — South West",
+    "The single door for home and community care assessment across Grey, Bruce, Huron and Perth: nursing and personal support at home, respite, and long-term care placement coordination. The branch lists an Owen Sound office at 1415 1st Avenue West, Suite 3009, and a Stratford office at 65 Lorne Avenue East, and its own referral form routes patients living in Grey, Bruce, Huron and Perth through Stratford. Information and referral: 1-833-515-1234.",
+    "https://ontariohealthathome.ca/region/south-west/","Ontario Health atHome"),
+   ("South West healthline",
+    "The South West healthline: a searchable directory of health and community services across the southwest, including Grey, Bruce, Huron and Perth. It is the directory the atHome South West page itself links to.",
+    "https://www.southwesthealthline.ca","South West healthline"),
+   ("211 — the community services line",
+    "Dial 2-1-1 anywhere in Grey, Bruce, Huron or Perth for community, social, health and government services. The service is free and confidential, answered by real people 24 hours a day, in more than 150 languages. Ontario 211's own partners page does not publish a regional partner organisation or a separate regional number for the southwest, so none is named here.",
+    "https://on.211.ca/","211 Ontario"),
+   ("Grey County — long-term care",
+    "Grey County operates three long-term care homes: Grey Gables in Markdale, Lee Manor in Owen Sound and Rockwood Terrace in Durham. The County's page describes 24-hour nursing and personal care, meals, and social and recreational programs, and the homes are accredited with exemplary standing through Accreditation Canada. Admission runs through Ontario Health atHome (1-833-515-1234), as everywhere in Ontario. Home contacts on the County page: Grey Gables 519-986-3010, Lee Manor 519-376-4420, Rockwood Terrace 519-369-6035.",
+    "https://www.grey.ca/LTC","Grey County"),
+   ("Bruce County — Senior Services and long-term care",
+    "Bruce County's Senior Services page is a short hub. It links the County's long-term care, the Ontario Seniors Dental Care Program and 211, and it describes the County's Age-Friendly Community Initiative, which works with local stakeholders on quality of life for older adults. The County operates two long-term care homes, and they are listed in the next row.",
+    "https://www.brucecounty.on.ca/senior-services","Bruce County"),
+   ("Bruce County — its two long-term care homes",
+    "Bruce County operates two municipal, not-for-profit long-term care homes. Brucelea Haven in Walkerton is a home for 144 residents, and Gateway Haven in Wiarton is home to 100 residents. Both were built in 2003, replacing older Homes for the Aged, and both provide nursing, recreation and leisure, dietary, housekeeping and laundry services. Admission runs through Ontario Health atHome (1-833-515-1234).",
+    "https://www.brucecounty.on.ca/services/health-services/long-term-care","Bruce County"),
+   ("Huronview Home for the Aged, Clinton — Huron County's home, on the provincial finder",
+    "Huronview is a 120-bed long-term care home in Clinton, and the province's long-term care home finder lists its licensee as the Corporation of the County of Huron. The County's own homes-for-the-aged pages could not be opened in this check, so this row rests on the provincial finder and says so. Admission runs through Ontario Health atHome for the South West area (1-833-515-1234).",
+    "https://www.ontario.ca/locations/longtermcare/homes/M541-huronview-home-for-the-aged/","Ontario · Long-Term Care Home Finder"),
+   ("Spruce Lodge, Stratford — Perth County's municipal home",
+    "Spruce Lodge is a municipal non-profit long-term care home in Stratford, owned in partnership by the County of Perth, the City of Stratford and the Town of St. Marys, whose councils appoint its board. Its own site says it serves upwards of 126 residents in seven smaller living areas of 16 to 21 people, with registered nursing staff on site 24 hours a day. Admission is assessed through Ontario Health atHome (1-833-515-1234).",
+    "https://www.sprucelodge.on.ca/long-term-care","Spruce Lodge"),
+   ("City of Stratford — Adult Recreation 55+",
+    "Stratford's 55+ recreation runs through the Stratford Lakeside Active Adults Association at the Stratford Agriplex, 357 McCarthy Road. Activities are open to paid members aged 55 and older, and to people under 55 who are fully retired. The City's page puts the annual membership at $50 for the year running September 1, 2026 to August 31, 2027, with some activities carrying small extra fees. This is recreation, not a care service, and it is labelled that way here. Agriplex office: 519-271-4310.",
+    "https://www.stratford.ca/play-here/recreation-programs/adult-recreation-55plus/","City of Stratford"),
+   SALC_ROW]),
+  ("Getting around",[
+   ("Owen Sound Transit — mobility transit, as the City publishes it",
+    "Owen Sound's city bus page covers its four conventional routes and states plainly that passes and trip tickets are valid on both conventional and mobility transit services, so a mobility service exists inside the City's system. The page publishes no separate mobility booking line or eligibility rules, and this page does not invent any. There is no conventional or mobility service on Sundays or statutory holidays. Transit Terminal, 1020 3rd Avenue East: 519-376-9139.",
+    "https://www.owensound.ca/living-here/public-transit/city-bus-service/","City of Owen Sound"),
+   ("Grey Transit Route — Grey County",
+    "Grey County's own intercommunity bus service is smaller than it was. The County's page now lists two routes: Route 2 between Dundalk and Orangeville, and Route 5 between Owen Sound and Wiarton, at $5.00 for adults and $4.50 for seniors and students, with children five and under free. Seats are reserved in advance, online or by phone, and accessible rides are booked the same way at least two days ahead. Bookings and information, Monday to Friday 9 a.m. to 4 p.m.: 226-910-1001.",
+    "https://www.grey.ca/GTR","Grey County"),
+   ("Stratford Parallel Transit",
+    "Stratford's shared-ride service for people who cannot use regular Stratford Transit buses because of a disability or mobility need. The lift-equipped vehicles pick up and drop off at accessible entrances inside the service area. Eligibility is at all times, temporary or conditional, decided on an application with a form completed by your health care professional, and there is no fee to apply. A support person rides free. The 2026 senior fare is $2.75 for a one-way trip. Parallel Transit office, 60 Corcoran Street: 519-271-4000.",
+    "https://www.stratford.ca/live-here/transportation/parallel-transit","City of Stratford"),
+   ("PC Connect — Perth County",
+    "Perth County's intercommunity bus service, run with Stratford, St. Marys and North Perth. It provides transportation to Stratford, St. Marys, Kitchener-Waterloo and London, runs on weekdays and Saturdays, and connects with GO Transit. The County's page describes the service as affordable and accessible. Questions go to the operator's toll-free customer service line: 1-888-465-0783.",
+    "https://www.perthcounty.ca/pcconnect","County of Perth"),
+   ("Huron Shores Area Transit",
+    "An intercommunity bus service launched in December 2020 and funded by its municipal and First Nation partners, including the Municipality of Bluewater and the Municipality of South Huron in Huron County. It serves Lambton Shores, South Huron, Bluewater, Plympton-Wyoming and Kettle and Stony Point First Nation, and links them with Sarnia, London and Goderich. The buses are fully accessible, support persons ride free, and the fares its own site lists are $6 for a local trip and $12 for a long-distance trip.",
+    "https://huronshoresareatransit.ca/contact-us/about/","Huron Shores Area Transit"),
+   ("Everywhere else in these four counties — stated plainly",
+    "No municipal specialized transit was verified on an official page for Hanover, Walkerton, Goderich, Listowel or the smaller towns of these four counties. That is a gap in the region, not a gap in this list. For rides in those communities, 2-1-1 is the route to whatever community transportation exists locally.",
+    "https://on.211.ca/","211 Ontario")])], photo=None, checked="2026-12-22")
+region_page("region-chatham-kent-lambton.html","Chatham-Kent–Lambton",
+ "Two communities that share one Ontario Health atHome branch, Erie St. Clair, with Windsor–Essex. Chatham-Kent runs its own 320-resident long-term care home and a seniors services division, the County of Lambton runs three homes of its own, and each city runs its own specialized transit under a different name. Sarnia's tax rebate page, checked for this page, publishes no seniors rebate at all, and the money section below says exactly that.",
+ [("Care and help at home",[
+   ("Ontario Health atHome — Erie St. Clair",
+    "The single door for home and community care assessment in Chatham-Kent and Lambton County: nursing and personal support at home, respite, and long-term care placement coordination. The Chatham office is at 180 Riverview Drive, and the Sarnia office is at 1150 Pontiac Drive. Information and referral: 1-833-515-1234.",
+    "https://ontariohealthathome.ca/region/erie-st-clair/","Ontario Health atHome"),
+   ("Erie St. Clair healthline",
+    "The Erie St. Clair healthline: a searchable directory of health and community services across Chatham-Kent, Lambton County and Windsor–Essex. It is the directory the atHome Erie St. Clair page itself links to.",
+    "https://eriestclairhealthline.ca","Erie St. Clair healthline"),
+   ("211 — the community services line",
+    "Dial 2-1-1 anywhere in Chatham-Kent or Lambton County for community, social, health and government services. The service is free and confidential, answered by real people 24 hours a day, in more than 150 languages. Ontario 211's own partners page does not publish a regional partner organisation or a separate regional number for the southwest, so none is named here.",
+    "https://on.211.ca/","211 Ontario"),
+   ("Riverview Gardens — Chatham-Kent's own long-term care home",
+    "The Municipality of Chatham-Kent's non-profit long-term care home, at 519 King Street West in Chatham, beside the Thames River. The Municipality's page describes it as a home to 320 residents, and the same page names the Director of Seniors Services as the home's administrator, which is how Chatham-Kent runs seniors services and the home together. Home phone: 519-352-4823. Admission runs through Ontario Health atHome (1-833-515-1234), as everywhere in Ontario.",
+    "https://www.chatham-kent.ca/community/rvg/Pages/Experience-Riverview-Gardens.aspx","Municipality of Chatham-Kent"),
+   ("Chatham-Kent — Seniors",
+    "The Municipality's seniors page. It describes Chatham-Kent as an age-friendly community, counts 11 adult activity centres across the municipality, and lists day-to-day supports for seniors, including transportation, home help and meals routes. The same page points to Riverview Gardens as the Municipality's own long-term care home and to the Erie St. Clair healthline for the full list of homes. Municipal contact on the page: 519-360-1998.",
+    "https://www.chatham-kent.ca/livingck/livinginck/dailylife/Pages/Seniors.aspx","Municipality of Chatham-Kent"),
+   ("County of Lambton — its three long-term care homes",
+    "The County of Lambton runs three long-term care homes, each with its own site under the County's Lambton Cares pages: Lambton Meadowview Villa in Petrolia, Marshall Gowland Manor in Sarnia and North Lambton Lodge in Forest. The County's pages describe North Lambton Lodge as a non-profit, municipally owned and operated home, and Marshall Gowland Manor as providing long-term care to 126 people in Sarnia. Admission to all three runs through Ontario Health atHome (1-833-515-1234).",
+    "https://www.lambtoncares.ca/long-term-care-homes/","County of Lambton · Lambton Cares"),
+   ("Lambton Meadowview Villa, Petrolia",
+    "The County of Lambton's long-term care home in Petrolia. Its own page says the Villa has provided long-term care services to the elders of Lambton County for over 60 years, in the town of Petrolia. The County's budget documents describe it as a County-operated home of 125 residents that also runs an adult day program on site. Admission runs through Ontario Health atHome (1-833-515-1234).",
+    "https://www.lambtoncares.ca/long-term-care-homes/lambton-meadowview/","County of Lambton · Lambton Cares"),
+   ("City of Sarnia — Strangway Community Centre",
+    "Sarnia's older-adult centre, at 260 East Street North by Germain Park, open Monday to Friday 8:30 a.m. to 4:30 p.m. The City now opens its programs to adults aged 20 and older; a Strangway membership is sold to adults aged 50 and older, is not required to take part, and takes 15 to 50 per cent off program prices. Programs include exercise classes, art, music and language courses, day trips and daily drop-in activities. This is recreation, not a care service, and it is labelled that way here. Strangway Centre: 519-332-0656.",
+    "https://www.sarnia.ca/play/the-strangway-centre/","City of Sarnia"),
+   SALC_ROW]),
+  ("Getting around",[
+   ("Chatham Specialized Transit",
+    "Chatham-Kent's specialized transit, for approved riders whose disability cannot be accommodated by the accessibility features on conventional transit. It provides curb-to-curb shared-ride trips, booked in advance, inside the Chatham urban limits only. Hours are Monday to Saturday 6:15 a.m. to 7:15 p.m. and Sunday 9 a.m. to 5 p.m. The application must be signed by the applicant and by a health care professional. Transit contact on the Municipality's page: 519-436-3233.",
+    "https://www.chatham-kent.ca/transit/specialized/Pages/Chatham-Accessible.aspx","Municipality of Chatham-Kent"),
+   ("Sarnia Care-A-Van",
+    "Sarnia Transit's specialized service for Sarnia and Point Edward. It provides accessible door-to-door transportation in lift-equipped vehicles for people who are unable to use regular Sarnia Transit service because of a physical disability, and riders must be registered with Care-A-Van first. Booking requests can be made online through the passenger portal or by telephone. City contact: 519-332-0330.",
+    "https://www.sarnia.ca/living-here/getting-around/sarnia-transit/care-a-van-3/","City of Sarnia · Sarnia Transit"),
+   ("Sarnia Community Bus",
+    "A single-loop Sarnia Transit route that connects popular destinations without transfers. The City's page says the route is available to everyone and is designed to accommodate seniors and people with mobility constraints. It runs Monday to Friday, every 60 minutes from 9:15 a.m. to 5:15 p.m., from designated Community Bus stops. City contact: 519-332-0330.",
+    "https://www.sarnia.ca/living-here/getting-around/sarnia-transit/community-bus/","City of Sarnia · Sarnia Transit"),
+   ("Huron Shores Area Transit",
+    "An intercommunity bus service launched in December 2020 and funded by its municipal and First Nation partners, including the Town of Plympton-Wyoming in Lambton County. It serves Lambton Shores, South Huron, Bluewater, Plympton-Wyoming and Kettle and Stony Point First Nation, and links them with Sarnia, London and Goderich. The buses are fully accessible, support persons ride free, and the fares its own site lists are $6 for a local trip and $12 for a long-distance trip.",
+    "https://huronshoresareatransit.ca/contact-us/about/","Huron Shores Area Transit"),
+   ("Everywhere else in Chatham-Kent and Lambton — stated plainly",
+    "Chatham's specialized service stops at the Chatham urban limits, and no municipal specialized transit was verified on an official page for Wallaceburg, Dresden, Petrolia or the smaller towns of either community. That is a gap in the region, not a gap in this list. For rides in those communities, 2-1-1 is the route to whatever community transportation exists locally.",
+    "https://on.211.ca/","211 Ontario")]),
+  ("Money, locally",[
+   ("Sarnia tax rebates — what the City's page does and does not offer",
+    "The City of Sarnia's Rebate Programs page, checked for this page, publishes two programs: a rebate for eligible charities and similar organizations, and a heritage property tax rebate. It publishes no rebate, deferral or cancellation program for low-income seniors or people with disabilities, so none is listed for Sarnia here. If that changes, this page will change with it. City contact: 519-332-0330.",
+    "https://www.sarnia.ca/living-here/my-taxes/rebate-programs/","City of Sarnia")])], photo=None, checked="2026-12-22")
+region_page("region-north-east.html","North East — Nipissing, Parry Sound, Cochrane & Timiskaming",
+ "The North East health region is split across two pages on this site. Sudbury and Algoma have their own page; this one covers the rest — Nipissing, Parry Sound, Cochrane and Timiskaming, from North Bay and Parry Sound to Timmins, Kapuskasing and Cochrane. Every service here is an official one: provincial, district or municipal. Several of these districts have large francophone populations, and Ontario Health atHome's North East locations are designated for French-language services. These are also some of the longest distances to care in Ontario, which is why the provincial travel grant gets its own section here.",
+ [("Care and help at home",[
+   ("Ontario Health atHome — North East",
+    "The provincial home and community care branch for this part of the North East. Its offices include North Bay (1164 Devonshire Avenue), Parry Sound (6 Albert Street, by appointment only) and Timmins (330 Second Avenue, Suite 101), with local teams in smaller towns listed on the North East healthline. Information and Referral: 1-833-515-1234.",
+    "https://ontariohealthathome.ca/region/north-east/","Ontario Health atHome"),
+   ("North East healthline — local offices & services",
+    "The North East's health services directory, run with Ontario Health atHome. Its atHome listing gives the local office and phone number town by town — including Cochrane (705-272-2626), Haileybury (705-672-2222), Kapuskasing, Hearst and Iroquois Falls, not just the three big offices.",
+    "https://www.northeasthealthline.ca/listservices.aspx?id=10121","thehealthline.ca"),
+   ("French-language services — North East",
+    "Every Ontario Health atHome location in the North East — Cochrane, Haileybury, Hearst, Iroquois Falls, Kapuskasing, Timmins, North Bay and Parry Sound among them — is designated for the provision of French language services. The North East healthline keeps a directory of the region's services offered in French.",
+    "https://www.northeasthealthline.ca/listFrenchServices.aspx?id=10121","thehealthline.ca"),
+   ("211 North",
+    "The free, confidential community-services line for Northern Ontario, operated by the Lakehead Social Planning Council: call or text 2-1-1 any time, or search the directory at 211north.ca. Northern Region line: 1-866-624-1729. Help in more than 150 languages.",
+    "https://211north.ca/","211 North · Lakehead Social Planning Council"),
+   SALC_ROW,
+  ]),
+  ("Getting around",[
+   ("North Bay Transit — ParaBus",
+    "North Bay's specialized transit: a curb-to-curb service for residents who cannot board a regular city bus because of a disability. Riders register first — applications are at the Transit Terminal, 190 Wyld Street, and the City decides within 14 days. Book up to 30 days ahead and no later than noon two days before the trip; the fare is $3.25 cash, one way. Dispatch: 705-476-5530.",
+    "https://northbay.ca/city-services/north-bay-transit/accessibility","City of North Bay"),
+   ("Timmins Handy Transit — now Timmins Transit On-Demand",
+    "Timmins' door-to-door transit for people with physical disabilities; the City has renamed the service Timmins Transit On-Demand, and the North East healthline record still carries its older Handy Transit name. The bus is wheelchair accessible, riders apply to register, and one eligibility test is being unable to walk 175 metres. 54 Spruce Street South; 705-360-2600 ext. 3504.",
+    "https://www.northeasthealthline.ca/displayservice.aspx?id=132082&region=NorthEast","thehealthline.ca · City of Timmins"),
+  ]),
+  ("Travel for care",[
+   ("Northern Health Travel Grant",
+    "Provincial help with travel costs when the nearest specialist or hospital service is at least 100 km away — all four districts on this page (Cochrane, Nipissing, Parry Sound and Timiskaming) are on the program's eligible list. It pays 41 cents a kilometre for the round trip, plus an accommodation allowance on longer trips. It is partial help only, not the full cost of a trip, and you apply after travelling, within 12 months.",
+    "https://www.ontario.ca/page/northern-health-travel-grant-program","Ontario · Health"),
+  ]),
+  ("City & community",[
+   ("Housing Access Nipissing — District of Nipissing",
+    "The District of Nipissing Social Services Administration Board runs the centralized waiting list for community housing across the district: one application covers rent-geared-to-income and market units, and many buildings are designated for seniors, with senior eligibility at age 65. 200 McIntyre Street East, North Bay; 705-474-2151 ext. 45589.",
+    "https://dnssab.ca/housing-services/community-housing/","District of Nipissing Social Services Administration Board"),
+   ("Community housing — Cochrane District",
+    "The Cochrane District Services Board is the housing Service Manager for the whole district: it oversees more than 2,400 community housing units and directly operates over 1,200, including seniors' and supportive living units, all through one centralized waiting list. Head office: 500 Algonquin Boulevard East, Timmins; 705-268-7722.",
+    "https://cdsb.care/housing/","Cochrane District Services Board"),
+   ("Seniors' services — District of Parry Sound",
+    "The District of Parry Sound Social Services Administration Board's seniors page points to the district's community support services: Friendly Visiting, Meals on Wheels, Diners Club and transportation in West Parry Sound (705-746-5602), Meals on Wheels and seniors' luncheons in East Parry Sound (705-724-6028), and a seniors' homemaking program (705-746-5102). DSSAB office: 1 Beechwood Drive, Parry Sound; 705-746-7777.",
+    "https://www.psdssab.org/housing-and-homelessness/community-housing/seniors-housing/","District of Parry Sound Social Services Administration Board"),
+   ("City of North Bay — free programs for adults 55+",
+    "The City runs free recreation programs for adults 55+ each season — the winter list includes chair aerobics and seniors' fitness classes. They fill up: when this page was checked, the winter classes were full, so register early in the season. Senior programs contact: 705-474-0400 ext. 2337.",
+    "https://northbay.ca/register","City of North Bay"),
+   ("Golden Manor — City of Timmins long-term care",
+    "Timmins' municipal long-term care home: 177 beds at 481 Melrose Boulevard, including one short-stay respite bed. Rates follow provincial guidelines, and applications are processed through Ontario Health atHome — North East. 705-360-2644.",
+    "https://www.timmins.ca/our_services/golden_manor","City of Timmins"),
+  ])], photo=None, checked="2026-12-22")
+region_page("region-renfrew-lanark.html","Renfrew County & Lanark",
+ "Two counties that sit between two care systems. Renfrew County belongs to the Champlain branch of Ontario Health atHome; Lanark County is split — Carleton Place, Mississippi Mills and the north of the county are Champlain, while Perth, Smiths Falls and the south are South East. Both branches are listed below, labelled by town, so nobody has to guess which one to call. Every service here is an official one: provincial, county or municipal. One gap to name plainly: no municipal specialized transit service for Perth, Smiths Falls or Carleton Place could be verified on an official page when this was checked.",
+ [("Care and help at home",[
+   ("Ontario Health atHome — Champlain (Renfrew County & North Lanark)",
+    "The branch for all of Renfrew County and the north of Lanark County — Carleton Place, Mississippi Mills (Almonte) and Lanark Highlands. Local offices include Pembroke (1100 Pembroke Street East) and Renfrew (850 O'Brien Road, Unit 8). Care requests: 1-800-538-0520; Information and Referral: 1-833-515-1234.",
+    "https://ontariohealthathome.ca/region/champlain/","Ontario Health atHome"),
+   ("Ontario Health atHome — South East (Perth, Smiths Falls & South Lanark)",
+    "The branch for the southern half of Lanark County, including Perth and Smiths Falls, where it keeps a local office. Information and Referral: 1-833-515-1234; South East offices toll-free: 1-800-869-8828.",
+    "https://ontariohealthathome.ca/region/south-east/","Ontario Health atHome"),
+   ("Champlain healthline",
+    "The Champlain region's directory of health and community services — home care, community support services and seniors programs across Renfrew County and North Lanark.",
+    "https://www.champlainhealthline.ca/","thehealthline.ca"),
+   ("South East healthline — Lanark services",
+    "The South East directory's listing of Ontario Health atHome services in Lanark County — the door for Perth, Smiths Falls and the southern townships.",
+    "https://www.southeasthealthline.ca/listservices.aspx?id=10078&region=SouthEast","thehealthline.ca"),
+   ("211 — Eastern Region",
+    "The free, confidential community-services line covering both counties: call or text 2-1-1 any time, in more than 150 languages, or search the directory at on.211.ca. Eastern Region office: 613-761-9076, toll-free 1-877-761-9076.",
+    "https://on.211.ca/","211 Ontario"),
+   SALC_ROW,
+  ]),
+  ("City & community",[
+   ("County of Renfrew long-term care — Bonnechere Manor & Miramichi Lodge",
+    "The County runs two long-term care homes: Bonnechere Manor in Renfrew (180 beds) and Miramichi Lodge in Pembroke (166 beds). Admission is arranged through Ontario Health atHome, and accommodation rates are set each year by the provincial Ministry of Long-Term Care. Tours: Bonnechere Manor 613-432-4873 ext. 0; Miramichi Lodge 613-735-0175 ext. 0.",
+    "https://www.countyofrenfrew.on.ca/community-services/long-term-care/","County of Renfrew"),
+   ("Day program & respite — County of Renfrew",
+    "Bonnechere Manor's Senior/Adult Day Program, called Day Away, runs Monday to Friday in Renfrew and Cobden — supervised social and recreational programming, with admission through Ontario Health atHome. Bonnechere Manor and Miramichi Lodge also keep two short-stay beds each for respite and short-stay crisis care, with 24-hour nursing.",
+    "https://www.countyofrenfrew.on.ca/community-services/long-term-care/programs-and-services/","County of Renfrew"),
+   ("Lanark Lodge — County of Lanark",
+    "The County's municipal, not-for-profit long-term care home in Perth: 163 beds in four neighbourhoods — 162 long-stay beds and one respite bed. Admission is arranged through Ontario Health atHome. Tours: 613-267-4225 ext. 7502; County office 613-267-4200.",
+    "https://www.lanarkcounty.ca/living/lanark-lodge/seeking-care/","County of Lanark"),
+   ("The Station — Carleton Place Active Living Centre",
+    "The Town of Carleton Place provides this Seniors Active Living Centre in the town's former train station, 132 Coleman Street; programming is sponsored by Carebridge Community Support and the Carleton Place & District Civitan Club. Open set hours four days a week. Membership is $26.50 a year for Carleton Place residents and $42.75 for non-residents, bought at the Carleton Place Arena. 613-257-1690.",
+    "https://carletonplace.ca/live/station-active-living-centre","Town of Carleton Place"),
+  ]),
+  ("Getting around",[
+   ("Pembroke–Laurentian Valley Handi-Bus",
+    "A fully accessible, door-to-door transit service for persons with disabilities in the City of Pembroke and the Township of Laurentian Valley, supported by the Township through provincial gas tax funding. The Township also provides grants to the Friends of the Disabled toward operating the Pembroke handi-bus. The operator is a community non-profit; the Township's accessibility page is the official record of the service.",
+    "https://www.lvtownship.ca/lv-government-services/accessibility/","Township of Laurentian Valley"),
+   ("Ottawa River Transit — Pembroke",
+    "Pembroke's own transit, launched in August 2025 as a pilot: an on-demand service within city limits — book a ride and the bus comes to you. Rides are first come, first served while the pilot runs.",
+    "https://engagepembroke.ca/ottawa-river-transit","City of Pembroke"),
+  ])], photo=None, checked="2026-12-22")
+region_page("region-grand-erie.html","Grand Erie — Brant, Brantford, Haldimand & Norfolk",
+ "Brantford, Brant County, Haldimand and Norfolk share one Ontario Health atHome branch with Hamilton and Niagara — the Hamilton–Niagara page covers that branch and the two cities. This page goes deeper locally: the branch's Brantford office, Brantford's own 55+ programs and specialized transit, the county services in Brant, Norfolk and Haldimand, and the two county-run long-term care homes. Two things to name plainly: Haldimand County has no municipal transit service — the only bus that ran there was a private service, suspended in December 2024 — and the Grand River Council on Aging is a local non-profit, not a government service, so it is not listed below.",
+ [("Care and help at home",[
+   ("Ontario Health atHome — Hamilton Niagara Haldimand Brant (Brantford office)",
+    "The same provincial branch the Hamilton–Niagara page names — here is its local door. One office serves Haldimand, Norfolk and Brant together: 195 Henry Street, Unit 4, Building 4, Brantford. Information and Referral: 1-833-515-1234.",
+    "https://ontariohealthathome.ca/region/hamilton-niagara-haldimand-brant/","Ontario Health atHome"),
+   ("HNHB healthline",
+    "The searchable services directory for Hamilton Niagara Haldimand Brant, with a dedicated seniors section — home care, community supports and local programs across Brantford, Brant, Haldimand and Norfolk.",
+    "https://www.hnhbhealthline.ca/","thehealthline.ca"),
+   ("211 Ontario",
+    "The free, confidential community-services line: call or text 2-1-1 any time, in more than 150 languages, or search the directory at on.211.ca for local programs across Brant, Haldimand and Norfolk.",
+    "https://on.211.ca/","211 Ontario"),
+   SALC_ROW,
+  ]),
+  ("City & community",[
+   ("City of Brantford — 55+ programs & Beckett Recreation Centre",
+    "The City's programs for adults 55+: drop-in activities at the Doug Snooks Eagle Place Community Centre, the Wayne Gretzky Sports Centre and Woodman Park Community Centre — free for 55+ recreation members, $5.35 a visit for non-members — and programming for adults 50+ at the Beckett Recreation Centre, 219 Colborne Street. 519-759-4150.",
+    "https://www.brantford.ca/55Plus","City of Brantford"),
+   ("County of Brant — senior resources",
+    "The County's own seniors page: its Access Ability guide to local services, the County-owned Russell Heights housing in St. George (rent-geared-to-income applications go through the City of Brantford's housing department), and the County library's programs for adults 55+. One caution: the page was last updated in May 2024, so confirm details before relying on them.",
+    "https://www.brant.ca/community-and-support/senior-services/senior-resources/","County of Brant"),
+   ("Norfolk County seniors' centres — Simcoe & Delhi",
+    "Norfolk County runs Seniors Active Living Centres in Simcoe (at the Simcoe Recreation Centre, 182 South Drive) and Delhi (the Delhi Friendship Centre), with weekly fitness, crafts, games and social programs for adults 50+. Simcoe membership is $60 a year, and the County also runs a free phone-based Seniors Centre Without Walls program for people who cannot get out.",
+    "https://www.norfolkcounty.ca/recreation-culture-and-events/seniors/simcoe-seniors-centre/","Norfolk County"),
+   ("Norview Lodge — Norfolk County",
+    "Norfolk County's own long-term care home in Simcoe: 179 beds at 44 Rob Blake Way. Ontario Health atHome decides eligibility, prioritizes admission and manages the waiting list. Reception: 519-426-0902.",
+    "https://www.norfolkcounty.ca/living/health-and-social-services/norview-lodge/","Norfolk County"),
+   ("Grandview Lodge — Haldimand County",
+    "Haldimand County's long-term care home in Dunnville: 128 beds at 657 Lock Street West, with 24-hour care and a secure dementia unit. Applications go through Ontario Health atHome. 905-774-7547.",
+    "https://www.haldimandcounty.ca/grandview-lodge/","Haldimand County"),
+  ]),
+  ("Getting around",[
+   ("Brantford Lift — specialized transit",
+    "Brantford's door-to-door, shared-ride service for registered riders who cannot use the regular bus because of an accessibility issue; operators help with boarding and securing mobility aids. Eligibility is based on your ability to use the accessible fixed-route buses, a health-care provider completes part of the application, and the City answers within 14 days. Dispatch: 519-752-4444.",
+    "https://www.brantford.ca/transportation/brantford-transit/accessible-transit","City of Brantford"),
+   ("Brant Transit — County of Brant",
+    "The County's pre-booked, shared-ride transit for Paris, St. George, Burford and the rest of Brant: $6 a ride, $4 for riders 55+, support persons ride free, and wheelchair-accessible rides can be requested when booking. Book by app, online or phone, 226-773-9347. One limit, in the County's own words: Brant Transit is not a specialized or paratransit service, and drivers cannot help with mobility or payment — travel with a support person if you need that help.",
+    "http://www.brant.ca/transit","County of Brant"),
+   ("Ride Norfolk — Norfolk County",
+    "Norfolk County's on-demand transit: book by app, online or by phone (1-888-465-0783) and ride stop-to-stop between listed stops in Simcoe, Delhi, Port Dover, Port Rowan, Waterford and smaller communities; a support person rides free. The Brantford run stays a fixed-route service, twice a day between Simcoe and the Brantford bus terminal.",
+    "https://www.norfolkcounty.ca/home-property-and-neighbourhood/public-transit-ride-norfolk/on-demand-booking-stops-and-routes/","Norfolk County"),
+  ]),
+  ("Money, locally",[
+   ("City of Brantford — property tax deferral for low-income seniors",
+    "Brantford lets low-income senior homeowners (65 or older and receiving GAINS) and people receiving ODSP defer a property tax increase — but only the increase over the previous year's taxes, only in a general reassessment year, and only when the increase is more than $100. Apply to the City Treasurer by September 30 of the tax year. Deferred taxes are a lien on the property and are repaid when the title changes; it is a deferral, not a cancellation.",
+    "https://www.brantford.ca/en/living-here/resources/Documents/Taxes/Application-for-Deferral-of-Taxes.pdf","City of Brantford"),
+  ])], photo=None, checked="2026-12-22")
+print("V17 regional pages added")
+
 
 # ================= V15: French layer, phase 1 =================
 # Per the V12 readiness note's order: safety/crisis copy first, then the
@@ -3332,12 +3586,12 @@ print("V16 regional pages added")
 # is a named launch gate; these pages are not launch-final French.
 # Untranslated pages carry no FR link and no machine-translated placeholder.
 FR_REGION_ROWS=[
- ("region-toronto.html","Toronto","Santé à domicile Ontario (Toronto), la ligne d'aide aux aînés de Toronto, Wheel-Trans, 211 et la ligne santé de Toronto. (Page en anglais.)"),
+ ("fr-region-toronto.html","Toronto","Santé à domicile Ontario — Centre-Toronto, Lignesanté Centre-Toronto, 211 Central, et — en anglais, faute de page française — la Toronto Seniors Helpline et Wheel-Trans. (Page en français.)"),
  ("fr-region-ottawa.html","Ottawa","Santé à domicile Ontario — Champlain, le carrefour Personnes âgées de la Ville et ses programmes de report des taxes foncières, Para Transpo, 211 et Lignesanté Champlain. (Page en français.)"),
  ("region-hamilton-niagara.html","Hamilton–Niagara","Santé à domicile Ontario (Hamilton Niagara Haldimand Brant), les services 55 ans et plus de Hamilton, DARTS, les services aux aînés de Niagara. (Page en anglais.)"),
  ("region-waterloo-wellington.html","Waterloo–Wellington","Santé à domicile Ontario (Waterloo Wellington), MobilityPLUS, le report d'impôt de Kitchener, les transports de Guelph et Wellington. (Page en anglais.)"),
  ("region-london-middlesex.html","London–Middlesex","Santé à domicile Ontario (Sud-Ouest), les services municipaux aux aînés et la maison Dearness, le transport spécialisé, les règles d'impôt foncier de London dites clairement. (Page en anglais.)"),
- ("region-york-durham-peel.html","York–Durham–Peel","Trois directions de Santé à domicile Ontario, YRT Paratransit, DRT Specialized, TransHelp, le centre 55 ans et plus de Whitby. (Page en anglais.)"),
+ ("region-york-durham-peel.html","York–Durham–Peel","Trois directions de Santé à domicile Ontario, York Region Transit paratransit, Durham Region Transit specialized services, TransHelp, le centre 55 ans et plus de Whitby. (Page en anglais.)"),
  ("region-northern-ontario.html","Nord de l'Ontario — Sudbury et Algoma","Santé à domicile Ontario (Nord-Est), 211 Nord, GOVA Plus à Sudbury, la Subvention pour frais de déplacement dans le Nord. (Page en anglais.)"),
  ("region-thunder-bay-northwest.html","Thunder Bay et le Nord-Ouest","Santé à domicile Ontario (Nord-Ouest), 211 Nord, Lift+ et le centre 55 Plus de Thunder Bay. (Page en anglais.)"),
  ("region-eastern-ontario.html","Est de l'Ontario — Kingston et Leeds–Grenville","Santé à domicile Ontario (Sud-Est), 211, Kingston Access Bus et les services aux aînés de Kingston. (Page en anglais.)"),
@@ -3347,28 +3601,15 @@ FR_REGION_ROWS=[
  ("region-peterborough-kawarthas.html","Peterborough–Kawarthas–Haliburton","Santé à domicile Ontario (Centre-Est), Peterborough favorable aux aînés, le service de fourgonnette accessible, LIMO à Lindsay et l'aide fiscale municipale des deux villes. (Page en anglais.)")]
 FR_REGION_HTML=''.join(f'<a class="row" href="{h}">{fthumb("Local","pinloc")}<span class="grow"><b class="t">{t}</b><p>{d}</p></span><span class="chev">{ic("chev")}</span></a>' for h,t,d in FR_REGION_ROWS)
 write("fr-aging.html", page("Vieillir chez soi, aînés et aidants naturels","aging", f'''
-<section class="numhead">
- <p class="gmeta">{ic("home","sm")} <b>Nouvelle porte d'entrée</b> · Public · Gratuit · Aucun compte nécessaire pour les guides et le navigateur</p>
- <h1>Vieillir chez soi, aînés et aidants naturels</h1>
-</section>
-<section class="ledger" style="margin-top:0;border-top:none">
- <h2>Pourquoi cette porte existe — les chiffres, avec leurs sources</h2>
- <div class="lrow2">
-  <figure><div class="fig">3,1 M → 4,6 M</div><figcaption>Ontariennes et Ontariens de 65 ans et plus en 2025, en hausse jusqu'en 2051 — 18,9 % de la population en 2025, puis 22,7 %.</figcaption></figure>
-  <figure><div class="fig">+84,3 %</div><figcaption>Croissance du groupe des 75 ans et plus entre 2025 et 2044, de 1,37 million à 2,52 millions. Ce sont les âges où l'aide à domicile devient le plus souvent nécessaire — et ceux qui croissent le plus vite.</figcaption></figure>
-  <figure><div class="fig">50 000+</div><figcaption>Personnes en attente d'une place en soins de longue durée en Ontario — voilà pourquoi rester chez soi, bien, plus longtemps, compte pour tant de familles.</figcaption></figure>
-  <figure><div class="fig">48,2 %</div><figcaption>Des clients des soins à domicile en Ontario, en 2024–2025, avaient un aidant naturel non rémunéré en détresse — 67 116 aidants sur 127 557. Avoir besoin d'un répit n'est pas un échec personnel; c'est la norme mesurée, et c'est pourquoi le répit fait partie de ce site dès la première page.</figcaption></figure>
- </div>
- <div class="foot">
-  <span>Sources : ministère des Finances de l'Ontario, <i>Projections démographiques pour l'Ontario, 2025–2051</i> (publié à l'été 2026) · Institut canadien d'information sur la santé (ICIS), <i>Série sur le contexte du système de santé — Soins de longue durée — Ontario</i> (novembre 2025) · Ontario Long Term Care Association, citant la base de données des profils des clients du ministère des Soins de longue durée de l'Ontario (mars 2026) · ICIS, tableau de données sur la détresse des aidants naturels (créé le 2026-10-28). Le tout vérifié le 2026-12-21.</span>
-  <span>Chaque chiffre sur cette page est publié avec sa source et la date de vérification. Un chiffre que nous ne pouvons pas confirmer à sa source première n'est pas publié.</span>
- </div>
+<div class="photoband" style="margin-top:0">{_img("snow-shovel.jpg","Un homme qui dégage la neige à la souffleuse devant une maison de la région de Toronto, au crépuscule",1200,560)}<span class="covtag">Photographie illustrative — pas un domicile de membre</span></div>
+<section class="bare" style="padding-top:18px">
+ <p class="gmeta">{ic("home","sm")} <b>Porte d'entrée publique</b> · Gratuit · Aucun compte nécessaire pour les guides et le navigateur</p>
+ <h1 style="font-family:Georgia,serif;font-size:34px;line-height:1.15;margin-top:8px">Vieillir chez soi, aînés et aidants naturels</h1>
 </section>
 <section class="bare" style="padding-top:16px">
  <p class="desc" style="font-size:15.5px;color:var(--mut);max-width:720px">Pour les Ontariennes et Ontariens qui veulent rester chez eux en vieillissant, et pour les membres de la famille et les amis qui les aident à y arriver. Des explications en langage simple et un navigateur des programmes et du financement, vérifiés auprès des sources officielles. Derrière la porte des familles, un soutien par les pairs de personnes qui font le même travail. Ceci est un projet communautaire, pas un service gouvernemental, et il n'est affilié à aucun des programmes vers lesquels il mène.</p>
  <div class="gacts" style="margin-top:12px"><a class="btn" href="fr-navigator.html">Ouvrir le navigateur des programmes — en français</a><a class="btn grey" href="guide-aging-home.html">Commencer par les guides (en anglais)</a></div>
 </section>
-<div class="photoband">{_img("snow-shovel.jpg","Un homme qui dégage la neige à la souffleuse devant une maison de la région de Toronto, au crépuscule",1200,420)}<span class="covtag">Photographie illustrative — pas un domicile de membre</span></div>
 <section class="surface sheet" style="margin-top:14px">
  <p class="sectlabel">Commencez là où vous êtes</p>
  <a class="row" href="guide-aging-home.html">{fthumb("Aging","home")}<span class="grow"><b class="t">Je suis une personne aînée et je prévois rester chez moi</b><p>Les portes, dans l'ordre : évaluation, aide à domicile, équipement, modifications à la maison, rester en contact. (Guide en anglais.)</p></span><span class="chev">{ic("chev")}</span></a>
@@ -3378,7 +3619,7 @@ write("fr-aging.html", page("Vieillir chez soi, aînés et aidants naturels","ag
  <a class="row" href="operator-join.html">{fthumb("Operators","desk")}<span class="grow"><b class="t">J'offre des services aux aînés ou des soins à domicile</b><p>Les exploitants passent par la porte des exploitants — filtrée, privée, et sans aucun accès à la porte des familles. (En anglais.)</p></span><span class="chev">{ic("chev")}</span></a>
 </section>
 <section class="bare">
- <div class="secthead"><h2>Huit guides pour cette porte (en anglais pour l'instant)</h2><span class="srcnote" style="margin-left:auto">Gratuits · vérifiés les 2026-12-21 et 2026-12-22</span></div>
+ <div class="secthead"><h2>Dix guides pour cette porte (en anglais pour l'instant)</h2><span class="srcnote" style="margin-left:auto">Gratuits · vérifiés les 2026-12-21 et 2026-12-22</span></div>
  {aging_guide_rows()}
 </section>
 <section class="surface sheet" id="regions" style="margin-top:14px">
@@ -3386,10 +3627,23 @@ write("fr-aging.html", page("Vieillir chez soi, aînés et aidants naturels","ag
  {FR_REGION_HTML}
  <p class="note">Chaque page régionale ne mène qu'à des pages officielles du gouvernement, du système de santé ou des municipalités. Aucun fournisseur privé n'y figure — les inscriptions vérifiées appartiennent au répertoire, et il n'y en a encore aucune.</p>
 </section>
+<section class="ledger" style="margin-top:14px">
+ <h2>Les chiffres derrière cette porte</h2>
+ <div class="lrow2">
+  <figure><div class="fig">3,1&nbsp;M → 4,6&nbsp;M</div><figcaption>Ontariennes et Ontariens de 65 ans et plus en 2025, en hausse jusqu'en 2051 — 18,9 % de la population en 2025, puis 22,7 %.</figcaption></figure>
+  <figure><div class="fig">+84,3 %</div><figcaption>Croissance du groupe des 75 ans et plus entre 2025 et 2044, de 1,37 million à 2,52 millions. Ce sont les âges où l'aide à domicile devient le plus souvent nécessaire — et ceux qui croissent le plus vite.</figcaption></figure>
+  <figure><div class="fig">50 000+</div><figcaption>Personnes en attente d'une place en soins de longue durée en Ontario — voilà pourquoi rester chez soi, bien, plus longtemps, compte pour tant de familles.</figcaption></figure>
+  <figure><div class="fig">48,2 %</div><figcaption>Des clients des soins à domicile en Ontario, en 2024–2025, avaient un aidant naturel non rémunéré en détresse — 67 116 aidants sur 127 557. Avoir besoin d'un répit n'est pas un échec personnel; c'est la norme mesurée, et c'est pourquoi le répit fait partie de ce site dès la première page.</figcaption></figure>
+ </div>
+ <div class="foot">
+  <span>Sources : ministère des Finances de l'Ontario, <i>Projections démographiques pour l'Ontario, 2025–2051</i> (publié à l'été 2026) · Institut canadien d'information sur la santé (ICIS), <i>Série sur le contexte du système de santé — Soins de longue durée — Ontario</i> (novembre 2025) · Ontario Long Term Care Association, citant la base de données des profils des clients du ministère des Soins de longue durée de l'Ontario (mars 2026) · ICIS, tableau de données sur la détresse des aidants naturels (créé le 2026-10-28). Le tout vérifié le 2026-12-21.</span>
+  <span>Chaque chiffre sur cette page est publié avec sa source et la date de vérification. Un chiffre que nous ne pouvons pas confirmer à sa source première n'est pas publié.</span>
+ </div>
+</section>
 <section class="surface sheet" style="margin-top:14px">
  <p class="sectlabel">Le français sur ce site — première étape</p>
  <div class="pad" style="padding:2px 22px 18px">
- <p style="font-size:14.5px;color:#2a2a27">Cette page, la page <a href="fr-help.html" style="color:var(--vio-d);font-weight:750">Aide et ressources d'urgence</a>, le <a href="fr-navigator.html" style="color:var(--vio-d);font-weight:750">navigateur des programmes et du financement</a> et la <a href="fr-region-ottawa.html" style="color:var(--vio-d);font-weight:750">page régionale d'Ottawa</a> sont les quatre pages en français du site. Les noms des programmes et les descriptions des services suivent le libellé français officiel de chaque programme; le reste du texte a été traduit par Muse et <b>attend une révision par une personne bilingue avant le lancement</b> — cette révision est une condition du lancement, pas une formalité. Le reste du site est en anglais pour l'instant, et les liens ci-dessus le disent chaque fois.</p>
+ <p style="font-size:14.5px;color:#2a2a27">Cette page, la page <a href="fr-help.html" style="color:var(--vio-d);font-weight:750">Aide et ressources d'urgence</a>, le <a href="fr-navigator.html" style="color:var(--vio-d);font-weight:750">navigateur des programmes et du financement</a>, la <a href="fr-region-ottawa.html" style="color:var(--vio-d);font-weight:750">page régionale d'Ottawa</a>, la <a href="fr-region-toronto.html" style="color:var(--vio-d);font-weight:750">page régionale de Toronto</a> et le <a href="fr-guide-hopital.html" style="color:var(--vio-d);font-weight:750">guide Quitter l'hôpital en Ontario</a> sont les six pages en français du site. Les noms des programmes et les descriptions des services suivent le libellé français officiel de chaque programme; le reste du texte a été traduit par Muse et <b>attend une révision par une personne bilingue avant le lancement</b> — cette révision est une condition du lancement, pas une formalité. Le reste du site est en anglais pour l'instant, et les liens ci-dessus le disent chaque fois.</p>
  <p style="font-size:14.5px;color:#2a2a27;margin-top:10px">Les services officiels, eux, servent déjà en français : Santé à domicile Ontario, Santé811 et le 211 offrent leurs services en français, et la ligne d'aide aux personnes aidantes de l'Ontario répond en français et en anglais.</p>
  </div>
  <div class="pad" style="padding:0 22px 18px">{crisis_block_fr(compact=True)}</div>
@@ -3399,7 +3653,7 @@ write("fr-aging.html", page("Vieillir chez soi, aînés et aidants naturels","ag
 write("fr-help.html", page("Aide et ressources d'urgence","help", sheet(
  shead("Aide et ressources d'urgence","Cette communauté n'est ni un service de crise, ni un service clinique, ni un service d'urgence. Elle n'est pas surveillée jour et nuit et ne peut envoyer d'aide. Les personnes ci-dessous le peuvent. Numéros vérifiés le 2026-12-22 sur les pages officielles françaises."),
  f'''<div class="pad" style="padding:2px 22px 18px">{crisis_block_fr()}</div>
- <p style="font-size:14.5px;color:#2a2a27;padding:2px 22px 6px">Cette page, la page <a href="fr-aging.html" style="color:var(--vio-d);font-weight:750">Vieillir chez soi, aînés et aidants naturels</a>, le <a href="fr-navigator.html" style="color:var(--vio-d);font-weight:750">navigateur des programmes et du financement</a> et la <a href="fr-region-ottawa.html" style="color:var(--vio-d);font-weight:750">page régionale d'Ottawa</a> sont les quatre pages en français du site. Les noms des programmes et les descriptions des services suivent le libellé français officiel de chaque programme; le reste du texte a été traduit par Muse et <b>attend une révision par une personne bilingue avant le lancement</b> — cette révision est une condition du lancement, pas une formalité.</p>
+ <p style="font-size:14.5px;color:#2a2a27;padding:2px 22px 6px">Cette page, la page <a href="fr-aging.html" style="color:var(--vio-d);font-weight:750">Vieillir chez soi, aînés et aidants naturels</a>, le <a href="fr-navigator.html" style="color:var(--vio-d);font-weight:750">navigateur des programmes et du financement</a>, la <a href="fr-region-ottawa.html" style="color:var(--vio-d);font-weight:750">page régionale d'Ottawa</a>, la <a href="fr-region-toronto.html" style="color:var(--vio-d);font-weight:750">page régionale de Toronto</a> et le <a href="fr-guide-hopital.html" style="color:var(--vio-d);font-weight:750">guide Quitter l'hôpital en Ontario</a> sont les six pages en français du site. Les noms des programmes et les descriptions des services suivent le libellé français officiel de chaque programme; le reste du texte a été traduit par Muse et <b>attend une révision par une personne bilingue avant le lancement</b> — cette révision est une condition du lancement, pas une formalité.</p>
  <p class="sectlabel">Mauvais traitements, négligence ou inquiétude pour la sécurité d'un service</p>
  <div class="row"><span class="grow"><p style="font-size:14.5px;color:#2a2a27">Si une personne peut être en danger immédiat ou si un crime peut avoir été commis, composez le <b>9-1-1</b> ou appelez votre police locale. Pour signaler des cas soupçonnés ou constatés de mauvais traitements d'adultes ayant une déficience intellectuelle, <b>Stop aux abus</b> (ReportON) est la ligne téléphonique et le service de courriel de l'Ontario, accessibles 24 heures sur 24, 7 jours sur 7 : <b>1-800-575-2222</b>. Le service Stop aux abus n'est pas un service d'intervention d'urgence — en cas d'urgence, composez le 9-1-1.</p>
  <p style="font-size:14.5px;color:#2a2a27;margin-top:10px">Vous pouvez aussi passer par le processus de plaintes de l'organisme — les organismes financés doivent en avoir un, doivent vous remettre leur politique écrite sur demande, et ne peuvent pas mettre vos services en péril parce que vous avez porté plainte. Si cela ne règle rien, le bureau régional du ministère peut travailler avec l'organisme. L'<b>Ombudsman de l'Ontario</b> (<b>1-800-263-1830</b> en Ontario) peut aider avec certaines plaintes liées aux services sociaux, gratuitement et en toute confidentialité, et vous dira qui peut aider s'il ne le peut pas.</p>
@@ -3436,11 +3690,11 @@ FR_NAV_PROGRAMS=[
  ("Santé à domicile Ontario — soins à domicile et en milieu communautaire","homecare","varies","Toute la province · les services varient localement",
   "Pour les personnes de tout âge en Ontario qui ont besoin de soins à domicile, à l'école ou dans la communauté — aînés, personnes atteintes de maladies chroniques ou en situation de handicap, et personnes en convalescence après un séjour à l'hôpital. Les coordonnateurs de soins évaluent les besoins, décident de l'admissibilité et établissent le plan de soins.",
   "Appelez le 1 833 515-1234. Si vous êtes admissible, le gouvernement de l'Ontario paie les soins à domicile; les services de soutien communautaire peuvent comporter une quote-part pour le client. Aucune recommandation d'un médecin n'est nécessaire pour demander une évaluation.",
-  "https://www.ontario.ca/fr/page/soins-domicile-et-en-milieu-communautaire","ontario.ca"),
+  "https://www.ontario.ca/fr/page/soins-domicile-en-milieu-communautaire","ontario.ca"),
  ("Services de soutien communautaire, répit et programmes de jour pour adultes","respite","varies","Toute la province · disponibilité et frais locaux",
   "Pour les aînés et les autres adultes qui ont besoin de soutien pour vivre chez eux, et pour leurs aidants naturels. L'accès passe par Santé à domicile Ontario (1 833 515-1234), qui évalue et oriente; chaque programme local fixe ses propres critères.",
   "Les services comprennent les repas, le transport, le soutien aux aidants et le répit, les programmes de jour pour adultes, les visites amicales, les vérifications de sécurité, les soins des pieds et l'entretien du domicile. La page officielle avertit que certains services comportent des frais et que certains ne sont offerts que dans les plus grandes communautés.",
-  "https://www.ontario.ca/fr/page/soins-domicile-et-en-milieu-communautaire","ontario.ca"),
+  "https://www.ontario.ca/fr/page/soins-domicile-en-milieu-communautaire","ontario.ca"),
  ("Prestations pour proches aidants de l'assurance-emploi — s'absenter du travail","respite","province","Fédéral · partout au Canada",
   "Pour un membre de la famille — ou une personne considérée comme de la famille — qui s'absente du travail pour fournir des soins ou du soutien à un adulte gravement malade ou blessé, ou à une personne qui a besoin de soins de fin de vie. La personne soignée n'a pas à vivre avec vous ni à être un parent par le sang; un médecin ou un infirmier praticien doit attester l'état de santé. Service Canada décide.",
   "Les prestations pour proches aidants d'adultes paient jusqu'à 15 semaines pour prendre soin d'une personne de 18 ans ou plus gravement malade ou blessée. Les prestations de compassion paient jusqu'à 26 semaines pour prendre soin d'une personne qui présente un risque important de décès au cours des 26 semaines suivantes. Les semaines peuvent être partagées entre aidants admissibles.",
@@ -3464,7 +3718,7 @@ FR_NAV_PROGRAMS=[
  ("Programme d'appareils et accessoires fonctionnels (PAAF)","access","province","Toute la province",
   "Pour les résidents de l'Ontario qui ont une carte Santé valide et un handicap physique de longue durée et qui ont besoin d'équipement adapté (comme un fauteuil roulant ou des prothèses auditives) ou de fournitures spécialisées. L'équipement doit être nécessaire pendant six mois ou plus; le programme décide, y compris selon des critères propres à chaque appareil.",
   "Le PAAF paie 75 % du prix approuvé, sans tenir compte de votre revenu. Si vous recevez Ontario au travail, le Programme ontarien de soutien aux personnes handicapées (POSPH) ou l'Aide à l'égard d'enfants qui ont un handicap grave, il peut payer 100 %. Il ne couvre pas les réparations, les barres d'appui, les monte-escaliers, les aides pour le bain, les rampes ni les lits d'hôpital. Contact : adp@ontario.ca, 1 800 268-6021.",
-  "https://www.ontario.ca/fr/page/programme-dappareils-et-accessoires-fonctionnels","ontario.ca"),
+  "https://www.ontario.ca/fr/page/programme-dappareils-accessoires-fonctionnels","ontario.ca"),
  ("Programme d'adaptation des habitations et des véhicules","access","province","Toute la province",
   "Pour les résidents permanents de l'Ontario — enfants et adultes, y compris les aînés — dont le handicap nuit à la mobilité et limite considérablement la vie quotidienne, selon les règles de revenu du ménage du programme. Un coordonnateur de services décide de l'admissibilité. Financé par le ministère des Services aux aînés et de l'Accessibilité de l'Ontario; administré par Disability Can (anciennement la Marche des dix sous du Canada).",
   "Jusqu'à un maximum à vie de 15 000 $ pour les adaptations du domicile et jusqu'à 15 000 $ pour les adaptations d'un véhicule, tous les 10 ans. Vous devez d'abord utiliser les autres fonds auxquels vous avez droit, et les travaux commencés avant l'approbation ne sont pas remboursés — présentez votre demande avant le début des travaux.",
@@ -3484,15 +3738,15 @@ FR_NAV_PROGRAMS=[
  ("Programme de médicaments de l'Ontario (PMO) et Programme de participation aux coûts pour les personnes âgées","money","province","Toute la province",
   "Le PMO s'adresse aux résidents de l'Ontario assurés par le RASO qui ont 65 ans et plus — vous y êtes inscrit automatiquement le premier jour du mois suivant votre 65e anniversaire. Le Programme de participation aux coûts pour les personnes âgées est une réduction supplémentaire pour les aînés du PMO à revenu plus faible; cette partie-là se demande.",
   "Coût habituel pour un aîné : les premiers 100 $ de médicaments sur ordonnance chaque année du programme (du 1er août au 31 juillet), puis jusqu'à 6,11 $ par ordonnance, pour plus de 5 900 médicaments couverts remplis en Ontario. Les membres du Programme de participation aux coûts ne paient aucune franchise et paient jusqu'à 2 $ par ordonnance; ses seuils de revenu sont passés à 25 480 $ (personne seule) et 42 290 $ (couple) le 1er août 2026 et sont maintenant ajustés chaque année selon l'inflation.",
-  "https://www.ontario.ca/fr/page/obtenir-une-ordonnance-couverte","ontario.ca"),
+  "https://www.ontario.ca/fr/page/obtenez-une-prise-en-charge-pour-vos-medicaments-dordonnance","ontario.ca"),
  ("Programme de médicaments Trillium (PMT)","money","province","Toute la province",
   "Pour les résidents de l'Ontario qui ont une carte Santé valide, dont les coûts de médicaments sur ordonnance sont élevés par rapport au revenu du ménage, qui ne sont pas déjà admissibles au PMO et qui n'ont pas d'assurance payant 100 % des médicaments. Tout âge — il compte surtout avant 65 ans.",
   "La règle approximative officielle : présentez une demande si vous consacrez environ 4 % ou plus de votre revenu familial après impôt aux médicaments sur ordonnance. La franchise est habituellement d'environ 4 % du revenu familial après impôt, répartie par trimestre; après la franchise, jusqu'à 2 $ par médicament. Présentez votre demande avant le 30 septembre pour être remboursé pour l'année de programme précédente.",
-  "https://www.ontario.ca/fr/page/obtenir-une-aide-pour-payer-des-medicaments-dordonnance-couteux","ontario.ca"),
+  "https://www.ontario.ca/fr/page/obtenez-une-aide-pour-les-couts-eleves-des-medicaments-dordonnance","ontario.ca"),
  ("SRAG — Système de revenu annuel garanti","money","province","Ontario seulement",
   "Pour les aînés ontariens à faible revenu qui reçoivent déjà la pension de la Sécurité de la vieillesse fédérale et le Supplément de revenu garanti. L'Ontario décide à partir des renseignements fédéraux et fiscaux.",
   "Un complément mensuel non imposable — jusqu'à 92 $ par mois pour l'année de prestations de juillet 2026 à juin 2027. Aucune demande si vous recevez la SV et le SRG, mais vous devez produire votre déclaration de revenus chaque année avant le 30 avril. Versé vers le 25 de chaque mois.",
-  "https://www.ontario.ca/fr/page/paiements-aux-aines-du-systeme-de-revenu-annuel-garanti","ontario.ca"),
+  "https://www.ontario.ca/fr/page/paiements-du-regime-de-revenu-annuel-garanti-pour-les-personnes-agees","ontario.ca"),
  ("Prestation Trillium de l'Ontario — crédits pour l'énergie et l'impôt foncier","money","province","Ontario seulement",
   "Pour les résidents de l'Ontario qui paient des taxes foncières ou un loyer pour leur résidence principale, qui vivent dans une réserve et paient des coûts d'énergie à domicile, ou qui vivent dans un foyer de soins de longue durée public et paient leur hébergement. Le crédit ontarien pour les coûts d'énergie et les impôts fonciers est l'un des trois crédits que la Prestation Trillium verse ensemble. L'ARC décide à partir de votre déclaration de revenus.",
   "Pour l'année de prestations de juillet 2026 à juin 2027, le crédit pour les coûts d'énergie et les impôts fonciers paie jusqu'à 1 488 $ si vous avez 65 ans ou plus (1 307 $ de 18 à 64 ans). Vous en faites la demande en produisant votre déclaration de revenus et le formulaire ON-BEN chaque année — produisez-la même sans revenu.",
@@ -3536,7 +3790,7 @@ FR_NAV_PROGRAMS=[
  ("Programme ontarien d'aide relative aux frais d'électricité (POAFE)","money","province","Toute la province",
   "Un crédit mensuel sur la facture d'électricité pour les ménages dont la taille et le revenu après impôt se situent dans les niveaux du programme. Il n'est pas réservé aux aînés — les aînés y sont admissibles selon le même critère de revenu. Vous devez présenter une demande; le programme décide.",
   "Les crédits habituels vont de 35 $ à 75 $ par mois, avec des crédits plus élevés (de 52 $ à 113 $) pour les ménages autochtones, les utilisateurs de chauffage électrique et les personnes qui utilisent certains appareils médicaux à forte consommation d'électricité. Les crédits durent deux ans avant une nouvelle demande — ou cinq ans si vous avez 65 ans ou plus.",
-  "https://www.oeb.ca/fr/tarifs-et-votre-facture/aide-aux-consommateurs-faible-revenu/programme-ontarien-daide-relative-aux-frais-delectricite","oeb.ca"),
+  "https://www.oeb.ca/fr/consommateurs/programmes-daide-denergie/programme-ontarien-daide-relative-aux-frais-delectricite","oeb.ca"),
  ("Programme d'aide aux impayés d'énergie (AIE)","money","province","Ontario seulement",
   "Pour les personnes en retard sur leur facture d'électricité ou de gaz naturel qui risquent une interruption et qui respectent les niveaux de revenu du programme pour la taille de leur ménage. C'est une aide d'urgence pour une facture en souffrance, pas un soutien continu.",
   "Jusqu'à 650 $ pour une facture d'électricité ou de gaz naturel — 780 $ pour l'électricité si votre domicile est chauffé à l'électricité — et jamais plus que ce que vous devez. La subvention est versée directement à votre service public, pas à vous. Vous présentez votre demande par l'entremise d'un organisme d'accueil figurant sur la liste; dès qu'il avise votre service public, l'interruption est suspendue pendant l'étude de la demande.",
@@ -3614,7 +3868,7 @@ def _fr_nav_rows():
     out=[]
     for i,(name,cat,scope,region,who,fact,url,src) in enumerate(FR_NAV_PROGRAMS):
         out.append(f'''<div class="nrow" data-ncat="{cat}" data-nreg="{scope}"><span class="idxn sm">{i+1:02d}</span><span class="grow"><b class="t"><a href="{url}" style="color:var(--ink)">{name}</a></b><p><b>Qui :</b> {who}</p><p><b>Les faits :</b> {fact}</p><p class="nsrc">Région : {region} · Source : <a href="{url}">{src}</a> · vérifié le {FR_NAV_CHECKED}</p></span></div>''')
-    out.append('''<div class="nrow" data-ncat="housing" data-nreg="province"><span class="idxn sm">44</span><span class="grow"><b class="t">Crédit d'impôt aux aînés pour la sécurité à domicile — terminé</b><p><b>Qui :</b> pour les dépenses admissibles de 2021 et 2022 seulement.</p><p><b>Les faits :</b> ce crédit est terminé — il figure ici pour que personne ne perde son temps à le chercher. Les programmes terminés restent sur cette page, étiquetés comme tels.</p><p class="nsrc">Région : Ontario seulement · Source : <a href="https://www.ontario.ca/page/ontario-seniors-home-safety-tax-credit">ontario.ca (page en anglais)</a> · vérifié le 2026-12-22</p></span></div>''')
+    out.append('''<div class="nrow" data-ncat="housing" data-nreg="province"><span class="idxn sm">44</span><span class="grow"><b class="t">Crédit d'impôt aux aînés pour la sécurité à domicile — terminé</b><p><b>Qui :</b> pour les dépenses admissibles de 2021 et 2022 seulement.</p><p><b>Les faits :</b> ce crédit est terminé — il figure ici pour que personne ne perde son temps à le chercher. Les programmes terminés restent sur cette page, étiquetés comme tels.</p><p class="nsrc">Région : Ontario seulement · Source : <a href="https://www.ontario.ca/page/seniors-finances">ontario.ca (page en anglais)</a> · vérifié le 2026-12-22</p></span></div>''')
     out.append('''<div class="nrow" data-ncat="housing" data-nreg="province"><span class="idxn sm">45</span><span class="grow"><b class="t">Prêt canadien pour des maisons plus vertes — fermé</b><p><b>Qui :</b> fermé aux nouvelles demandes le 1er octobre 2025.</p><p><b>Les faits :</b> les participants existants continuent selon leurs ententes signées. Un deuxième programme terminé, gardé visible pour la même raison.</p><p class="nsrc">Région : Fédéral · partout au Canada · Source : <a href="https://natural-resources.canada.ca/energy-efficiency/homes/canada-greener-homes-initiative/canada-greener-homes-loan">canada.ca (page en anglais)</a> · vérifié le 2026-12-22</p></span></div>''')
     return "\n".join(out)
 FR_NAV_CATBAR="".join(f'<button type="button" data-nv="{v}" aria-pressed="{"true" if v=="all" else "false"}" class="{"on" if v=="all" else ""}">{l}</button>' for v,l in FR_NAV_CATS)
@@ -3661,7 +3915,30 @@ write("fr-navigator.html", page("Navigateur des programmes et du financement","n
 </script>''', door="public", lang="fr", twin="navigator.html",
  desc="Quarante-trois programmes ontariens, fédéraux et municipaux pour les aînés, les personnes handicapées et les aidants naturels — admissibilité en langage simple, montants vérifiés, liens officiels. Version française en attente d'une révision bilingue avant le lancement."))
 
-def fr_region_page(fname, rname, intro, groups, checked="2026-12-22"):
+
+# ================= V17: French phase 3 — guide 16 (leaving hospital) in French =================
+_fr_mtitle, _fr_body = md_to_html((CONTENT/"16-leaving-hospital-fr.md").read_text())
+assert _fr_mtitle
+_fr_others = (f'<a class="row" href="guide-retirement-vs-ltc.html">{fthumb("Choosing care","door")}<span class="grow"><b class="t">Prochain guide : Retirement home or long-term care</b><p>Maisons de retraite ou soins de longue durée : comment ils diffèrent vraiment. (Guide en anglais.)</p></span><span class="chev">{ic("chev")}</span></a>'
+ f'<a class="row" href="fr-navigator.html">{fthumb("Navigator","door")}<span class="grow"><b class="t">Navigateur des programmes et du financement</b><p>Chaque programme nommé dans ces guides, dans une seule liste — liens officiels, admissibilité en langage simple, dates de vérification.</p></span><span class="chev">{ic("chev")}</span></a>'
+ f'<a class="row" href="fr-aging.html">{fthumb("Seniors","home")}<span class="grow"><b class="t">Vieillir chez soi, aînés et aidants naturels</b><p>La porte d\'entrée : les routes pour les aînés, les familles et les aidants naturels.</p></span><span class="chev">{ic("chev")}</span></a>')
+write("fr-guide-hopital.html", page("Quitter l'hôpital en Ontario","aging", f'''
+<article class="surface sheet">
+  <div class="media" style="margin:0">{guide_cover("guide-leaving-hospital.html","Quitter l'hôpital","phone",steps=("Plan par écrit","Chez soi avant tout","Les courts séjours existent","Connaissez les frais"))}<span class="covtag" style="position:absolute;right:12px;bottom:12px;background:rgba(10,8,18,.72);color:#fff;font-size:11px;font-weight:700;padding:5px 10px;border-radius:7px">Couverture illustrative · aucune personne, maison ou dossier réels</span></div>
+ <div class="shead"><p class="crumb"><a href="fr-aging.html">Vieillir chez soi</a> › Hôpital et congé · Guide 5 de 10 · version française du guide anglais</p>
+ <h1>{_fr_mtitle}</h1><p class="desc">La planification du congé, le coordonnateur de soins de Santé à domicile Ontario à l'hôpital, ce que veut dire un autre niveau de soins (ANS), les options de soins de convalescence et de séjour de courte durée, et ce que les sources officielles disent des frais et du refus d'une offre de lit.</p>
+ <div class="phead" style="margin-top:16px"><span class="av dark">H</span>
+ <span><span class="who">Hôte <span class="tag teal">Vérifié le 2026-12-22</span></span>
+ <span class="meta">Ontario · Vieillir chez soi et aidants naturels · Renseignements généraux · Sources officielles revérifiées le 2026-12-22, imprimées dans le guide</span></span></div></div>
+ <div class="pad" style="padding:0 22px"><p class="note"><b>Version française en attente de révision :</b> les noms des programmes et les liens suivent le libellé français officiel de chaque programme, là où il est publié; le reste du texte a été traduit par Muse et <b>attend une révision par une personne bilingue avant le lancement</b> — cette révision est une condition du lancement (condition 8 du plan de lancement), pas une formalité. Là où aucune page officielle française n'a été vérifiée, l'entrée mène à la page anglaise et le dit dans sa ligne de source.</p></div>
+ <div class="prose">{_fr_body}</div>
+ <div class="pad" style="padding:0 22px 18px">{crisis_block_fr(compact=True)}</div>
+</article>
+<section class="surface sheet" style="margin-top:14px"><p class="sectlabel">Continuer</p>{_fr_others}</section>''', door="public", lang="fr", twin="guide-leaving-hospital.html",
+ desc="Quitter l'hôpital en Ontario : la planification du congé, le coordonnateur de Santé à domicile Ontario, ce que veut dire un autre niveau de soins (ANS), les séjours de courte durée, les frais et le refus d'une offre de lit. Version française en attente d'une révision bilingue avant le lancement."))
+print("V17 French phase 3: hospital guide added")
+
+def fr_region_page(fname, rname, intro, groups, checked="2026-12-22", twin_en="region-ottawa.html", en_label="Ottawa — local resources", desc="Les portes officielles d'Ottawa pour les aînés et les aidants naturels, en français : Santé à domicile Ontario — Champlain, le carrefour Personnes âgées de la Ville et ses programmes de report des taxes foncières, Para Transpo, 211 et Lignesanté Champlain. Version française en attente d'une révision bilingue avant le lancement."):
     gs=""
     for gname, rows in groups:
         gs += f'<div class="secthead"><h2>{gname}</h2></div>'
@@ -3678,10 +3955,10 @@ def fr_region_page(fname, rname, intro, groups, checked="2026-12-22"):
 </section>
 <section class="surface sheet" style="margin-top:14px">
 {gs}
- <div class="pad" style="padding:2px 22px 18px"><p style="font-size:14.5px;color:#2a2a27">Chaque lien sur cette page mène à une page officielle d'un gouvernement, du système de santé ou d'une municipalité — ou à 211 et à la ligne santé régionale, les répertoires désignés des services communautaires — chacun vérifié le {checked}. Cette page ne publie aucun fournisseur privé et ne prend aucune orientation. Pour une aide personnalisée afin de trouver des services locaux, composez le <b>211</b> — gratuit, confidentiel, 24 heures sur 24. L'argent et les prestations se trouvent dans le <a href="fr-navigator.html" style="color:var(--vio-d);font-weight:750">navigateur des programmes et du financement</a>; les inscriptions locales vérifiées, quand il y en aura, se trouveront dans le répertoire. Version anglaise : <a href="region-ottawa.html">Ottawa — local resources</a>.</p></div>
+ <div class="pad" style="padding:2px 22px 18px"><p style="font-size:14.5px;color:#2a2a27">Chaque lien sur cette page mène à une page officielle d'un gouvernement, du système de santé ou d'une municipalité — ou à 211 et à la ligne santé régionale, les répertoires désignés des services communautaires — chacun vérifié le {checked}. Cette page ne publie aucun fournisseur privé et ne prend aucune orientation. Pour une aide personnalisée afin de trouver des services locaux, composez le <b>211</b> — gratuit, confidentiel, 24 heures sur 24. L'argent et les prestations se trouvent dans le <a href="fr-navigator.html" style="color:var(--vio-d);font-weight:750">navigateur des programmes et du financement</a>; les inscriptions locales vérifiées, quand il y en aura, se trouveront dans le répertoire. Version anglaise : <a href="{twin_en}">{en_label}</a>.</p></div>
 </section>'''
-    write(fname, page(rname, "aging", body, door="public", lang="fr", twin="region-ottawa.html",
-     desc="Les portes officielles d'Ottawa pour les aînés et les aidants naturels, en français : Santé à domicile Ontario — Champlain, le carrefour Personnes âgées de la Ville et ses programmes de report des taxes foncières, Para Transpo, 211 et Lignesanté Champlain. Version française en attente d'une révision bilingue avant le lancement."))
+    write(fname, page(rname, "aging", body, door="public", lang="fr", twin=twin_en,
+     desc=desc))
 
 SALC_ROW_FR=("Programme des centres de vie active pour personnes âgées — trouvez le vôtre",
  "Plus de 300 centres offrent plus de 400 programmes partout en Ontario — activités sociales, apprentissage, loisirs et mieux-être pour les personnes âgées, en personne et en ligne. Le localisateur officiel les cherche par code postal ou par ville.",
@@ -3710,6 +3987,31 @@ fr_region_page("fr-region-ottawa.html","Ottawa",
    ("Reports de taxes foncières d'Ottawa — dans le navigateur",
     "Les programmes de report total et partiel des taxes foncières d'Ottawa pour les aînés et les personnes handicapées à faible revenu figurent, avec les autres programmes municipaux d'allègement, dans le navigateur.",
     "fr-navigator.html","Ce site · navigateur des programmes et du financement")])])
+fr_region_page("fr-region-toronto.html","Toronto",
+ "Les aînés et les aidants naturels de Toronto utilisent les mêmes portes provinciales que tout le monde en Ontario — mais les directions locales, la ligne d'aide et le transport ont des noms et des numéros de Toronto. Les voici, chacune sur sa page officielle. Toronto offre des services en français plus limités qu'Ottawa : là où une source ne publie pas de page en français, la ligne le dit et mène à la page anglaise.",
+ [("Soins et aide à domicile",[
+   ("Santé à domicile Ontario — Centre-Toronto",
+    "La porte unique pour l'évaluation des soins à domicile et en milieu communautaire à Toronto : soins infirmiers et soutien personnel à domicile, répit et coordination des placements. La direction locale de Toronto est Centre-Toronto; son bureau est au 250, rue Dundas Ouest, bureau 305. Pour demander des soins ou une évaluation : 310-2222 (sans indicatif régional) ou 1 833 515-1234.",
+    "https://ontariosanteadomicile.ca/centre-toronto/","Santé à domicile Ontario"),
+   ("Toronto Seniors Helpline — 416-217-2077",
+    "La ligne téléphonique propre à Toronto pour les aînés : information et orientation, services de soutien communautaire, et aide en cas de crise pour les aînés isolés ou à risque. Exploitée par WoodGreen Community Services et financée par la Ville de Toronto. Le carrefour Services aux aînés de la Ville — santé et soins à domicile, logement, loisirs, soutien aux aidants, mauvais traitements envers les aînés — est la page de départ. La Ville ne publie pas ce carrefour en français : son propre répertoire des services aux aînés dirige les lecteurs francophones vers le 211 ou le 311, et la ligne d'aide offre un service d'interprétation dans plus de 100 langues.",
+    "https://www.toronto.ca/community-people/children-parenting/seniors-services/","Ville de Toronto (page en anglais)"),
+   ("211 Central — le 211 régional de Toronto",
+    "Cherchez ou composez le 2-1-1 pour les services communautaires, sociaux, de santé et gouvernementaux partout à Toronto — gratuit, confidentiel, 24 heures sur 24, dans plus de 150 langues. Le 211 régional de Toronto est 211 Central, exploité par Findhelp Information Services; il sert aussi Peel, York et Durham. Son service téléphonique répond en français 24 heures sur 24; son site Web est en anglais.",
+    "https://211central.ca/","211 Central (page en anglais)"),
+   ("Lignesanté Centre-Toronto",
+    "Lignesanté Centre-Toronto : la version en français de TorontoCentralhealthline.ca — un répertoire consultable des services de santé et des services communautaires pour Toronto : cliniques, groupes de soutien, soins à domicile, santé mentale et plus encore, tenu pour cette région.",
+    "https://www.lignesantecentre-toronto.ca/","Lignesanté Centre-Toronto"),
+   SALC_ROW_FR]),
+  ("Se déplacer",[
+   ("TTC Wheel-Trans",
+    "Le service de transport accessible porte à porte de Toronto pour les personnes dont le handicap les empêche d'utiliser le transport en commun ordinaire pour tout ou partie d'un trajet. Faites votre demande sur les pages Wheel-Trans de la TTC; ligne de réservation : 416-393-4222. La TTC ne publie pas ces pages en français — son site est en anglais seulement.",
+    "https://www.ttc.ca/wheel-trans","Toronto Transit Commission (page en anglais)")]),
+  ("Argent, localement",[
+   ("Allègements de taxes foncières, d'eau et de déchets solides de Toronto — dans le navigateur",
+    "Les programmes d'allègement de la Ville de Toronto pour les aînés à faible revenu et les personnes handicapées — annulation ou report de l'augmentation des taxes foncières, et remboursements pour l'eau et les déchets solides — figurent, avec les autres programmes municipaux, dans le navigateur.",
+    "fr-navigator.html","Ce site · navigateur des programmes et du financement")])], twin_en="region-toronto.html", en_label="Toronto — local resources", desc="Les portes officielles de Toronto pour les aînés et les aidants naturels, en français là où les sources le publient : Santé à domicile Ontario — Centre-Toronto, Lignesanté Centre-Toronto, 211, et — en anglais, faute de page française — la Toronto Seniors Helpline et Wheel-Trans. Version française en attente d'une révision bilingue avant le lancement.")
+print("V17 French phase 3: Toronto region page added")
 print("V16 French phase 2 added")
 
 # ================= V14: 404 — in-system error page (both builds) =================
@@ -3724,6 +4026,8 @@ write("404.html", page("Page not found","", f'''
  <a class="row" href="guidance.html"><span class="grow"><b class="t">Family guidance</b><p>Seven plain-language guides for Ontario families, with official sources.</p></span><span class="chev">{ic("chev")}</span></a>
  <a class="row" href="aging.html"><span class="grow"><b class="t">Aging in place &amp; seniors</b><p>The seniors &amp; caregivers entry point, and the funding &amp; service navigator.</p></span><span class="chev">{ic("chev")}</span></a>
  <a class="row" href="join.html"><span class="grow"><b class="t">Join — choose a door</b><p>Families, or operators. One private door per person.</p></span><span class="chev">{ic("chev")}</span></a>
+ <a class="row" href="navigator.html"><span class="grow"><b class="t">Funding &amp; service navigator</b><p>Ontario and federal programs for seniors, people with disabilities and caregivers — official links, checked dates.</p></span><span class="chev">{ic("chev")}</span></a>
+ <a class="row" href="directory.html"><span class="grow"><b class="t">Local resources</b><p>The official doors that exist today: DSO, 211, Ontario Health atHome, the Caregiver Helpline, the Ombudsman.</p></span><span class="chev">{ic("chev")}</span></a>
  <a class="row" href="help.html"><span class="grow"><b class="t">Help &amp; crisis routes</b><p>If you came here looking for help: 9-1-1 for danger, 9-8-8 for suicide crisis, and every real door in one place.</p></span><span class="chev">{ic("chev")}</span></a>
 </section>''', door="public"))
 
