@@ -3,7 +3,7 @@
 <title>Quitter l'hôpital en Ontario — Ontario Supported Living (aperçu)</title><meta name="description" content="Quitter l'hôpital en Ontario : la planification du congé, le coordonnateur de Santé à domicile Ontario, ce que veut dire un autre niveau de soins (ANS), les séjours de courte durée, les frais et le refus d'une offre de lit. Version française en attente d'une révision bilingue avant le lancement.">
 <meta name="robots" content="noindex"><meta name="theme-color" content="#1b1b19"><link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="style.css"></head><body>
 <a class="skip" href="#main">Aller au contenu principal</a>
-<div class="pstrip"><b>Aperçu · V17</b> &nbsp;Pas encore lancé · nom non approuvé · rien n'a été publié ni acheté<span class="psx"> · les exemples sont identifiés</span><br><span class="pswitch">Aperçu — changer de porte : <a class="on" href="index.html">Public</a> · <a class="" href="families.html">Families</a> · <a class="" href="operators.html">Operators</a></span><br><span class="plang">Langue : <a href="guide-leaving-hospital.html">English</a> · <b>Français</b></span></div>
+<div class="pstrip"><b>Aperçu · V18</b> &nbsp;Pas encore lancé · nom non approuvé · rien n'a été publié ni acheté<span class="psx"> · les exemples sont identifiés</span><br><span class="pswitch">Aperçu — changer de porte : <a class="on" href="index.html">Public</a> · <a class="" href="families.html">Families</a> · <a class="" href="operators.html">Operators</a></span><br><span class="plang">Langue : <a href="guide-leaving-hospital.html">English</a> · <b>Français</b></span></div>
 <header class="top"><div class="topin">
  <a class="logo" href="index.html"><span class="mark"><i><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg></i></span>
  <span><span class="nm">Ontario Supported Living</span><br><span class="sb">Ontario · Vieillir chez soi, aînés et aidants naturels</span></span></a>
@@ -16,7 +16,7 @@
 <div class="pubwrap"><main class="pmain" id="main">
 <article class="surface sheet">
   <div class="media" style="margin:0"><img class="ph" src="img/hamilton-street.jpg" alt="A residential street in Hamilton, Ontario" width="1200" height="560" style="aspect-ratio:1200/560" loading="lazy"><span class="covtag" style="position:absolute;right:12px;bottom:12px;background:rgba(10,8,18,.72);color:#fff;font-size:11px;font-weight:700;padding:5px 10px;border-radius:7px">Couverture illustrative · aucune personne, maison ou dossier réels</span></div>
- <div class="shead"><p class="crumb"><a href="fr-aging.html">Vieillir chez soi</a> › Hôpital et congé · Guide 5 de 10 · version française du guide anglais</p>
+ <div class="shead"><p class="crumb"><a href="fr-aging.html">Vieillir chez soi</a> › Hôpital et congé · Guide 5 de 12 · version française du guide anglais</p>
  <h1>Quitter l'hôpital en Ontario : le congé, les soins à domicile et la suite</h1><p class="desc">La planification du congé, le coordonnateur de soins de Santé à domicile Ontario à l'hôpital, ce que veut dire un autre niveau de soins (ANS), les options de soins de convalescence et de séjour de courte durée, et ce que les sources officielles disent des frais et du refus d'une offre de lit.</p>
  <div class="phead" style="margin-top:16px"><span class="av dark">H</span>
  <span><span class="who">Hôte <span class="tag teal">Vérifié le 2026-12-22</span></span>
@@ -110,4 +110,16 @@ document.querySelectorAll('[data-rsvp]').forEach(group=>{
  let saved=null;try{saved=localStorage.getItem(key);}catch(_){}
  apply(saved||'');
  btns.forEach(b=>b.addEventListener('click',()=>{const v=b.dataset.choice;try{localStorage.setItem(key,v);}catch(_){}apply(v);}));});
+document.querySelectorAll('[data-share]').forEach(b=>{const orig=b.innerHTML;
+ b.addEventListener('click',async()=>{const url=location.href,title=document.title;
+  if(navigator.share){try{await navigator.share({title:title,url:url});}catch(_){}return;}
+  let ok=false;
+  try{await navigator.clipboard.writeText(url);ok=true;}catch(_){try{const ta=document.createElement('textarea');ta.value=url;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();ok=document.execCommand('copy');ta.remove();}catch(__){}}
+  b.innerHTML=ok?'✓ Link copied':'Copy the address from your address bar to share this page';
+  setTimeout(()=>{b.innerHTML=orig;},2600);});});
+document.querySelectorAll('[data-composer]').forEach(b=>{const sec=b.closest('.composer');const note=sec?sec.querySelector('[data-composer-note]'):null;
+ const tog=()=>{if(!note)return;const open=note.hidden;note.hidden=!open;b.setAttribute('aria-expanded',String(open));
+  if(open)note.scrollIntoView({behavior:'smooth',block:'nearest'});};
+ b.addEventListener('click',tog);
+ b.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();}});});
 </script><script>if("serviceWorker" in navigator&&location.protocol.indexOf("http")==0){navigator.serviceWorker.register("sw.js").catch(function(){})}</script><script>window.OSL_FORM_ENDPOINT="/api/apply";</script></body></html>

@@ -31,8 +31,10 @@ Disallow: /family-watch
 Disallow: /family-welcome
 Disallow: /fr-aging
 Disallow: /fr-guide-hopital
+Disallow: /fr-guide-procuration
 Disallow: /fr-help
 Disallow: /fr-navigator
+Disallow: /fr-region-nord
 Disallow: /fr-region-ottawa
 Disallow: /fr-region-toronto
 Disallow: /housing-detail

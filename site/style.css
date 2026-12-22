@@ -641,3 +641,10 @@ button.fchip:hover{background:#f1f1ee}button.fchip.on:hover{background:#3a3633}
  .helpstrip{padding:7px 14px;font-size:12.5px}
  .specbar{padding:11px 17px}
 }
+
+/* V18: composer pre-launch panel + live composer cursor + stronger reel affordance */
+.composer .box{cursor:pointer}
+.composer-note{margin:10px 2px 6px;padding:12px 14px;background:var(--well);border:1px solid var(--line);border-radius:var(--r-row);font-size:14px;line-height:1.55;color:var(--ink2)}
+.composer-note b{color:var(--ink)}
+.reels{scroll-snap-type:x mandatory;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}
+.reels>*{scroll-snap-align:start}

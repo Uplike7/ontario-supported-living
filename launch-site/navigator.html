@@ -28,7 +28,6 @@
  </div>
  <div style="padding:10px 4px 2px"><div class="crisis"><p class="ct"><svg class="ic sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 5.5v6c0 4.5 3 7.8 7 9.5 4-1.7 7-5 7-9.5v-6z"/><path d="m9 11.5 2.2 2.2L15.5 9.5"/></svg> Need help right now?</p><p><b>Immediate danger:</b> Call 9-1-1.</p><p><b>Thinking about suicide, or worried about someone:</b> Call or text 9-8-8 — Canada's Suicide Crisis Helpline, 24/7, bilingual.</p><p><b>Health advice, not an emergency:</b> Health811 — dial 8-1-1, 24/7.</p>
     <p class="cf">This community is not monitored around the clock and cannot send help. <a href="help.html"><b>All help &amp; crisis routes</b></a></p></div></div>
- <div class="jumpnav" aria-label="Jump to a kind of help"><span style="font-size:13px;font-weight:700;color:var(--mut);align-self:center">Jump to:</span><button type="button" data-jumpcat="homecare">Home &amp; community care</button><button type="button" data-jumpcat="respite">Respite &amp; caregiver support</button><button type="button" data-jumpcat="access">Accessibility &amp; mobility</button><button type="button" data-jumpcat="money">Money &amp; benefits</button><button type="button" data-jumpcat="housing">Housing &amp; home</button></div>
  <div class="row" data-ncat="homecare" data-nreg="varies" data-find="Ontario Health atHome — home and community care For people of all ages in Ontario who need care at home, at school or in the community — seniors, people with chronic conditions or disabilities, and people recovering after hospital. Care coordinators assess needs, decide eligibility, and build the care plan. Call 1-833-515-1234. If you qualify, the Ontario government pays for home care; community support services can carry a client co-payment. No doctor&#x27;s referral is needed to ask for an assessment.">
  <span class="idxn sm">01</span><span class="grow"><b class="t">Ontario Health atHome — home and community care</b><p>For people of all ages in Ontario who need care at home, at school or in the community — seniors, people with chronic conditions or disabilities, and people recovering after hospital. Care coordinators assess needs, decide eligibility, and build the care plan.</p>
  <p style="margin-top:6px">Call 1-833-515-1234. If you qualify, the Ontario government pays for home care; community support services can carry a client co-payment. No doctor's referral is needed to ask for an assessment.</p>
@@ -225,7 +224,6 @@
   bar.querySelectorAll('button').forEach(function(b){ b.addEventListener('click',function(){ bar.querySelectorAll('button').forEach(function(x){x.classList.remove('on');x.setAttribute('aria-pressed','false');}); b.classList.add('on'); b.setAttribute('aria-pressed','true'); set(b.dataset.nv); apply(); }); }); }
  wire('ncatbar',function(v){cat=v;}); wire('nregbar',function(v){reg=v;});
  var inp=document.getElementById('nq'); if(inp)inp.addEventListener('input',function(){ q=inp.value.toLowerCase().trim(); apply(); });
- document.querySelectorAll('[data-jumpcat]').forEach(function(b){ b.addEventListener('click',function(){ var chip=document.querySelector('#ncatbar [data-nv="'+b.dataset.jumpcat+'"]'); if(chip)chip.click(); var list=document.querySelector('.navlist'); if(list)list.scrollIntoView(); }); });
  apply();
 })();
 </script></main></div><footer class="sitefoot"><nav aria-label="Site"><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms &amp; Community Rules</a><a href="help.html">Help &amp; crisis routes</a><a href="referrals.html">Referrals policy</a><a href="join.html">Join</a></nav><p>Ontario Supported Living — a free Ontario community for families and screened operators. Applications are reviewed by a human, in batches.</p></footer>
@@ -280,4 +278,16 @@ document.querySelectorAll('[data-rsvp]').forEach(group=>{
  let saved=null;try{saved=localStorage.getItem(key);}catch(_){}
  apply(saved||'');
  btns.forEach(b=>b.addEventListener('click',()=>{const v=b.dataset.choice;try{localStorage.setItem(key,v);}catch(_){}apply(v);}));});
+document.querySelectorAll('[data-share]').forEach(b=>{const orig=b.innerHTML;
+ b.addEventListener('click',async()=>{const url=location.href,title=document.title;
+  if(navigator.share){try{await navigator.share({title:title,url:url});}catch(_){}return;}
+  let ok=false;
+  try{await navigator.clipboard.writeText(url);ok=true;}catch(_){try{const ta=document.createElement('textarea');ta.value=url;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();ok=document.execCommand('copy');ta.remove();}catch(__){}}
+  b.innerHTML=ok?'✓ Link copied':'Copy the address from your address bar to share this page';
+  setTimeout(()=>{b.innerHTML=orig;},2600);});});
+document.querySelectorAll('[data-composer]').forEach(b=>{const sec=b.closest('.composer');const note=sec?sec.querySelector('[data-composer-note]'):null;
+ const tog=()=>{if(!note)return;const open=note.hidden;note.hidden=!open;b.setAttribute('aria-expanded',String(open));
+  if(open)note.scrollIntoView({behavior:'smooth',block:'nearest'});};
+ b.addEventListener('click',tog);
+ b.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();}});});
 </script><script>if("serviceWorker" in navigator&&location.protocol.indexOf("http")==0){navigator.serviceWorker.register("sw.js").catch(function(){})}</script><script>window.OSL_FORM_ENDPOINT="/api/apply";</script></body></html>

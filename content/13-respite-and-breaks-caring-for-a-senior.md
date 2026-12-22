@@ -22,6 +22,10 @@ Canadian health data treats caregiver distress as something worth measuring: the
 
 **Seniors Active Living Centres** are for the person you care for, which also makes them respite for you: social and wellness programs in more than 400 Ontario communities. Find one at ontario.ca/SeniorsCentre or through 2-1-1.
 
+## Longer breaks: short stays and convalescent care
+
+Sometimes the break a caregiver needs is longer than a day program — a week to recover from your own surgery, or a fortnight that is simply a rest. That is what short-stay and convalescent beds are for: a planned, temporary stay in a long-term care home, arranged through Ontario Health atHome. The detail — how long a short stay can run, the convalescent route, and the daily rate — lives in our leaving-hospital guide, which covers those beds in full, because hospitals and caregivers reach them through the same door. Read it there rather than in two places, and ask the care coordinator about a short stay by name: it is a standard part of the system, not a special favour.
+
 ## Money that recognises the caring
 
 **Canada Caregiver Credit (federal).** A non-refundable tax credit if you support a spouse, partner or dependant who has a mental or physical infirmity and relies on you regularly for food, shelter and clothing. The CRA page lists $2,687 on the main dependant lines and up to $8,601 for a spouse or eligible dependant (figures as the CRA page showed when checked 2026-12-21; amounts are indexed and the CRA may ask for a medical practitioner's statement). It is claimed on the tax return — file one, every year, even with no income to report.

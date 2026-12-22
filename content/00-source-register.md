@@ -182,3 +182,43 @@ Two pages: fr-region-toronto.html (mirror of region-toronto.html, row for row) a
 - **Terminology (verified on official French pages):** ALC is rendered « autre niveau de soins (ANS) » — the term Ontario's French pages use. The French text of Bill 7 uses « niveau de soins différent (NSD) » in the statute itself; the guide follows ANS (the public-facing term) and this note records the split. Home First = approche « Chez soi avant tout ». atHome's Toronto French branch name is **Centre-Toronto** (250, rue Dundas Ouest, bureau 305; 1 833 515-1234). The French healthline is **Lignesanté Centre-Toronto** (lignesantecentre-toronto.ca).
 - **NOT available in French (rows link the English page, marked "(page en anglais)"):** City of Toronto Seniors Services hub; Toronto Seniors Helpline (no French name or page exists); 211 Central's website (its phone service is French 24/7 per its 211 record); TTC Wheel-Trans.
 - **Builder corrections made during the build:** fr_region_page() was parameterized (twin_en / en_label / desc) so Toronto does not inherit Ottawa's twin link or meta description; the Ottawa call's output is unchanged. The French guide's crumb reads "Guide 5 de 10", matching its English twin's "Guide 5 of 10" (an early staging draft said 6; the English numbering governs).
+
+## V18 — Guides 22–23 + region deepening + French phase 4 — sources checked 2026-12-22
+
+### Guide 22 (paying for home care) — sources checked 2026-12-22
+
+- Written from RESEARCH.md §1.2 outline, sources S1–S4 only: ontario.ca/page/home-and-community-care-services; ontario.ca/page/health-care-ontario; ontario.ca/page/assistive-devices-program; canada.ca attendant-care / medical-expense pages. Complaint routes: HSARB 416-327-8512 / 1-866-282-2179 (hsarb.on.ca); LTC ACTION Line 1-866-434-0144; Patient Ombudsman 1-888-321-0339; OHIP billing questions 1-888-662-6613; ADP 75% / 100% (OW, ODSP, ACSD), adp@ontario.ca, 416-327-8804 / 1-800-268-6021 / TTY 1-800-387-5559.
+- **E2 honoured:** no official source publishes private-pay home-care rates; the guide states that plainly and prints no rate, range or "typical" figure anywhere.
+
+### Guide 23 (legal help and tenant rights) — sources checked 2026-12-22
+
+- Written from RESEARCH.md §1.3 outline, sources S6–S9 only: Landlord and Tenant Board care-homes brochure (tribunalsontario.ca); RHRA (rhra.on.ca) 1-855-275-7472, info@rhra.ca, fax 1-855-631-0170, 55 York Street Suite 700, Toronto M5J 1R7; Legal Aid Ontario 1-800-668-8258 / 416-979-1446; ACE 416-598-2656 / 1-855-598-2656, 55 University Ave Suite 1500, Toronto M5J 2H7; ACTO 416-597-5855 / 1-866-245-4182 (its no-individual-case-service limit printed); ARCH 416-482-8255 / 1-866-482-2724 / TTY 416-482-1254 / 1-866-482-2728; CLEO 416-408-4420; LTB 1-888-332-3234 / 416-645-8080 / TTY Bell Relay 1-800-855-0511. The guide carries an explicit "not legal advice" framing throughout.
+
+### Region deepening — sources checked 2026-12-22 (per-row checked date printed on each row)
+
+- **Waterloo–Wellington:** Sunnyside Home (regionofwaterloo.ca/sunnysidehome — 263 residents, 247 Franklin St North, Kitchener; tours 519-893-8494 ext. 6360; admission via Ontario Health atHome 1-833-515-1234; provincial rates). **Community Alzheimer Program — E7 CONFIRMED publishable on re-open 2026-12-22:** Region of Waterloo dementia programs page (regionofwaterloo.ca) opened directly in the V18 pass: day programs $21.00/day at Kitchener (247 Franklin St. N.), Cambridge (150 Main St.) and Waterloo (420 Kingscourt Dr.); Overnight Stay Program $46.60/night (Kitchener); apply via Ontario Health atHome 519-748-2222; subsidies available for those who qualify. The RESEARCH-flagged partial figures are published exactly as the live page states them.
+- **Windsor–Essex:** Huron Lodge (citywindsor.ca long-term care page — 1881 Cabana Road West, est. 1961, 224 beds; 311 / (519) 253-6060; admission via Ontario Health atHome).
+- **Thunder Bay–Northwest:** Pioneer Ridge (thunderbay.ca — 150 beds, Monarch Manor dementia area; tours (807) 684-3085; business office (807) 684-3910; LTC Action Line 1-866-434-0144).
+- **Ottawa:** the City's four long-term care homes (ottawa.ca care-and-services page, re-opened 2026-12-22; the fetcher copy on that page is dated 2026-01-01 and its content matches RESEARCH §2.4 exactly): Carleton Lodge 161 beds, Centre d'accueil Champlain 160, Garry J. Armstrong 180, Peter D. Clark 216; Accreditation Canada; 24-hour RN/RPN/PSW staffing; adult day programs at Carleton Lodge and Centre d'accueil Champlain.
+- **Toronto:** Toronto Seniors Housing Corporation (toronto.ca — ~14,000 households, 83 buildings, City sole shareholder, funded as a Service Manager under the Housing Services Act; labelled a City-owned landlord, not a care service).
+- **London–Middlesex:** deliberately left honest-short per RESEARCH §2.6 — no new row added.
+
+### French phase 4 — sources checked 2026-12-22
+
+Two pages: fr-guide-procuration.html (French version of guide 18, content/18-power-of-attorney-fr.md) and fr-region-nord.html (mirror of region-northern-ontario.html). Same method as phases 1–3: official French wording wherever published; site copy translated by Muse 2026-12-22; both pages carry the pending-bilingual-review disclosure, are NOT in the SEO table (out of the launch sitemap), and are gated by LAUNCH-FLIP gate 8, which now lists eight French pages.
+
+- **POA guide French sources (opened 2026-12-22):** ontario.ca/fr/page/donner-une-procuration (« procuration relative aux biens », « procuration relative au soin de la personne », trousse gratuite via Publications Ontario); ontario.ca/fr/page/bureau-du-tuteur-et-curateur-public (« Bureau du tuteur et curateur public », sans frais 1 800 891-0504, ATS 1 833 813-5696). The French OPGT page publishes the toll-free number as its contact; the English guide's investigations numbers (416-327-6348 / 1-844-640-3615) do NOT appear on the French page, so the French guide prints only 1 800 891-0504 for investigations. Statute section detail (SDA ss. 6, 7, 10, 45, 46, 48, 49; HCCA ss. 2, 20, 21, 40–41) links the English e-Laws pages, marked "(page en anglais)". Capacity-assessor detail links the English mental-capacity page, marked. ACE is noted « en anglais seulement » per the official French seniors guide.
+- **Northern region French sources:** ontariosanteadomicile.ca/nord-est/ (offices published in French: North Bay 1164, avenue Devonshire; Parry Sound 6, rue Albert « Sur rendez-vous seulement »; Sault Ste. Marie 390, rue Bay, 2e étage; Sudbury 40, rue Elm, bureau 41-C; Timmins 330, avenue Second, bureau 101; relations avec les patients NE.PatientRelations@ontariohealthathome.ca, 1-888-533-2222 poste 5959; the page itself notes most forms are English only); lignesantenord-est.ca. **English-linked, marked "(page en anglais)" (E6):** Greater Sudbury Older Adult Services and GOVA Plus, Sault Ste. Marie Parabus, Northern Health Travel Grant, 211 North website.
+
+### Link correction (census F16) — checked 2026-12-22
+
+- fr-navigator's Ottawa French tax-deferral URL 404'd. Replaced with the live official French page, opened 2026-12-22: ottawa.ca/fr/famille-et-services-sociaux/personnes-ainees/services-et-soutiens/soutien-financier-pour-les-personnes-ainees (covers both the total and partial deferral programs in French).
+
+### Exclusions carried into V18 (unchanged)
+
+- **E1:** Chatham-Kent tax rebate stays EXCLUDED — not retried, nothing published.
+- **E2:** no private-pay home-care rate published anywhere (see Guide 22 note above).
+- **E3–E5:** per RESEARCH.md — no unverified figure from a partial source is printed; anything RESEARCH flagged partial was re-opened before printing (Waterloo Alzheimer figures and the Ottawa LTC page, both above).
+- **E6:** French pages link English sources only where marked "(page en anglais)".
+- **E7:** Waterloo Community Alzheimer Program — resolved: CONFIRMED publishable (see above).
+- The 46.8% CIHI figure appears nowhere on the site; caregiver distress is printed only as 48.2% (2024–25) where it appears at all.

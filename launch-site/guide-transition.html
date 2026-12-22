@@ -99,4 +99,16 @@ document.querySelectorAll('[data-rsvp]').forEach(group=>{
  let saved=null;try{saved=localStorage.getItem(key);}catch(_){}
  apply(saved||'');
  btns.forEach(b=>b.addEventListener('click',()=>{const v=b.dataset.choice;try{localStorage.setItem(key,v);}catch(_){}apply(v);}));});
+document.querySelectorAll('[data-share]').forEach(b=>{const orig=b.innerHTML;
+ b.addEventListener('click',async()=>{const url=location.href,title=document.title;
+  if(navigator.share){try{await navigator.share({title:title,url:url});}catch(_){}return;}
+  let ok=false;
+  try{await navigator.clipboard.writeText(url);ok=true;}catch(_){try{const ta=document.createElement('textarea');ta.value=url;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();ok=document.execCommand('copy');ta.remove();}catch(__){}}
+  b.innerHTML=ok?'✓ Link copied':'Copy the address from your address bar to share this page';
+  setTimeout(()=>{b.innerHTML=orig;},2600);});});
+document.querySelectorAll('[data-composer]').forEach(b=>{const sec=b.closest('.composer');const note=sec?sec.querySelector('[data-composer-note]'):null;
+ const tog=()=>{if(!note)return;const open=note.hidden;note.hidden=!open;b.setAttribute('aria-expanded',String(open));
+  if(open)note.scrollIntoView({behavior:'smooth',block:'nearest'});};
+ b.addEventListener('click',tog);
+ b.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();}});});
 </script><script>if("serviceWorker" in navigator&&location.protocol.indexOf("http")==0){navigator.serviceWorker.register("sw.js").catch(function(){})}</script><script>window.OSL_FORM_ENDPOINT="/api/apply";</script></body></html>

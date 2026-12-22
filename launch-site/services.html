@@ -39,13 +39,13 @@
     <ul class="ticklist"><li><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11"/></svg><span>Blank templates and process only — no client-record review at this stage</span></li><li><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11"/></svg><span>Written gaps, clock map and a sequenced fix order</span></li><li><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11"/></svg><span>Extra homes for the same operator as a second scope</span></li><li><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11"/></svg><span>No compliance determination, and no promise about any inspection</span></li></ul>
     <p style="margin-top:13px"><span class="price">Not offered yet</span> <span class="svcmeta">Founding members hear first. No price is set, nothing is charged or booked, and there is nothing to buy today.</span></p>
     <p style="margin-top:11px"><a class="btn grey" href="#interest">Register interest</a></p></span></div><div class="row" style="align-items:flex-start"><span class="nic amber" style="width:52px;height:52px;border-radius:14px;display:grid;place-items:center"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 5.5v6c0 4.5 3 7.8 7 9.5 4-1.7 7-5 7-9.5v-6z"/><path d="m9 11.5 2.2 2.2L15.5 9.5"/></svg></span>
-    <span class="grow"><span class="tag amber">Gated · Not sellable today</span>
+    <span class="grow"><span class="tag amber">Not on sale</span>
     <b class="t" style="margin-top:7px;font-size:17px">CareDocs pilot</b><p style="font-size:14px;color:#3d3d38">CareDocs cannot hold client records today. A records pilot would need functionality, hosting, access controls, backups and an independent security review verified for that use. It would also need contract, privacy and insurance gates — and operator and, where required, funder authorization.</p>
     <ul class="ticklist"><li><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11"/></svg><span>No deposit invited, no waitlist pressure, no software-only price</span></li><li><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11"/></svg><span>Hardening is its own scoped project, never hidden inside a pilot price</span></li><li><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11"/></svg><span>A pilot counts in the test only if it is genuinely deliverable</span></li></ul>
     <p style="margin-top:13px"><span class="price">Not for sale</span> <span class="svcmeta">Saying so plainly is the point. A deposit for an undeliverable pilot would prove nothing.</span></p>
-    <p style="margin-top:11px"><button class="btn grey" disabled>Gated</button></p></span></div><p class="sectlabel">Not in this test</p>
+    <p style="margin-top:11px"><span class="tag ex">Gated — not for sale, and not bookable</span></p></span></div><p class="sectlabel">Not in this test</p>
  <div class="row"><span class="grow"><b class="t">Cut, on purpose</b>
- <p style="font-size:14px">QAM and policy readiness sprints, Serious Occurrence workflow installs and team documentation training appeared in an earlier draft. They are <b>not offers in the 90-day diagnostic-first test</b>. At most they are possible future second scopes, pending the host's explicit approval, pricing and the same legal and insurance gates. The teaching about those topics stays free in Learn.</p></span></div>
+ <p style="font-size:14px">QAM and policy readiness sprints, Serious Occurrence workflow installs and team documentation training appeared in an earlier draft. They are <b>not offers in the current test, which is built around the diagnostic</b>. At most they are possible future second scopes, pending the host's explicit approval, pricing and the same legal and insurance gates. The teaching about those topics stays free in Learn.</p></span></div>
  <p class="sectlabel">Families, and future navigation</p>
  <div class="row"><span class="grow"><p style="font-size:14px">Nothing is sold to families, operator services are never pitched in family or shared spaces, and private family posts are never used to source clients. Any future navigation or referral work happens only if lawful, verified and disclosed. It needs written criteria, disclosed fees or no fees, and explicit legal advice before any payment touches a placement. Not at launch, not promised.</p></span></div>
  <p class="sectlabel" id="interest">Register interest — preview form</p>
@@ -128,4 +128,16 @@ document.querySelectorAll('[data-rsvp]').forEach(group=>{
  let saved=null;try{saved=localStorage.getItem(key);}catch(_){}
  apply(saved||'');
  btns.forEach(b=>b.addEventListener('click',()=>{const v=b.dataset.choice;try{localStorage.setItem(key,v);}catch(_){}apply(v);}));});
+document.querySelectorAll('[data-share]').forEach(b=>{const orig=b.innerHTML;
+ b.addEventListener('click',async()=>{const url=location.href,title=document.title;
+  if(navigator.share){try{await navigator.share({title:title,url:url});}catch(_){}return;}
+  let ok=false;
+  try{await navigator.clipboard.writeText(url);ok=true;}catch(_){try{const ta=document.createElement('textarea');ta.value=url;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();ok=document.execCommand('copy');ta.remove();}catch(__){}}
+  b.innerHTML=ok?'✓ Link copied':'Copy the address from your address bar to share this page';
+  setTimeout(()=>{b.innerHTML=orig;},2600);});});
+document.querySelectorAll('[data-composer]').forEach(b=>{const sec=b.closest('.composer');const note=sec?sec.querySelector('[data-composer-note]'):null;
+ const tog=()=>{if(!note)return;const open=note.hidden;note.hidden=!open;b.setAttribute('aria-expanded',String(open));
+  if(open)note.scrollIntoView({behavior:'smooth',block:'nearest'});};
+ b.addEventListener('click',tog);
+ b.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();}});});
 </script><script>window.OSL_FORM_ENDPOINT="/api/apply";</script></body></html>

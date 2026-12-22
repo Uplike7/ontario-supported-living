@@ -12,7 +12,7 @@
  <a class="btn" href="join.html">Join</a>
  <a class="av grey" href="join.html" aria-label="Your profile preview">You</a></div>
 </div><div class="helpstrip"><svg class="ic sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 5.5v6c0 4.5 3 7.8 7 9.5 4-1.7 7-5 7-9.5v-6z"/><path d="m9 11.5 2.2 2.2L15.5 9.5"/></svg><span><b>Need help now?</b> Immediate danger <b>9-1-1</b> · Suicide crisis <b>9-8-8</b> · <a href="help.html">All help routes</a></span></div></header>
-<div class="pubwrap"><main class="pmain" id="main"><div class="shead"><p class=crumb><a href="aging.html">Aging in place</a> › <a href="aging.html#regions">Local doors, by region</a></p><h1>London–Middlesex — local doors for seniors &amp; caregivers</h1><p class="desc">London and Middlesex County sit in Ontario Health atHome's South West branch. London also runs its own seniors' institutions — including the Dearness Home — and its property-tax rules are narrower than Ottawa's or Hamilton's; this page says so plainly rather than dressing them up.</p></div><section class="surface sheet" style="margin-top:14px">
+<div class="pubwrap"><main class="pmain" id="main"><div class="shead"><p class=crumb><a href="aging.html">Aging in place</a> › <a href="aging.html#regions">Local doors, by region</a></p><h1>London–Middlesex — local doors for seniors &amp; caregivers</h1><p class="desc">London and Middlesex County sit in Ontario Health atHome's South West branch. London also runs its own seniors' institutions — including the Dearness Home — and its property-tax rules are narrower than Ottawa's or Hamilton's; this page says so plainly rather than dressing them up.</p></div><nav class="filterbar" aria-label="On this page" style="flex-wrap:wrap"><a class="fchip" href="#care-and-help-at-home">Care and help at home</a><a class="fchip" href="#getting-around">Getting around</a><a class="fchip" href="#money-locally">Money, locally</a></nav><section class="surface sheet" style="margin-top:14px" id="care-and-help-at-home">
  <p class="sectlabel">Care and help at home</p>
  <div class="row"><span class="grow"><b class="t">Ontario Health atHome — South West</b><p>The single door for home and community care assessment in London and Middlesex County: nursing and personal support at home, respite, and placement coordination. Call 310-2222 (no area code) or 1-833-515-1234.</p><p class="note" style="margin-top:4px">Checked 2026-12-21 · Ontario Health atHome</p></span><span style="flex:none"><a class="btn grey" href="https://ontariohealthathome.ca/region/south-west/" rel="noopener">Official page</a></span></div>
  <div class="row"><span class="grow"><b class="t">City of London — Older adults and seniors</b><p>The City's older-adult services, including the Dearness Home — the City's own 243-bed long-term care home with an Adult Day Program and Wellness Centre, and a Homemaking Program for low-income older adults — and the Seniors' Satellites across the city.</p><p class="note" style="margin-top:4px">Checked 2026-12-21 · City of London</p></span><span style="flex:none"><a class="btn grey" href="https://www.london.ca/residents/Seniors/Pages/default.aspx" rel="noopener">Official page</a></span></div>
@@ -21,11 +21,11 @@
  <div class="row"><span class="grow"><b class="t">thehealthline.ca — South West</b><p>The Southwest healthline: a searchable directory of health and community services across London, Middlesex and the South West region.</p><p class="note" style="margin-top:4px">Checked 2026-12-21 · thehealthline.ca</p></span><span style="flex:none"><a class="btn grey" href="https://www.southwesthealthline.ca/" rel="noopener">Official page</a></span></div>
  <div class="row"><span class="grow"><b class="t">Find a Seniors Active Living Centre near you</b><p>Ontario's official locator for Seniors Active Living Centres — more than 300 centres across the province, running 400+ social, wellness, learning and recreation programs for older adults, many free or low-cost.</p><p class="note" style="margin-top:4px">Checked 2026-12-21 · Ontario · Ministry for Seniors and Accessibility</p></span><span style="flex:none"><a class="btn grey" href="https://www.ontario.ca/SeniorsCentre" rel="noopener">Official page</a></span></div>
 </section>
-<section class="surface sheet" style="margin-top:14px">
+<section class="surface sheet" style="margin-top:14px" id="getting-around">
  <p class="sectlabel">Getting around</p>
  <div class="row"><span class="grow"><b class="t">London Transit — Specialized Transit</b><p>London's shared-ride, door-to-door transit for people whose disability regularly prevents them from using conventional transit. Part of the application is completed by a health professional. Bookings 519-453-3444; customer service 519-451-1347.</p><p class="note" style="margin-top:4px">Checked 2026-12-21 · London Transit Commission</p></span><span style="flex:none"><a class="btn grey" href="https://www.londontransit.ca/our-services/specialized-transit/" rel="noopener">Official page</a></span></div>
 </section>
-<section class="surface sheet" style="margin-top:14px">
+<section class="surface sheet" style="margin-top:14px" id="money-locally">
  <p class="sectlabel">Money, locally</p>
  <div class="row"><span class="grow"><b class="t">City of London — Property taxes</b><p>London's honest position: the City administers the Municipal Act deferral — low-income seniors on GIS or GAINS, and low-income people with disabilities on ODSP, can defer a tax increase of $200 or more — and Council decided in 2025 not to add a broader deferral program. There is no London full deferral; the provincial grant and Trillium credit in the navigator are the other routes.</p><p class="note" style="margin-top:4px">Checked 2026-12-21 · City of London</p></span><span style="flex:none"><a class="btn grey" href="https://www.london.ca/city-hall/payments-taxes/property-taxes" rel="noopener">Official page</a></span></div>
 </section>
@@ -86,4 +86,16 @@ document.querySelectorAll('[data-rsvp]').forEach(group=>{
  let saved=null;try{saved=localStorage.getItem(key);}catch(_){}
  apply(saved||'');
  btns.forEach(b=>b.addEventListener('click',()=>{const v=b.dataset.choice;try{localStorage.setItem(key,v);}catch(_){}apply(v);}));});
+document.querySelectorAll('[data-share]').forEach(b=>{const orig=b.innerHTML;
+ b.addEventListener('click',async()=>{const url=location.href,title=document.title;
+  if(navigator.share){try{await navigator.share({title:title,url:url});}catch(_){}return;}
+  let ok=false;
+  try{await navigator.clipboard.writeText(url);ok=true;}catch(_){try{const ta=document.createElement('textarea');ta.value=url;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();ok=document.execCommand('copy');ta.remove();}catch(__){}}
+  b.innerHTML=ok?'✓ Link copied':'Copy the address from your address bar to share this page';
+  setTimeout(()=>{b.innerHTML=orig;},2600);});});
+document.querySelectorAll('[data-composer]').forEach(b=>{const sec=b.closest('.composer');const note=sec?sec.querySelector('[data-composer-note]'):null;
+ const tog=()=>{if(!note)return;const open=note.hidden;note.hidden=!open;b.setAttribute('aria-expanded',String(open));
+  if(open)note.scrollIntoView({behavior:'smooth',block:'nearest'});};
+ b.addEventListener('click',tog);
+ b.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();}});});
 </script><script>if("serviceWorker" in navigator&&location.protocol.indexOf("http")==0){navigator.serviceWorker.register("sw.js").catch(function(){})}</script><script>window.OSL_FORM_ENDPOINT="/api/apply";</script></body></html>

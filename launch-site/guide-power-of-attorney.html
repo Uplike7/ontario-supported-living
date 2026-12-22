@@ -15,7 +15,7 @@
 <div class="pubwrap"><main class="pmain" id="main">
 <article class="surface sheet">
   <div class="media" style="margin:0"><img class="ph" src="img/tools-folders.jpg" alt="Colourful folders and a pen arranged on a wooden table" width="1200" height="560" style="aspect-ratio:1200/560" loading="lazy"><span class="covtag" style="position:absolute;right:12px;bottom:12px;background:rgba(10,8,18,.72);color:#fff;font-size:11px;font-weight:700;padding:5px 10px;border-radius:7px">Illustrative cover · no real person, home or record</span></div>
- <div class="shead"><p class="crumb"><a href="aging.html">Aging in place</a> › Paperwork & decisions · Guide 7 of 10</p>
+ <div class="shead"><p class="crumb"><a href="aging.html">Aging in place</a> › Paperwork & decisions · Guide 7 of 12</p>
  <h1>Powers of attorney and substitute decision-makers in Ontario</h1><p class="desc">The two documents — continuing for property, and for personal care — and when each starts working. Plus the free official kit, what capable means, the ranked list the law uses when there is no document, and the Public Guardian and Trustee as backstop.</p>
  <div class="phead" style="margin-top:16px"><span class="av dark">H</span>
  <span><span class="who">Host <span class="tag teal">Checked 2026-12-22</span></span>
@@ -111,4 +111,16 @@ document.querySelectorAll('[data-rsvp]').forEach(group=>{
  let saved=null;try{saved=localStorage.getItem(key);}catch(_){}
  apply(saved||'');
  btns.forEach(b=>b.addEventListener('click',()=>{const v=b.dataset.choice;try{localStorage.setItem(key,v);}catch(_){}apply(v);}));});
+document.querySelectorAll('[data-share]').forEach(b=>{const orig=b.innerHTML;
+ b.addEventListener('click',async()=>{const url=location.href,title=document.title;
+  if(navigator.share){try{await navigator.share({title:title,url:url});}catch(_){}return;}
+  let ok=false;
+  try{await navigator.clipboard.writeText(url);ok=true;}catch(_){try{const ta=document.createElement('textarea');ta.value=url;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();ok=document.execCommand('copy');ta.remove();}catch(__){}}
+  b.innerHTML=ok?'✓ Link copied':'Copy the address from your address bar to share this page';
+  setTimeout(()=>{b.innerHTML=orig;},2600);});});
+document.querySelectorAll('[data-composer]').forEach(b=>{const sec=b.closest('.composer');const note=sec?sec.querySelector('[data-composer-note]'):null;
+ const tog=()=>{if(!note)return;const open=note.hidden;note.hidden=!open;b.setAttribute('aria-expanded',String(open));
+  if(open)note.scrollIntoView({behavior:'smooth',block:'nearest'});};
+ b.addEventListener('click',tog);
+ b.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();}});});
 </script><script>if("serviceWorker" in navigator&&location.protocol.indexOf("http")==0){navigator.serviceWorker.register("sw.js").catch(function(){})}</script><script>window.OSL_FORM_ENDPOINT="/api/apply";</script></body></html>
