@@ -476,3 +476,29 @@ lawyer, CA$495 (unapproved test figure), moderator, founding gate,
 French bilingual review — none touched or claimed. Domain: DEFERRED —
 parked. Full report:
 ~/workspace/goals/managed-care-documentation-service-for-group-homes/files/community-v19-deploy-2026-12-22/REPORT.md
+
+## V24 — temporary multi-user lab
+
+The community preview links to /room.html. The main feed still uses local examples.
+Deploy site/ with site/_worker.js as the Pages module, never a public static asset.
+Bind OSL to the separate osl-preview-rooms-v24 D1 database after applying rooms.sql.
+No EPR database access is needed. Keep noindex and the launch build separate.
+After rebuilding, preserve site/room.html and site/_worker.js and check that the
+homepage matches community-home-v19.html. Run python tests/rooms_smoke.py
+https://YOUR-PREVIEW-HOST with requests installed. Use the origin without a slash.
+This creates and deletes a disposable room with example content.
+
+A numbered guest gets a per-tab bearer credential. The host shares only the
+guest URL. Invitations admit anyone who holds them. Replace links to prevent
+future joins. Existing sessions continue until expiry or host deletion.
+A room admits twelve identities including the host. Reload or refresh to read
+updates. Lost tab credentials cannot be restored. Rooms expire after 24 hours.
+Expired rows are removed on the next creation, with no scheduled cleanup.
+The limit is 100 unexpired rooms. No personal or client data is appropriate.
+
+Prices are experiments in CAD cents. No billing provider, payment data, automatic
+renewal, provider verification or public advertising is enabled. Simulated sales
+are scoped to a room and must never be counted as revenue. Before public rollout,
+replace demo checkout with verified payment events, introduce durable identities,
+account recovery, access controls for member groups, independent moderator review,
+abuse controls, retention procedures and privacy review.

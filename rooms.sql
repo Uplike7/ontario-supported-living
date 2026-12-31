@@ -1,0 +1,7 @@
+CREATE TABLE IF NOT EXISTS rooms (
+ id TEXT PRIMARY KEY,
+ invite TEXT UNIQUE,
+ expiry INTEGER,
+ version INTEGER,
+ data TEXT
+);

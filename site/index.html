@@ -119,7 +119,7 @@ article .meta{margin:-4px 0 4px}
 @media(max-width:760px){.shortcuts>*{font-size:14px;gap:4px}.shortcuts{gap:4px}article{padding:12px 12px 4px}.hint{font-size:12px}.bar .brand{font-size:16px}.pick{font-size:14px;padding:0 8px}.actions .pill{font-size:14px}}
 @media(max-width:379px){.bar .brand{font-size:14px}.pick{font-size:12px}.shortcuts>*{font-size:12px}.large .shortcuts>*{font-size:14px}}
 @media(min-width:380px){.pick{padding-inline:12px}}@media(min-width:1071px){article{margin-block:32px}}
-</style></head>
+.lab{font-size:14px;color:var(--green);font-weight:600;gap:8px}.lab svg:last-child{margin-left:auto;width:16px}.lab:hover{text-decoration:underline}</style></head>
 <body><a href="#main" class="skip">Skip to feed</a><header><div class="bar"></div></header><div class="layout"><aside class="side"><div></div></aside><main tabindex="-1" id="main"><noscript><a href="guidance.html">Family guides</a><a href="help.html">Get help</a></noscript></main><aside class="right"><div></div></aside></div><nav class="bottom" aria-label="Mobile navigation"></nav><dialog aria-labelledby="modalTitle"></dialog><div role="status" id="notice"></div><script>
 const $=s=>document.querySelector(s)
 
@@ -227,12 +227,12 @@ function toggle(arr,id,key){let i=arr.indexOf(id);if(i<0)arr.push(id);else arr.s
 if(key)try{localStorage.setItem(key,JSON.stringify(arr))}catch{say('Changes apply only to this tab.')}return i<0}
 const link=(url,title,desc='',name='')=>`<a class="link" href="${url}">${name?icon(name):''}<span>${title}${desc?'<small>'+desc+'</small>':''}</span>${icon('chevron-right')}</a>`
 const drawer=()=>'<nav aria-label="Community sections">'+entries.map(([n,i])=>'<a href="#'+n.toLowerCase()+'">'+icon(i)+n+'</a>').join('')+'</nav><div class="cap">Your spaces</div><nav aria-label="Spaces">'+[2,1,0,6,7,8,4,3,5].map(i=>`<a class="space" href="#space-${i}"><i style="--dot:${shades[i]}"></i>${topics[i]}</a>`).join('')+'</nav>'
-$('.bar').innerHTML='<div class="hamb">'+btn('menu','Menu','data-menu')+'</div><a class="brand" href="#home">'+icon('heart-handshake')+'Ontario Supported Living</a><button class="search" aria-label="Search community" data-search>'+icon('search')+'<span>Search community</span></button>'+btn('settings-2','Reading preferences and activity','data-profile')+'<a href="join.html" class="pill desk">Membership preview</a>'
+$('.bar').innerHTML='<div class="hamb">'+btn('menu','Menu','data-menu')+'</div><a class="brand" href="#home">'+icon('heart-handshake')+'Ontario Supported Living</a><button class="search" aria-label="Search community" data-search>'+icon('search')+'<span>Search community</span></button>'+btn('settings-2','Reading preferences and activity','data-profile')+'<a href="room.html" class="pill desk">Try a test room</a>'
 $('.side div').innerHTML=drawer()
 $('.bottom').innerHTML=[0,1,2,4,6].map(i=>'<a href="#'+entries[i][0].toLowerCase()+'">'+icon(entries[i][1])+entries[i][0]+'</a>').join('')
 $('.right div').innerHTML='<section><div class="cap">Ontario resources</div>'+tools.slice(0,4).map(([url,t],i)=>'<a href="'+url+'.html">'+icon(['circle-dollar-sign','building-2','list-checks','map-pin'][i])+t+'</a>').join('')+'</section><section><div class="cap">Community events</div>'+events.map(([url,t])=>'<a href="'+url+'.html">'+icon('calendar-days')+t+'</a>').join('')+'<p>Sample sessions · Registration closed</p></section><section><div class="cap">Community safety</div><p>Keep names, addresses and personal care details out of discussions.</p><a href="help.html">'+icon('circle-help')+'Get help in Ontario</a></section>'
 const footer='<footer>Preview · No active member accounts. Bookmarks and followed spaces are stored on this device.<div><a href="help.html">Get help</a><a href="privacy.html">Privacy</a><a href="terms.html">Rules</a><a href="fr-navigator.html">Français</a></div></footer>'
-function composer(){return '<div class="compose"><button data-compose>'+icon('circle-user-round')+'Ask a question or share a tip…</button><div class="actions">'+btn('image','Preview a photo','data-photo')+btn('chart-column','Create a poll','data-poll')+btn('paperclip','Attach a file locally','data-file')+'<button class="pill" data-compose>Preview post</button></div></div><p class="hint">'+icon('shield-check')+'Preview only · Use fictional details.</p>'}
+function composer(){return '<div class="compose"><button data-compose>'+icon('circle-user-round')+'Ask a question or share a tip…</button><div class="actions">'+btn('image','Preview a photo','data-photo')+btn('chart-column','Create a poll','data-poll')+btn('paperclip','Attach a file locally','data-file')+'<button class="pill" data-compose>Preview post</button></div></div><p class="hint">'+icon('shield-check')+'Local draft only · Use fictional details.</p>'}
 function card(post){
 const [id,i,t,d]=post,own=local.includes(post),guide=publicGuides.includes(post),r=replies.get(id)||[]
 return `<article><div class="meta"><a href="#space-${i}"><span style="display:flex;--tone:${shades[i]}">${icon(marks[i])}</span>${topics[i]}</a> · ${own?'Your preview':guide?'Public guide':'Example'}</div><div class="story"><div><h2>${own?esc(t):'<a href="'+id+'">'+t+'</a>'}</h2><p>${esc(d)}</p></div>${own?'':'<a href="'+id+'" aria-label="Open '+esc(t)+'"><img loading="lazy" alt="" src="img/md/'+pictures[i]+'.jpg"></a>'}</div>${own?post[4]:''}${r.map(x=>'<div class="reply"><small>Your reply · Preview</small><br>'+esc(x)+'</div>').join('')}<div class="actions">${btn('arrow-up','Upvote','data-vote="'+id+'" aria-pressed="'+votes.includes(id)+'"')}${btn('message-circle','Reply','data-reply="'+id+'"')}${own?'<button data-remove="'+id+'">Remove</button>':btn('bookmark','Save','data-save="'+id+'" aria-pressed="'+saved.includes(id)+'"')+btn('share-2','Share resource','data-share="'+id+'"')+'<a class="open" href="'+id+'">'+(id.startsWith('guide')?'Read guide':id.startsWith('event')?'Event':'Explore')+icon('arrow-up-right')+'</a>'}</div></article>`
@@ -245,10 +245,10 @@ document.querySelectorAll('nav a').forEach(a=>{a.classList.toggle('active',a.has
 let html='',title=entries.find(e=>e[0].toLowerCase()===route)?.[0]||'Community'
 const head=(title,desc)=>'<div class="pad"><h1>'+title+'</h1><p class="sub">'+desc+'</p></div>'
 if(on==='home')title='Community'
-if(route==='groups')html=head('Groups','Explore each space using examples. Private discussions are closed.')+groups.map(([url,t,d])=>link(url+'.html',t,d,'users')).join('')+'<div class="pad"><h2 class="cap">Follow public topics</h2>'+tags()+'</div>'
+if(route==='groups')html=link('room.html','Invite a guest','Try shared discussions and listing reviews.','users')+head('Groups','Explore each space using examples. Private discussions are closed.')+groups.map(([url,t,d])=>link(url+'.html',t,d,'users')).join('')+'<div class="pad"><h2 class="cap">Follow public topics</h2>'+tags()+'</div>'
 else if(route==='events')html=head('Events','Sample sessions · Registration is closed.')+events.map(([url,t,d])=>link(url+'.html',t,d,'calendar-days')).join('')
 else if(route==='resources')html=head('Resources','Find Ontario services, funding tools and guidance.')+tools.map(([url,t])=>link(url+'.html',t)).join('')+link('#discover','All public guides')
-else if(route==='jobs')html=head('Jobs','Explore support work and staffing options. Listings are previews.')+link('jobs.html','Browse support worker jobs')+link('job-post.html','Preview a job listing form')+link('#space-7','Support worker discussions')
+else if(route==='jobs')html=link('room.html','Test a job listing','Try host approval and simulated checkout.')+head('Jobs','Explore support work and staffing options. Listings are previews.')+link('jobs.html','Browse support worker jobs')+link('job-post.html','Preview a job listing form')+link('#space-7','Support worker discussions')
 else if(route==='saved')html=head('Saved','Bookmarked on this device.')+(all.filter(p=>saved.includes(p[0])).map(card).join('')||link('#home','Browse the community','Use the bookmark button to save a resource.'))
 else if(route==='discover')html=head('Discover','Find guides by topic or search the entire community.')+'<div class="pad"><button data-search>'+icon('search')+'Search guides and discussions</button></div>'+publicGuides.map(card).join('')
 else{
@@ -258,7 +258,7 @@ if(route==='home')rows=ranked()
 if(route==='latest')rows=local.concat(sample.slice().reverse())
 if(route==='following')rows=rows.filter(p=>following.includes(p[1]))
 html='<div class="pad"><div class="row"><h1>'+title+'</h1>'+(topic>=0?'<button data-follow="'+topic+'" aria-pressed="'+following.includes(topic)+'">'+(following.includes(topic)?'Following':'Follow')+'</button>':'<button class="pick" data-start>'+icon('compass')+(audience?routes[audience][0]:'Personalize')+'</button>')+'</div>'
-if(route==='home')html+=actionsForYou()
+if(route==='home')html+=actionsForYou()+'<a class="lab" href="room.html">'+icon('users')+'Try a shared room &amp; marketplace '+icon('chevron-right')+'</a>'
 if(topic<0)html+='<div class="tabs">'+['For you','Latest','Following'].map((n,i)=>{let k=['home','latest','following'][i];return '<a href="#'+k+'" '+(k===route?'class="active" aria-current="page"':'')+'>'+n+'</a>'}).join('')+'</div>'
 else html+='<a href="#home" class="meta">← Community</a>'
 html+=(route==='following'?'<p>Choose the spaces you want to follow.</p>'+tags():composer())+'</div>'+rows.map(card).join('')
@@ -294,7 +294,7 @@ const a=e.target.closest('a');if(a){if(modal.open)modal.close();if(a.classList.c
 const b=e.target.closest('button');if(!b)return;const d=b.dataset
 if('close'in d)modal.close()
 if('search'in d)search()
-if('menu'in d)show('Menu',drawer()+link('help.html','Get help')+link('join.html','Membership preview'))
+if('menu'in d)show('Menu',drawer()+link('room.html','Shared room and marketplace')+link('help.html','Get help')+link('join.html','Membership preview'))
 if('profile'in d)appearance()
 if('near'in d)near()
 if('start'in d)pick()

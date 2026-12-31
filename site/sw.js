@@ -1,7 +1,7 @@
 /* Ontario Supported Living — minimal preview service worker.
    Caches the public guides shell for offline reading. Public pages only:
    the script is registered solely on pages built with door="public". */
-const CACHE = "osl-public-v23";
+const CACHE = "osl-public-v24";
 const CORE = [
   "./",
   "index.html",
@@ -65,7 +65,7 @@ self.addEventListener("fetch", (event) => {
   const req = event.request;
   if (req.method !== "GET") return;
   const url = new URL(req.url);
-  if (url.origin !== self.location.origin) return;
+  if (url.origin !== self.location.origin || url.pathname.startsWith("/api/") || /^\/room(\.html)?\/?$/.test(url.pathname)) return;
   // Cache-first for guide pages so they read offline; network falls back to cache elsewhere.
   event.respondWith(
     caches.match(req).then((hit) => {
