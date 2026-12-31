@@ -502,3 +502,25 @@ are scoped to a room and must never be counted as revenue. Before public rollout
 replace demo checkout with verified payment events, introduce durable identities,
 account recovery, access controls for member groups, independent moderator review,
 abuse controls, retention procedures and privacy review.
+
+## V25 — room social features and test commerce
+
+The same database supports existing rooms. Aliases, inbox items, bookmarks,
+and requests are scoped to room credentials and expire with the room.
+The listing owner sees requesters and can acknowledge requests. Hosts see totals.
+Members can cancel their own requests. Counts show current demand only.
+
+Run node tests/market.mjs with Node 24 for offline test-mode payment and access
+checks. tests/rooms_smoke.py expects the simulator enabled.
+The optional Pages secret STRIPE_TEST_SECRET must be a test key with Checkout
+Session create and read access. Do not put it in the repository. Only enable it
+in an isolated test project with controlled testers. A configured test key
+disables simulated fulfilment. Use Stripe test data only. A session is tied to
+one listing. A cancelled session can be reopened before expiry. For an expired
+session withdraw and recreate the test listing. Keep the same browser tab.
+Verification happens on return or through the Verify payment button.
+
+This is not a live billing system. Test subscriptions in Stripe may outlast room
+deletion and must be cleaned up in the test dashboard. Before public billing,
+implement signed payment events, durable order and subscription records,
+refunds, tax handling, verified accounts, independent review and rate limits.

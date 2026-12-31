@@ -258,7 +258,7 @@ if(route==='home')rows=ranked()
 if(route==='latest')rows=local.concat(sample.slice().reverse())
 if(route==='following')rows=rows.filter(p=>following.includes(p[1]))
 html='<div class="pad"><div class="row"><h1>'+title+'</h1>'+(topic>=0?'<button data-follow="'+topic+'" aria-pressed="'+following.includes(topic)+'">'+(following.includes(topic)?'Following':'Follow')+'</button>':'<button class="pick" data-start>'+icon('compass')+(audience?routes[audience][0]:'Personalize')+'</button>')+'</div>'
-if(route==='home')html+=actionsForYou()+'<a class="lab" href="room.html">'+icon('users')+'Try a shared room &amp; marketplace '+icon('chevron-right')+'</a>'
+if(route==='home')html+=actionsForYou()+'<a class="lab" href="room.html">'+icon('users')+'Try discussions &amp; provider listings '+icon('chevron-right')+'</a>'
 if(topic<0)html+='<div class="tabs">'+['For you','Latest','Following'].map((n,i)=>{let k=['home','latest','following'][i];return '<a href="#'+k+'" '+(k===route?'class="active" aria-current="page"':'')+'>'+n+'</a>'}).join('')+'</div>'
 else html+='<a href="#home" class="meta">← Community</a>'
 html+=(route==='following'?'<p>Choose the spaces you want to follow.</p>'+tags():composer())+'</div>'+rows.map(card).join('')

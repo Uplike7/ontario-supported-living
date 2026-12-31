@@ -25,5 +25,16 @@ try:
  call('simulate',g,offer=o['id'])
  assert call('read',h)['offers'][0]['status']=='listed'
  print('Review, price, simulated checkout passed',flush=True)
+ call('profile',g,name='Example Maple')
+ call('save',g,post=post)
+ assert post in call('read',g)['saved'] and post not in call('read',h)['saved']
+ call('interest',h,offer=o['id'])
+ call('interest',h,400,offer=o['id'])
+ call('respond',h,403,offer=o['id'],member=0)
+ call('respond',g,offer=o['id'],member=0)
+ state=call('read',h)
+ assert state['offers'][0]['requested']=='acknowledged' and state['offers'][0]['handled']==1
+ assert state['news'][0]['body'].startswith('Request acknowledged')
+ print('Alias, saves, duplicate requests, permissions and inbox passed',flush=True)
 finally:
  call('close',h);print('Test room deleted',flush=True)

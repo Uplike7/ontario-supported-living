@@ -1,7 +1,7 @@
 <!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><title>Community lab · Ontario Supported Living</title>
 <style>
 @font-face{font-family:Geist;src:url(fonts/geist.woff2)}*{box-sizing:border-box}body{margin:0;background:#f4f7f4;color:#183631;font:16px/1.5 Geist,system-ui,sans-serif;--panel:white;--line:#dae4df;--muted:#526661;--brand:#00665b;--well:#e0f1eb}body.dark{background:#171d1d;color:#f0f5f4;--muted:#bccac8;--panel:#222a29;--line:#41534d;--brand:#8de2c5;--well:#253e38;color-scheme:dark}body.large{font-size:19px}main,header>div{width:min(100% - 32px,760px);margin:auto}header,article,section{background:var(--panel);border:1px solid var(--line)}header>div,.row,nav{display:flex;align-items:center;gap:8px;flex-wrap:wrap}header>div,.between{justify-content:space-between}header>div{padding:10px 0}header a{color:inherit;font-weight:650;letter-spacing:-.5px}main{padding:26px 0 80px}h1,h2,h3,p{margin:0 0 8px}h1{letter-spacing:-1px;line-height:1.14;font-size:clamp(27px,5vw,36px)}h2{font-size:1.18em;letter-spacing:-.4px}p,.muted,small{color:var(--muted)}small{font-size:.88em}article,section{padding:18px;border-radius:18px;margin:14px 0;overflow-wrap:anywhere}button,a,textarea,select,input{font:inherit;color:inherit}a,button{cursor:pointer;color:var(--brand);display:inline-flex;align-items:center;justify-content:center;min-height:44px;text-decoration:none}button{font-size:.92em;font-weight:600;border:0;border-radius:12px;background:var(--well);padding:8px 14px}button:hover,a:hover{text-decoration:underline}button.primary,button[aria-pressed=true]{background:#00665b;color:white}button:disabled{opacity:.55}textarea,input,select{width:100%;border:1px solid var(--line);background:var(--panel);padding:12px;border-radius:10px;margin:6px 0 12px;min-height:46px}label{display:block;font-weight:550}small,label{overflow-wrap:anywhere}nav{margin:16px 0 8px;gap:4px}nav button{flex:1;padding:8px;min-width:82px;background:none}.note{padding:12px 14px;border-radius:12px;background:var(--well);margin:12px 0;font-size:.91em}.tag{font-size:.8em;font-weight:650;letter-spacing:1px;color:var(--brand);text-transform:uppercase}.text{white-space:pre-wrap;overflow-wrap:anywhere;margin:12px 0}.reply{border-left:3px solid var(--line);padding-left:14px;margin:14px 0}summary{cursor:pointer;min-height:44px;padding:10px 0;color:var(--brand);font-weight:600}#alert:not(:empty){position:sticky;top:6px;background:#663829;color:white;border-radius:10px;padding:12px;z-index:1}.quiet{background:transparent;padding:6px}.money{font-size:1.5em;font-weight:650}.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-bottom:16px}.plan{display:block;text-align:left}.plan small{display:block;color:inherit;font-weight:400;margin-top:5px}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #d88647;outline-offset:2px}hr{border:0;border-top:1px solid var(--line)}@media(max-width:470px){section,article{padding:14px}nav button{font-size:.86em}.plans{grid-template-columns:1fr}header>div{gap:0}header a{font-size:14px}}
-</style></head><body><header><div><a href="/">← Ontario Supported Living</a><span class="tag">Test room</span></div></header>
+nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr))}.row{overflow-wrap:anywhere}#updates{margin-bottom:10px}button{overflow-wrap:anywhere}header{position:relative}#matches{display:block;margin-top:8px}#filter{margin-top:6px}label:has(#filter){margin-top:16px}article[hidden]{display:none}</style></head><body><header><div><a href="/">← Ontario Supported Living</a><span class="tag">Test room</span></div></header>
 <main><div id="alert" role="alert"></div><div id="app"><h1>Opening test room…</h1></div></main>
 <script>
 const $=s=>document.querySelector(s),app=$('#app'),err=$('#alert'),storage='osl-room-v1'
@@ -11,7 +11,7 @@ try{session=JSON.parse(sessionStorage.getItem(storage));for(const k of ['large',
 const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const plans={basic:['Standard','Provider directory','Free'],featured:['Featured','Promoted provider','CA$49 / month'],job:['Job post','Hiring board','CA$49 once']}
 const action=(op,label,id='',css='',extra='')=>`<button type="button" class="${css}" data-op="${op}" data-id="${id}" ${extra}>${label}</button>`
-const who=id=>id===0?'Host':'Member '+id
+const who=id=>(room.names[id]?esc(room.names[id])+' · ':'')+(id===0?'Host':'Member '+id)
 const warn='<div class="note">Fictional details only. Anyone with the invite can join. Room access expires in 24 hours. No real charges or public listings.</div>'
 async function api(op,details={}){
  const res=await fetch('/api/room',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:session?.id,key:session?.key,...details,op}),cache:'no-store',signal:AbortSignal.timeout(15000)})
@@ -26,14 +26,47 @@ function start(){
 }
 function discussion(p){
  const mine=p.author===room.me||!room.me
- return `<article><div class="row between"><strong>${who(p.author)}</strong><small>${new Date(p.time).toLocaleString('en-CA')}</small></div><div class="text">${esc(p.body)}</div><div class="row">${action('vote','Helpful · '+p.total,p.id,'','aria-pressed="'+p.voted+'"')}${action('report','Report',p.id,'quiet')}${mine?action('remove','Remove',p.id,'quiet'):''}</div>${p.replies.map(c=>'<div class="reply"><b>'+who(c.author)+'</b><div class="text">'+esc(c.body)+'</div>'+(!room.me||room.me===c.author?action('remove','Remove reply',p.id,'quiet','data-reply="'+c.id+'"'):'')+'</div>').join('')}<details><summary>Reply · ${p.replies.length}</summary><form data-op="reply"><input type="hidden" name="post" value="${p.id}"><label>Reply<textarea name="body" maxlength="300" required></textarea></label><button>Send reply</button></form></details></article>`
+ return `<article><div class="row between"><strong>${who(p.author)}</strong><small>${new Date(p.time).toLocaleString('en-CA')}</small></div><div class="text">${esc(p.body)}</div><div class="row">${action('vote','Helpful · '+p.total,p.id,'','aria-pressed="'+p.voted+'"')}${action('save',room.saved.includes(p.id)?'Unsave':'Save',p.id)}${action('report','Report',p.id,'quiet')}${mine?action('remove','Remove',p.id,'quiet'):''}</div>${p.replies.map(c=>'<div class="reply"><b>'+who(c.author)+'</b><div class="text">'+esc(c.body)+'</div>'+(!room.me||room.me===c.author?action('remove','Remove reply',p.id,'quiet','data-reply="'+c.id+'"'):'')+'</div>').join('')}<details><summary>Reply · ${p.replies.length}</summary><form data-op="reply"><input type="hidden" name="post" value="${p.id}"><label>Reply<textarea name="body" maxlength="300" required></textarea></label><button>Send reply</button></form></details></article>`
 }
+function payment(o){
+ if(!room.stripe)return action('simulate','Simulate checkout',o.id,'primary')
+ return '<small>Stripe test mode. Use test data only.</small><div class="row">'+action('stripeStart','Open test checkout',o.id,'primary')+(o.canVerify?action('stripeVerify','Verify payment',o.id):'')+'</div>'
+}
+function leads(o){
+ if(o.status!=='listed')return ''
+ if(o.author!==room.me)return o.requested?'<div class="note">Your request · '+esc(o.requested)+'</div>'+action('cancelRequest','Cancel request',o.id):'<small>Your room alias will be shared with the provider.</small><div>'+action('interest',o.plan==='job'?'Express interest':'Request information',o.id,'primary')+'</div>'
+ return '<hr><strong>Requests · '+o.leads.length+'</strong>'+o.leads.map(l=>'<div class="row between">'+who(l.member)+(l.status==='new'?action('respond','Acknowledge',o.id,'','data-member="'+l.member+'"'):'<small>Acknowledged</small>')+'</div>').join('')
+}
+function inbox(){
+ return '<section><h2>Activity</h2>'+(room.news.length?room.news.map(n=>'<div class="text">'+esc(n.body)+'<br><small>'+new Date(n.time).toLocaleString()+'</small></div>').join('')+action('clear','Clear alerts'):'<p>Replies, listing decisions and requests appear here.</p>')+'</section><h2>Saved discussions</h2>'+(room.posts.filter(p=>room.saved.includes(p.id)).map(discussion).join('')||'<p>Save a post from Talk to find it here.</p>')
+}
+function stats(){
+ const offers=room.offers,paid=offers.filter(o=>o.status==='listed'&&o.testReceipt)
+ const sum=plan=>paid.filter(o=>o.plan===plan).reduce((n,o)=>n+o.cents,0)/100
+ return '<section><h2>Test demand</h2><div class="row between"><div><strong class="money">CA$'+sum('featured')+'</strong><p>Monthly test value</p></div><div><strong class="money">CA$'+sum('job')+'</strong><p>One-time test value</p></div></div><p>'+offers.reduce((n,o)=>n+o.leadCount,0)+' requests · '+offers.reduce((n,o)=>n+o.handled,0)+' acknowledged</p><small>Current listings only. These figures exclude withdrawn listings and do not represent revenue.</small></section>'
+}
+function profile(){
+ return '<section><h2>Room profile</h2><form data-op="profile"><label>Fictional alias<input required name="name" minlength="2" maxlength="22" placeholder="Maple Leaf" value="'+esc(room.names[room.me]||'')+'"></label><button>Save alias</button></form></section>'
+}
+let channel='All',term=''
+function applyFilter(){
+ const q=term.toLowerCase().trim()
+ let count=0
+ for(const el of app.querySelectorAll('article[data-offer]')){
+ const o=room.offers.find(v=>v.id===el.dataset.offer)
+ el.hidden=!((channel==='All'||(channel==='Mine'?o.author===room.me:channel==='Jobs'?o.plan==='job':o.plan!=='job'))&&[o.name,o.city,o.body].join(' ').toLowerCase().includes(q))
+ if(!el.hidden)count++
+ }
+ $('#matches').textContent=count?count+' matches':'No matching listings'
+}
+function filters(){return '<label>Search the marketplace<input type="search" id="filter" placeholder="Service, job or community" value="'+esc(term)+'"></label><div class="row">'+['All','Services','Jobs','Mine'].map(k=>action('filter',k,k,'','aria-pressed="'+(k===channel)+'"')).join('')+'</div><small role="status" id="matches"></small>'}
+
 function offer(o){
  const [n,d,price]=plans[o.plan],own=o.author===room.me
- return `<article><span class="tag">${o.plan==='featured'?'Sponsored preview':d} · ${o.status==='checkout'?'Approved for test checkout':o.status}</span><h2>${esc(o.name)}</h2><small>${esc(o.city)} · ${who(o.author)}</small><div class="text">${esc(o.body)}</div>${own||!room.me?'<p>'+n+' · '+price+'</p>':''}${o.testReceipt&&(own||!room.me)?'<small>Test receipt '+esc(o.testReceipt)+' · CA$0 collected</small>':''}<div class="row">${!room.me&&o.status==='pending'?action('approve','Approve',o.id):''}${!room.me&&o.status!=='declined'?action('reject',o.status==='pending'?'Decline':'Unlist',o.id,'quiet'):''}${own?action('withdraw','Withdraw',o.id,'quiet'):''}</div>${own&&o.status==='checkout'?'<div class="note">Test price '+price+'. Nothing will be charged or renewed.</div>'+action('simulate','Simulate checkout',o.id,'primary'):''}</article>`
+ return `<article data-offer="${o.id}"><span class="tag">${o.plan==='featured'?'Sponsored preview':d} · ${o.status==='checkout'?'Approved for test checkout':o.status}</span><h2>${esc(o.name)}</h2><small>${esc(o.city)} · ${who(o.author)}</small><div class="text">${esc(o.body)}</div>${own||!room.me?'<p>'+n+' · '+price+'</p>':''}${o.testReceipt&&(own||!room.me)?'<small>Test receipt '+esc(o.testReceipt)+' · CA$0 collected</small>':''}<div class="row">${!room.me&&o.status==='pending'?action('approve','Approve',o.id):''}${!room.me&&o.status!=='declined'?action('reject',o.status==='pending'?'Decline':'Unlist',o.id,'quiet'):''}${own?action('withdraw','Withdraw',o.id,'quiet'):''}</div>${own&&o.status==='checkout'?'<div class="note">Test price '+price+'. Nothing will be charged or renewed.</div>'+payment(o):''}${leads(o)}</article>`
 }
 function board(){
- return '<h2>Room marketplace</h2><p>Only approved test listings appear to everyone in this room. No provider verification is implied.</p>'+action('new','Submit a listing','','primary')+room.offers.slice().sort((a,b)=>Number(b.plan==='featured')-Number(a.plan==='featured')).map(offer).join('')+(room.offers.length?'':'<section>Try a fictional service or job listing.</section>')
+ return '<h2>Room marketplace</h2><p>Only approved test listings appear to everyone in this room. No provider verification is implied.</p>'+action('new','Submit a listing','','primary')+filters()+room.offers.slice().sort((a,b)=>Number(b.plan==='featured')-Number(a.plan==='featured')).map(offer).join('')+(room.offers.length?'':'<section>Try a fictional service or job listing.</section>')
 }
 function listing(){
  return '<section><h2>Choose a test plan</h2><div class="plans">'+Object.entries(plans).map(([k,[n,d,c]])=>action('plan',n+'<small>'+c+'</small>',k,'plan','aria-pressed="'+(plan===k)+'"')).join('')+'</div><form data-op="submit"><label>Organization or job title<input required name="name" maxlength="65"></label><label>Ontario community<input required name="city" maxlength="40"></label><label>Description<textarea required name="body" maxlength="280"></textarea></label><p id="price"></p><div class="row"><button class="primary">Submit for review</button>'+action('tab','Cancel','Market','quiet')+'</div></form></section>'
@@ -41,16 +74,17 @@ function listing(){
 function price(){if($('#price'))$('#price').textContent=plans[plan][2]+' · Host approval required. No charge.'}
 function draw(){
  if(!room)return start()
- const host=room.me===0, tabs=['Talk','Market',...(host?['Review']:[]),'Room']
+ const host=room.me===0, tabs=['Talk','Market','Inbox',...(host?['Review']:[]),'Room']
  const pending=room.offers.filter(o=>o.status==='pending')
  let content=''
  if(page==='Talk')content='<section><form data-op="post"><label>Ask the room<textarea required name="body" maxlength="600" placeholder="What would you ask on a first home visit?"></textarea></label><button class="primary">Post to room</button></form></section>'+room.posts.map(discussion).join('')+(room.posts.length?'':'<p>No posts yet. Invite someone from the Room tab to try a conversation.</p>')
  if(page==='Market')content=board()
  if(page==='New')content=listing()
- if(page==='Review'&&host)content='<h2>Reports · '+room.reports.length+'</h2>'+room.posts.filter(p=>room.reports.includes(p.id)).map(p=>discussion(p)+action('dismiss','Dismiss report',p.id)).join('')+'<section><h2>Listing activity</h2><p>'+room.offers.length+' submitted · '+pending.length+' pending · '+room.offers.filter(o=>o.status==='listed').length+' listed</p><p>'+room.offers.filter(o=>o.testReceipt).length+' simulated checkouts · CA$0 received</p></section>'+pending.map(offer).join('')
- if(page==='Room')content='<section><h2>Room access</h2><p>Access ends '+new Date(room.expiry).toLocaleString()+'. Keep this tab open to retain your role.</p>'+(host?(session.invite?'<label>Guest link<input id="url" readonly value="'+esc(location.origin+location.pathname+'#'+session.invite)+'"></label>'+action('copy','Copy guest link','','primary'):'')+action('invite','Replace guest link','','quiet')+'<p>Replacing the link stops new joins through the old link. Existing guests stay in the room.</p>'+action('close','Delete room and contents') :action('leave','Leave this tab'))+'</section>'
- app.innerHTML='<div class="row between"><h1>Community lab</h1>'+action('read','Refresh','','quiet')+'</div><small>You are '+who(room.me)+' · '+room.count+' joined · Refresh for updates</small><nav>'+tabs.map(t=>action('tab',t+(t==='Review'?' ('+(pending.length+room.reports.length)+')':''),t,'','aria-pressed="'+(page===t||page==='New'&&t==='Market')+'"')).join('')+'</nav>'+warn+'<div role="status">'+esc(notice)+'</div>'+content
- price();notice=''
+ if(page==='Review'&&host)content=stats()+'<h2>Reports · '+room.reports.length+'</h2>'+room.posts.filter(p=>room.reports.includes(p.id)).map(p=>discussion(p)+action('dismiss','Dismiss report',p.id)).join('')+'<section><h2>Listing activity</h2><p>'+room.offers.length+' submitted · '+pending.length+' pending · '+room.offers.filter(o=>o.status==='listed').length+' listed</p><p>'+room.offers.filter(o=>o.testReceipt).length+' test checkouts · CA$0 received</p></section>'+pending.map(offer).join('')
+ if(page==='Inbox')content=inbox()
+ if(page==='Room')content=profile()+'<section><h2>Room access</h2><p>Access ends '+new Date(room.expiry).toLocaleString()+'. Keep this tab open to retain your role.</p>'+(host?(session.invite?'<label>Guest link<input id="url" readonly value="'+esc(location.origin+location.pathname+'#'+session.invite)+'"></label>'+action('copy','Copy guest link','','primary'):'')+action('invite','Replace guest link','','quiet')+'<p>Replacing the link stops new joins through the old link. Existing guests stay in the room.</p>'+action('close','Delete room and contents') :action('leave','Leave this tab'))+'</section>'
+ app.innerHTML='<div class="row between"><h1>Community lab</h1>'+action('read','Refresh','','quiet')+'</div><small>You are '+who(room.me)+' · '+room.count+' joined · Refresh for updates</small><nav>'+tabs.map(t=>action('tab',t+(t==='Inbox'&&room.news.length?' ('+room.news.length+')':t==='Review'?' ('+(pending.length+room.reports.length)+')':''),t,'','aria-pressed="'+(page===t||page==='New'&&t==='Market')+'"')).join('')+'</nav>'+warn+'<div role="status">'+esc(notice)+'</div>'+content
+ price();notice='';if($('#filter')){applyFilter();$('#filter').oninput=e=>{term=e.target.value;applyFilter()}}
 }
 async function run(op,details={}){
  if(busy)return;busy=true;err.textContent=''
@@ -62,8 +96,9 @@ async function run(op,details={}){
    const result=await api(op,details)
    if(op==='close'){remember(null);room=null;return start()}
    if(op==='invite')remember({...session,invite:result.invite})
-   if(op==='submit')page='Market'
-   notice=({report:'Sent to the host.',submit:'Submitted for host review.',simulate:'Test checkout complete. No charge.',invite:'New guest link created.'})[op]||''
+   if(op==='stripeStart'){location.assign(result.url);return}
+   if(op==='submit'){page='Market';channel='Mine';term=''}
+   notice=({profile:'Alias updated.',stripeVerify:'Stripe test payment verified.',interest:'Request sent to the listing owner.',report:'Sent to the host.',submit:'Submitted for host review.',simulate:'Test checkout complete. No charge.',invite:'New guest link created.'})[op]||''
   }
   room=await api('read');draw()
  }catch(e){err.textContent=e.message;if(!room){start();if(session)app.insertAdjacentHTML('afterbegin',action('read','Retry session')+action('leave','Forget session','','quiet'))}}
@@ -74,11 +109,26 @@ app.onclick=async e=>{
  const b=e.target.closest('button[data-op]');if(!b||busy)return
  const {op,id,reply}=b.dataset
  if(op==='tab'||op==='new'){page=op==='new'?'New':id;draw();return}
+ if(op==='filter'){channel=id;draw();return}
  if(op==='plan'){plan=id;document.querySelectorAll('.plan').forEach(el=>el.setAttribute('aria-pressed',el===b));price();return}
  if(op==='copy'){const box=$('#url');box.select();try{await navigator.clipboard.writeText(box.value);b.textContent='Copied'}catch{b.textContent='Select and copy above'}return}
  if(['withdraw','close','leave','remove','invite','reject'].includes(op)&&!confirm(b.textContent+'?'))return
  if(op==='leave'){remember(null);room=null;invite='';err.textContent='';return start()}
- run(op,{post:id,offer:id,reply})
+ run(op,{post:id,offer:id,reply,member:Number(b.dataset.member)})
 }
-if(session&&!invite)run('read');else start()
+async function boot(){
+ const q=new URLSearchParams(location.search)
+ if(q.has('verify')||q.has('cancel')){page='Market';history.replaceState(null,'',location.pathname)}
+ if(!session||invite)return start()
+ await run('read')
+ if(q.get('verify')&&room?.offers.some(o=>o.id===q.get('verify')&&o.author===room.me&&o.status==='checkout'))await run('stripeVerify',{offer:q.get('verify')})
+}
+boot()
+setInterval(async()=>{
+ if(!room||busy||document.hidden||page==='New'||!session||$('#updates'))return
+ const before=room
+ try{const next=await api('read')
+ if(before===room&&next.version!==room.version&&!busy)app.insertAdjacentHTML('afterbegin',action('read','New activity · Refresh','','primary','id="updates"'))
+ }catch{}
+},45000)
 </script></body></html>
