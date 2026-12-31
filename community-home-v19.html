@@ -1,15 +1,15 @@
 <!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#191a1b"><title>Community · Ontario Supported Living</title>
 <style>
 @font-face{font-family:Geist;src:url(fonts/geist.woff2);font-display:swap}
-*{box-sizing:border-box}body{margin:0;color-scheme:dark;--bg:#191a1b;--muted:#b5baba;--rule:#353738;--green:#89ddbd;background:var(--bg);color:#f6f6f4;font:16px/1.48 Geist,Arial,sans-serif}
+*{box-sizing:border-box}body{margin:0;color-scheme:dark;--bg:#191a1b;--muted:#b5baba;--rule:#353738;--green:#89ddbd;background:var(--bg);color:#f6f6f4;font:16px/1.48 Geist,system-ui,sans-serif}
 button,a,textarea,input,select{font:inherit;color:inherit;touch-action:manipulation}
-button,a{cursor:pointer;background:none;border:none;padding:0;text-decoration:none}button,a,.bar,.row,.actions,.tags{display:flex;align-items:center;gap:10px}button:hover,a:hover,.active,[aria-pressed=true]{color:var(--green)}button,a{min-height:44px}button{justify-content:center}svg{height:20px;width:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}h1,h2,p,h3{margin:0}h1{font-size:32px;font-weight:640;letter-spacing:-1.2px;line-height:1.22}h2{font-size:19px;letter-spacing:-.45px;line-height:1.32;font-weight:610}small,.meta,footer,.hint{color:var(--muted);font-size:14px}.meta{display:flex;gap:7px;align-items:center;flex-wrap:wrap;margin-bottom:5px}.meta a{min-height:26px}.meta a:hover{text-decoration:underline}.row,.bar{justify-content:space-between}header{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--rule);z-index:3}.bar,.layout{max-width:1280px;margin:auto;padding:0 26px}.bar{height:68px}.brand{font-weight:660;font-size:21px;letter-spacing:-.75px;margin-right:auto}.brand svg{width:34px;height:34px;background:#155540;color:#a9f2d3;padding:6px;border-radius:11px}.square,.actions button{width:44px;border-radius:50%}.square:hover,.actions button:hover,nav a:hover,.link:hover{background:#262929}.bar .search{width:320px;justify-content:start;padding:0 16px;background:#252728;border:1px solid var(--rule);border-radius:25px;color:var(--muted);font-size:14px}.bar .search+button{margin-left:auto}
-.layout{display:grid;grid-template-columns:220px minmax(0,1fr) 250px;gap:36px}aside>div{position:sticky;top:82px;max-height:calc(100dvh - 90px);overflow:auto;scrollbar-width:thin}nav a{font-weight:520;gap:14px;padding:0 12px;border-radius:10px;margin:2px 0}nav a.active{background:#203a31}.cap{font-size:12px;text-transform:uppercase;color:var(--muted);font-weight:630;letter-spacing:1.3px;margin:23px 0 10px}.side .cap{padding:20px 12px 0;border-top:1px solid var(--rule)}.space i{background:var(--dot);width:9px;height:9px;border-radius:50%}.space{font-size:15px}.right section{padding:0 0 20px;border-bottom:1px solid var(--rule)}.right a{font-size:15px}.right p{font-size:14px;color:var(--muted)}.right .cap{margin-top:18px}.right a svg{color:#aec7bc;width:18px}main{min-width:0;padding:24px 0 100px;border-inline:1px solid var(--rule)}.pad,article,footer,.link{padding-inline:26px}.tabs{display:flex;gap:27px;margin:4px 0 14px;border-bottom:1px solid var(--rule)}.tabs a{color:var(--muted);min-height:48px;border-bottom:3px solid transparent;font-weight:550}.tabs a.active{color:white;border-color:var(--green)}.compose{border-radius:15px;background:#202223;border:1px solid #424546;padding:0 14px}.compose>button{width:100%;text-align:left;justify-content:start;min-height:58px;color:#c7cbca;font-size:17px}.compose>button svg{width:24px;height:24px}.actions{gap:2px;margin-left:-10px;color:#cad0ce}.compose .actions{border-top:1px solid var(--rule);padding:5px 0}.pill{background:#186248;color:white!important;border-radius:22px;padding:0 18px;font-weight:620;min-height:40px;font-size:15px}.pill:hover{background:#237859}.actions .pill{width:auto;margin-left:auto;border-radius:10px;min-height:36px}.actions .pill:hover{background:#237859}.hint{font-size:13px;margin-top:8px}.hint a{display:inline;text-decoration:underline}.chip{font-size:12px;font-weight:580;color:#b9d4ca;padding:3px 9px;border:1px solid #43554f;border-radius:20px}
-article{padding-top:20px;padding-bottom:7px;border-bottom:1px solid var(--rule);overflow-wrap:anywhere}article p{margin:5px 0;color:#e1e4e3;white-space:pre-line}article h2 a{min-height:0;display:inline}article .actions{gap:13px}article .actions button[aria-pressed=true]{background:#1c392f}article .actions [data-save][aria-pressed=true] svg{fill:currentColor}.actions .open{margin-left:auto;font-size:14px;color:#9cdac1;gap:5px}.open svg{width:15px}.link{justify-content:space-between;border-bottom:1px solid var(--rule);min-height:68px;padding-block:15px}.link span{flex:1}.link small{display:block;margin-top:4px}.sub{margin:10px 0 16px;color:var(--muted)}.tags{flex-wrap:wrap;margin:16px 0;gap:8px}.tags button{font-size:14px;min-height:42px;border-radius:22px;background:#282a2c;padding:0 13px;border:1px solid #404445}.tags [aria-pressed=true]{border-color:var(--green)}footer{margin-top:30px}footer div{display:flex;gap:16px;flex-wrap:wrap}footer a{color:var(--green)}:focus-visible{outline:3px solid #a3e6ce;outline-offset:2px}
-dialog{background:#222425;border:1px solid #494d4b;color:inherit;padding:20px;border-radius:18px;width:min(94vw,540px);max-height:88dvh}dialog::backdrop{background:#050807bc}dialog .link{padding-inline:0}input,textarea,select{width:100%;padding:12px;border:1px solid #666;border-radius:10px;background:#18191a;margin:8px 0}textarea{resize:vertical}label{display:block;margin-top:10px}#notice:not(:empty){position:fixed;bottom:92px;left:50%;transform:translateX(-50%);z-index:5;background:#e0f4ec;color:#163228;padding:12px 16px;border-radius:12px;width:max-content;max-width:90vw}.bottom,.hamb,.mobile{display:none}.skip{position:absolute;top:-90px}.skip:focus{top:0;background:#222;z-index:9}.reply{border-left:2px solid #618473;margin:10px 0;padding-left:12px;white-space:pre-line}
-@media(max-width:1070px){.right{display:none}.layout{grid-template-columns:205px minmax(0,1fr);gap:18px}.bar,.layout{max-width:960px;padding-inline:16px}}
-@media(max-width:760px){.side,.bar .search span,.desk{display:none}.hamb,.mobile{display:flex}.bar{height:60px;gap:0;padding:0 8px}.brand{font-size:clamp(15px,4.55vw,19px);letter-spacing:-.6px;gap:0}.brand svg{display:none}.bar .search{width:42px;justify-content:center;background:none;border:none;color:white;padding:0}.bar .search+button{margin-left:0}.layout{display:block;padding:0}main{border:0;padding-top:16px}.pad,article,footer,.link{padding-inline:18px}h1{font-size:27px}h2{font-size:18px}.tabs{gap:24px;margin:0 0 13px}.tabs a{min-height:46px;font-size:15px}.compose>button{min-height:53px;font-size:16px}.compose .actions{padding:2px 0}.compose{padding:0 12px}article{padding-top:16px;padding-bottom:5px}article .actions{gap:4px}.bottom{display:flex;position:fixed;bottom:0;left:0;right:0;padding:4px 3px calc(5px + env(safe-area-inset-bottom));border-top:1px solid var(--rule);background:var(--bg);z-index:3}.bottom a{flex:1;padding:5px 0;flex-direction:column;gap:3px;font-size:11px;margin:0}.bottom svg{width:21px;height:21px}.bottom a.active{background:transparent}.bar .square{width:40px}.bar .hamb{margin-right:3px}.hint{font-size:12px}.actions .open{font-size:13px}.meta{font-size:13px}.chip{font-size:11px}}
-@media(max-width:365px){.pad,article,footer,.link{padding-inline:13px}.actions .open svg{display:none}.bar .square,.bar .search{width:34px}.tabs{gap:18px}.brand{font-size:14px}.actions .open{font-size:12px}}
+button,a{cursor:pointer;background:none;border:none;padding:0;text-decoration:none}button,a,.bar,.row,.actions,.tags{display:flex;align-items:center;gap:8px}button:hover,a:hover,.active,[aria-pressed=true]{color:var(--green)}button,a{min-height:44px}button{justify-content:center}svg{height:20px;width:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}h1,h2,p,h3{margin:0}h1{font-size:30px;font-weight:640;letter-spacing:-1.2px;line-height:1.22}h2{font-size:19px;letter-spacing:-.45px;line-height:1.32;font-weight:610}small,.meta,footer,.hint{color:var(--muted);font-size:14px}.meta{display:flex;gap:7px;align-items:center;flex-wrap:wrap;margin-bottom:5px}.meta a{min-height:26px}.meta a:hover{text-decoration:underline}.row,.bar{justify-content:space-between}header{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--rule);z-index:3}.bar,.layout{max-width:1280px;margin:auto;padding:0 24px}.bar{height:68px}.brand{font-weight:660;font-size:20px;letter-spacing:-.75px;margin-right:auto}.brand svg{width:34px;height:34px;background:#155540;color:#a9f2d3;padding:8px;border-radius:11px}.square,.actions button{width:44px;border-radius:50%}.square:hover,.actions button:hover,nav a:hover,.link:hover{background:#262929}.bar .search{width:320px;justify-content:start;padding:0 16px;background:#252728;border:1px solid var(--rule);border-radius:25px;color:var(--muted);font-size:14px}.bar .search+button{margin-left:auto}
+.layout{display:grid;grid-template-columns:220px minmax(0,1fr) 250px;gap:36px}aside>div{position:sticky;top:82px;max-height:calc(100dvh - 90px);overflow:auto;scrollbar-width:thin}nav a{font-weight:520;gap:16px;padding:0 12px;border-radius:10px;margin:2px 0}nav a.active{background:#203a31}.cap{font-size:12px;text-transform:uppercase;color:var(--muted);font-weight:600;letter-spacing:1.3px;margin:23px 0 8px}.side .cap{padding:16px 12px 0;border-top:1px solid var(--rule)}.space i{background:var(--dot);width:9px;height:9px;border-radius:50%}.space{font-size:16px}.right section{padding:0 0 16px;border-bottom:1px solid var(--rule)}.right a{font-size:16px}.right p{font-size:14px;color:var(--muted)}.right .cap{margin-top:16px}.right a svg{color:#aec7bc;width:18px}main{min-width:0;padding:24px 0 100px;border-inline:1px solid var(--rule)}.pad,article,footer,.link{padding-inline:24px}.tabs{display:flex;gap:24px;margin:4px 0 16px;border-bottom:1px solid var(--rule)}.tabs a{color:var(--muted);min-height:48px;border-bottom:3px solid transparent;font-weight:550}.tabs a.active{color:white;border-color:var(--green)}.compose{border-radius:15px;background:#202223;border:1px solid #424546;padding:0 16px}.compose>button{width:100%;text-align:left;justify-content:start;min-height:58px;color:#c7cbca;font-size:17px}.compose>button svg{width:24px;height:24px}.actions{gap:2px;margin-left:-10px;color:#cad0ce}.compose .actions{border-top:1px solid var(--rule);padding:5px 0}.pill{background:#186248;color:white!important;border-radius:22px;padding:0 16px;font-weight:620;min-height:40px;font-size:16px}.pill:hover{background:#237859}.actions .pill{width:auto;margin-left:auto;border-radius:10px;min-height:36px}.actions .pill:hover{background:#237859}.hint{font-size:14px;margin-top:8px}.hint a{display:inline;text-decoration:underline}.chip{font-size:12px;font-weight:580;color:#b9d4ca;padding:3px 9px;border:1px solid #43554f;border-radius:20px}
+article{padding-top:16px;padding-bottom:7px;border-bottom:1px solid var(--rule);overflow-wrap:anywhere}article p{margin:5px 0;color:#e1e4e3;white-space:pre-line}article h2 a{min-height:0;display:inline}article .actions{gap:13px}article .actions button[aria-pressed=true]{background:#1c392f}article .actions [data-save][aria-pressed=true] svg{fill:currentColor}.actions .open{margin-left:auto;font-size:14px;color:#9cdac1;gap:5px}.open svg{width:15px}.link{justify-content:space-between;border-bottom:1px solid var(--rule);min-height:68px;padding-block:15px}.link span{flex:1}.link small{display:block;margin-top:4px}.sub{margin:8px 0 16px;color:var(--muted)}.tags{flex-wrap:wrap;margin:16px 0;gap:8px}.tags button{font-size:14px;min-height:42px;border-radius:22px;background:#282a2c;padding:0 13px;border:1px solid #404445}.tags [aria-pressed=true]{border-color:var(--green)}footer{margin-top:32px}footer div{display:flex;gap:16px;flex-wrap:wrap}footer a{color:var(--green)}:focus-visible{outline:3px solid #a3e6ce;outline-offset:2px}
+dialog{background:#222425;border:1px solid #494d4b;color:inherit;padding:16px;border-radius:18px;width:min(94vw,540px);max-height:88dvh}dialog::backdrop{background:#050807bc}dialog .link{padding-inline:0}input,textarea,select{width:100%;padding:12px;border:1px solid #666;border-radius:10px;background:#18191a;margin:8px 0}textarea{resize:vertical}label{display:block;margin-top:8px}#notice:not(:empty){position:fixed;bottom:92px;left:50%;transform:translateX(-50%);z-index:5;background:#e0f4ec;color:#163228;padding:12px 16px;border-radius:12px;width:max-content;max-width:90vw}.bottom,.hamb,.mobile{display:none}.skip{position:absolute;top:-90px}.skip:focus{top:0;background:#222;z-index:9}.reply{border-left:2px solid #618473;margin:8px 0;padding-left:12px;white-space:pre-line}
+@media(max-width:1070px){.right{display:none}.layout{grid-template-columns:205px minmax(0,1fr);gap:16px}.bar,.layout{max-width:960px;padding-inline:16px}}
+@media(max-width:760px){.side,.bar .search span,.desk{display:none}.hamb,.mobile{display:flex}.bar{height:60px;gap:0;padding:0 8px}.brand{font-size:clamp(16px,4.55vw,19px);letter-spacing:-.6px;gap:0}.brand svg{display:none}.bar .search{width:42px;justify-content:center;background:none;border:none;color:white;padding:0}.bar .search+button{margin-left:0}.layout{display:block;padding:0}main{border:0;padding-top:16px}.pad,article,footer,.link{padding-inline:16px}h1{font-size:24px}h2{font-size:18px}.tabs{gap:24px;margin:0 0 13px}.tabs a{min-height:46px;font-size:16px}.compose>button{min-height:53px;font-size:16px}.compose .actions{padding:2px 0}.compose{padding:0 12px}article{padding-top:16px;padding-bottom:5px}article .actions{gap:4px}.bottom{display:flex;position:fixed;bottom:0;left:0;right:0;padding:4px 3px calc(5px + env(safe-area-inset-bottom));border-top:1px solid var(--rule);background:var(--bg);z-index:3}.bottom a{flex:1;padding:5px 0;flex-direction:column;gap:3px;font-size:11px;margin:0}.bottom svg{width:21px;height:21px}.bottom a.active{background:transparent}.bar .square{width:40px}.bar .hamb{margin-right:3px}.hint{font-size:12px}.actions .open{font-size:14px}.meta{font-size:14px}.chip{font-size:11px}}
+@media(max-width:365px){.pad,article,footer,.link{padding-inline:13px}.actions .open svg{display:none}.bar .square,.bar .search{width:34px}.tabs{gap:16px}.brand{font-size:14px}.actions .open{font-size:12px}}
 body{--panel:#222526;--well:#2b3031;--text:#fafafa;--mark:#263b36;--hard:#a3e6ce;--selected:#203a31;--shadow:none}
 body:not(.dark){color-scheme:light;--bg:#f5f7f4;--panel:white;--well:#edf3ef;--muted:#50645f;--rule:#dbe4df;--green:#00665b;--text:#162f2d;--mark:#ddf1ea;--selected:#dcefe9;--hard:#005f54;--shadow:0 2px 4px #18392e05;color:var(--text)}
 header,.bottom,dialog,.compose,article,.right section{background:var(--panel);color:var(--text);border-color:var(--rule)}
@@ -22,24 +22,103 @@ nav a.active,article .actions button[aria-pressed=true]{background:var(--selecte
 body :focus-visible{outline-color:var(--hard)}
 .chip{color:var(--muted);border-color:var(--rule);background:var(--panel)}
 .tabs a.active{color:var(--green)}.tabs a{font-weight:600}.tabs{margin-bottom:13px}
-main{border:none}.layout{gap:28px}.pad,footer{padding-inline:0}
+main{border:none}.layout{gap:32px}.pad,footer{padding-inline:0}
 article,.compose,.right section{border:1px solid var(--rule);border-radius:18px;box-shadow:var(--shadow)}
-article{margin:14px 0;padding:17px 20px 5px}.compose{padding:0 17px}.compose>button{color:var(--muted);font-size:16px;min-height:54px}.compose>button svg{color:var(--green)}
+article{margin:16px 0;padding:17px 16px 5px}.compose{padding:0 17px}.compose>button{color:var(--muted);font-size:16px;min-height:54px}.compose>button svg{color:var(--green)}
 .actions,.right a svg,.bottom a{color:var(--muted)}.actions .open,.right a:hover,.active,.shortcuts svg{color:var(--green)}
 .actions .pill:hover{background:#005a51}.actions .pill{border-radius:22px}
-article p{color:var(--text)}.meta{gap:9px;margin:0 0 12px;font-size:13px}.meta a{font-size:14px;font-weight:640;color:var(--text);gap:8px}.meta svg{width:31px;height:31px;padding:6px;border-radius:50%;color:#163e39;background:var(--tone)}
-article h2{font-size:21px;letter-spacing:-.65px}article .actions{margin-top:8px;border-top:1px solid var(--rule);padding-top:4px}.story{display:flex;align-items:center;gap:16px;justify-content:space-between}.story div{min-width:0}.story img{width:116px;height:86px;border-radius:12px;object-fit:cover}.story>a{flex:none}
-.right section{padding:16px 18px;margin:12px 0 18px}.right .cap{margin:0 0 9px;color:var(--text)}.right section:first-child:before{content:'';display:block;background:url(img/md/hero-toronto-street.jpg) center 62%/cover;height:109px;margin:-16px -18px 16px;border-radius:17px 17px 0 0}
-.shortcuts{display:flex;gap:9px;margin:16px 0 4px}.shortcuts>*{flex:1;color:var(--text);background:var(--panel);border:1px solid var(--rule);justify-content:center;font-size:15px;font-weight:600;border-radius:13px;gap:7px;min-height:48px}
+article p{color:var(--text)}.meta{gap:9px;margin:0 0 12px;font-size:14px}.meta a{font-size:14px;font-weight:640;color:var(--text);gap:8px}.meta svg{width:31px;height:31px;padding:8px;border-radius:50%;color:#163e39;background:var(--tone)}
+article h2{font-size:20px;letter-spacing:-.65px}article .actions{margin-top:8px;border-top:1px solid var(--rule);padding-top:4px}.story{display:flex;align-items:center;gap:16px;justify-content:space-between}.story div{min-width:0}.story img{width:116px;height:86px;border-radius:12px;object-fit:cover}.story>a{flex:none}
+.right section{padding:16px 16px;margin:12px 0 16px}.right .cap{margin:0 0 9px;color:var(--text)}.right section:first-child:before{content:'';display:block;background:url(img/md/hero-toronto-street.jpg) center 62%/cover;height:109px;margin:-16px -18px 16px;border-radius:17px 17px 0 0}
+.shortcuts{display:flex;gap:9px;margin:16px 0 4px}.shortcuts>*{flex:1;color:var(--text);background:var(--panel);border:1px solid var(--rule);justify-content:center;font-size:16px;font-weight:600;border-radius:13px;gap:7px;min-height:48px}
 .shortcuts>*:hover{background:var(--mark)}.shortcuts>*:nth-child(2) svg{color:#9b5b23}.dark .shortcuts>*:nth-child(2) svg{color:#ffc38c}.shortcuts>*:last-child svg{color:#5262ab}.dark .shortcuts>*:last-child svg{color:#babafb}
-.hint{text-align:center;font-size:13px}.space{font-weight:510}.side .cap{margin-top:15px}.side>div{padding-top:8px}.bottom a.active{background:transparent}
+.hint{text-align:center;font-size:14px}.space{font-weight:510}.side .cap{margin-top:15px}.side>div{padding-top:8px}.bottom a.active{background:transparent}
 @media(max-width:760px){
-.layout{padding-inline:14px}.bar{height:62px}.bar .search{background:none;color:var(--text)}.shortcuts{gap:6px;margin-top:12px}.shortcuts>*{font-size:13px;gap:5px;min-height:44px;border-radius:11px}.shortcuts svg{width:17px;height:17px}
-article{padding:14px 14px 3px;margin:11px 0}.story{gap:9px}.story img{width:79px;height:81px}.story h2{font-size:18px;line-height:1.25}.story p{line-height:1.4;font-size:15px}.meta{margin-bottom:10px;gap:6px}.meta a{font-size:14px}.meta svg{width:29px;height:29px}.actions .open{font-size:14px}.compose{padding-inline:13px}.compose>button{min-height:48px}.bottom a{font-size:12px}.tabs a{min-height:45px}.tabs{margin-bottom:10px}.hint{font-size:12px}
+.layout{padding-inline:16px}.bar{height:62px}.bar .search{background:none;color:var(--text)}.shortcuts{gap:8px;margin-top:12px}.shortcuts>*{font-size:14px;gap:5px;min-height:44px;border-radius:11px}.shortcuts svg{width:17px;height:17px}
+article{padding:16px 16px 3px;margin:11px 0}.story{gap:9px}.story img{width:79px;height:81px}.story h2{font-size:18px;line-height:1.25}.story p{line-height:1.4;font-size:16px}.meta{margin-bottom:8px;gap:8px}.meta a{font-size:14px}.meta svg{width:29px;height:29px}.actions .open{font-size:14px}.compose{padding-inline:13px}.compose>button{min-height:48px}.bottom a{font-size:12px}.tabs a{min-height:45px}.tabs{margin-bottom:8px}.hint{font-size:12px}
 }
-@media(max-width:360px){.shortcuts>*{flex-direction:column;gap:2px;padding:5px 0}.story img{width:64px;height:76px}.layout{padding-inline:10px}.bottom a{font-size:11px}.meta{font-size:12px}}
-.large article p,.large .story p,.large .link,.large nav:not(.bottom) a,.large .compose>button,.large .sub,.large .right p{font-size:19px}.large .story h2{font-size:23px}.large .meta,.large .meta a,.large .hint,.large small,.large .open{font-size:16px}.large .story img{display:none}.large .story>a{display:none}.large .shortcuts>*{flex-direction:column;padding:6px;font-size:15px;gap:3px}.large .actions{flex-wrap:wrap}.large .bottom a{font-size:13px}.large .tabs{gap:16px}
-@media(max-width:360px){.large .bottom a{font-size:11px}.large .shortcuts>*{font-size:13px}}
+@media(max-width:360px){.shortcuts>*{flex-direction:column;gap:2px;padding:5px 0}.story img{width:64px;height:76px}.layout{padding-inline:8px}.bottom a{font-size:11px}.meta{font-size:12px}}
+.large article p,.large .story p,.large .link,.large nav:not(.bottom) a,.large .compose>button,.large .sub,.large .right p{font-size:19px}.large .story h2{font-size:23px}.large .meta,.large .meta a,.large .hint,.large small,.large .open{font-size:16px}.large .story img{display:none}.large .story>a{display:none}.large .shortcuts>*{flex-direction:column;padding:8px;font-size:16px;gap:3px}.large .actions{flex-wrap:wrap}.large .bottom a{font-size:14px}.large .tabs{gap:16px}
+@media(max-width:360px){.large .bottom a{font-size:11px}.large .shortcuts>*{font-size:14px}}
+body{--teal:#00665b}
+.bar .brand svg{display:block;border-radius:12px 12px 12px 3px;padding:5px}
+.bar .brand{font-weight:700}
+.layout{grid-template-columns:218px minmax(0,1fr) 260px}
+.choice{width:100%;text-align:left;gap:16px;font-weight:620}
+.choice small{font-weight:400;margin-top:2px}.choice svg:first-child{color:var(--green)}
+.choice[aria-pressed=true] span{color:var(--green)}
+.pick{border:1px solid var(--rule);border-radius:28px;background:var(--panel);color:var(--green);font-size:14px;font-weight:600;padding:0 16px;gap:8px}
+.pick svg{width:17px;height:17px}
+.pick:hover{background:var(--mark)}
+.shortcuts{margin:12px 0 7px;gap:8px}
+.shortcuts>*{background:#daefe6;border-color:transparent;color:#0e4a41;min-height:49px}
+.shortcuts>*:nth-child(2){background:#fce8d6;color:#723e18}
+.shortcuts>*:last-child{background:#e6e9fc;color:#343e82}
+.dark .shortcuts>*{background:#203a31;color:#b2e6ce}.dark .shortcuts>*:nth-child(2){background:#442e21;color:#ffd2b1}.dark .shortcuts>*:last-child{background:#2d304b;color:#d5dbff}
+.shortcuts>*:hover{border-color:currentColor}
+.right section:first-child:before{height:120px}
+.right .cap,.side .cap{letter-spacing:1px;font-size:14px}
+.compose{position:relative;overflow:hidden}
+.compose>button{font-weight:500}
+.compose>button svg{height:32px;width:32px;padding:5px;background:var(--mark);border-radius:50%}
+.compose .actions button:not(.pill){color:var(--green)}
+article .actions .open{font-weight:600}
+article .meta a{font-size:16px}
+.story img{height:96px;width:132px;border-radius:13px}
+.story p{color:var(--muted);margin-top:8px}
+.hint{display:flex;align-items:center;gap:8px;justify-content:center;line-height:1.4}
+.hint svg{width:15px;height:15px}
+#notice{pointer-events:none}
+dialog{overscroll-behavior:contain}
+main:focus{outline:0}
+body:has(dialog[open]){overflow:hidden}
+@media(max-width:1070px){.layout{grid-template-columns:195px minmax(0,1fr)}}
+@media(max-width:760px){
+ .bar .brand{gap:7px;letter-spacing:-.6px;font-size:clamp(14px,4.15vw,19px)}
+ .bar .brand svg{width:29px;height:29px;border-radius:10px 10px 10px 3px}
+ .bar .hamb{margin-right:0}
+ .layout{max-width:650px;padding-inline:16px}
+ .shortcuts{gap:7px;margin:9px 0 5px}
+ .shortcuts>*{min-height:46px;font-size:14px;font-weight:600}
+ .pick{font-size:14px;padding:0 12px}
+ .story img{width:88px;height:86px}
+ .story p{font-size:16px}
+ article .meta a{font-size:14px}
+ .hint{font-size:14px}
+ .bottom a.active:before{content:"";position:absolute;top:-4px;background:var(--green);height:3px;width:32px;border-radius:0 0 8px 8px}
+ .bottom a{position:relative}
+ main{padding-top:13px}
+}
+@media(max-width:379px){.bar .brand svg{display:none}.layout{padding-inline:12px}.pick{padding:0 8px;gap:3px}.pick svg{display:none}.story img{width:70px;height:75px}.story p{font-size:16px}.shortcuts>*{font-size:12px}.bar .brand{font-size:16px}.meta{gap:4px}.actions .open{font-size:14px}.row h1{font-size:24px}}
+@media(max-width:355px){article .actions{gap:0}.bar .brand{font-size:14px}.pick{font-size:12px}article .meta{flex-wrap:wrap}}
+.large .pick{font-size:16px}
+.large .row{flex-wrap:wrap}
+.large .shortcuts>*{min-width:0;padding:5px 2px}
+@media(forced-colors:active){.active,[aria-pressed=true]{outline:2px solid Highlight}}
+
+body{font-family:Geist,system-ui,sans-serif}
+.right section:nth-child(2) a{align-items:flex-start;padding-block:8px}
+.right section:nth-child(2) svg{margin-top:1px}
+footer a,.bar .square,.bar .search,.actions button{min-width:44px}
+article .meta a{min-height:44px;font-weight:600;font-size:14px}
+article .meta{font-size:14px;margin:-6px 0 8px}
+article .actions .open{font-weight:600;font-size:14px}
+article h2{font-size:20px}
+.actions .pill,.bar .pill{min-height:44px}
+.compose .actions{padding-block:4px}
+.compose .actions .pill{min-height:44px}
+main{padding-bottom:96px}
+.right section{margin-bottom:24px}
+@media(max-width:760px){.bar .square,.bar .search{width:44px}.bar .brand{font-size:16px}.bar .brand svg{width:26px;height:26px}.story h2{font-size:18px}.actions .open{gap:4px}.meta{gap:4px}.tabs a{font-size:16px}.shortcuts{gap:8px}.shortcuts>*{gap:4px;min-height:44px}.bar{padding-inline:4px}}
+@media(max-width:379px){.bar .brand{font-size:16px}.bar .brand svg{display:none}article .actions{flex-wrap:wrap;gap:0}article .actions .open{font-size:14px}.meta{font-size:14px}.shortcuts>*{flex-direction:column;gap:0;padding-block:3px}}
+@media(max-width:345px){.bar .brand{font-size:14px;line-height:1.1;max-width:148px}.story img{width:62px}.tabs a{font-size:14px}.compose .actions .pill{padding-inline:8px}}
+article{margin:16px 0;padding:16px 16px 4px}
+article .meta{margin:-4px 0 4px}
+.pick{font-weight:600}.hint{font-size:14px}
+@media(min-width:1071px){.right section{margin:12px 0 32px;padding:16px}.right section:first-child:before{margin:-16px -16px 16px}}
+@media(max-width:760px){.shortcuts>*{font-size:14px;gap:4px}.shortcuts{gap:4px}article{padding:12px 12px 4px}.hint{font-size:12px}.bar .brand{font-size:16px}.pick{font-size:14px;padding:0 8px}.actions .pill{font-size:14px}}
+@media(max-width:379px){.bar .brand{font-size:14px}.pick{font-size:12px}.shortcuts>*{font-size:12px}.large .shortcuts>*{font-size:14px}}
+@media(min-width:380px){.pick{padding-inline:12px}}@media(min-width:1071px){article{margin-block:32px}}
 </style></head>
 <body><a href="#main" class="skip">Skip to feed</a><header><div class="bar"></div></header><div class="layout"><aside class="side"><div></div></aside><main tabindex="-1" id="main"><noscript><a href="guidance.html">Family guides</a><a href="help.html">Get help</a></noscript></main><aside class="right"><div></div></aside></div><nav class="bottom" aria-label="Mobile navigation"></nav><dialog aria-labelledby="modalTitle"></dialog><div role="status" id="notice"></div><script>
 const $=s=>document.querySelector(s)
@@ -70,7 +149,43 @@ const groups=[['families','Families','Connect around funding, housing and planni
 const icon=n=>'<svg viewBox="0 0 24 24" aria-hidden="true">'+icons[n]+'</svg>'
 const pictures=['guide-finding-home','bills-couple','garden-hands','main-street','winter-couple','desk-papers','ottawa-street','lesson-qam','lesson-month-end']
 const marks=['house','circle-dollar-sign','heart-handshake','users','accessibility','shield-check','map-pin','briefcase-business','building-2']
-const shortcuts='<div class="shortcuts"><a href="housing-finder.html">'+icon('house')+'Housing</a><a href="navigator.html">'+icon('circle-dollar-sign')+'Funding</a><button data-near>'+icon('map-pin')+'Local help</button></div>'
+const routes=[
+ ['Everyone','Browse all topics', [1,0,6],['Housing','Funding','Local help']],
+ ['My own support','Find a home, explore funding or get help speaking up',[0,1,5,3],['Housing','Funding','My rights']],
+ ['Family','Plan for adulthood, compare homes and find respite',[2,3,0,1],['Turning 18','Housing','Respite']],
+ ['Aging at home','Find local services, home support and caregiver breaks',[4,2,6],['Home care','Respite','Local help']],
+ ['Support work','Explore job listings, worker discussions and rights',[7,5,6],['Jobs','Workers','Rights']],
+ ['Operators','Explore staffing, checklists and provider resources',[8,7,5],['Staffing','Checklists','Services']]
+]
+const destinations={
+ Housing:['house','housing-finder.html'],Funding:['circle-dollar-sign','navigator.html'],'Local help':['map-pin',''],
+ 'My rights':['shield-check','guide-rights.html'],'Turning 18':['users','guide-transition.html'],Respite:['heart-handshake','guide-caregiver.html'],
+ 'Home care':['house','guide-aging-home.html'],Jobs:['briefcase-business','#jobs'],Workers:['users','#space-7'],Rights:['shield-check','guide-rights.html'],
+ Staffing:['briefcase-business','job-post.html'],Checklists:['list-checks','checklists.html'],Services:['building-2','services.html']
+}
+let audience=0
+try{let k=Number(localStorage.getItem('osl-start'));if(Number.isInteger(k)&&routes[k])audience=k}catch{}
+function pick(){
+ show('What brings you here?', '<p class="sub">Choose a starting point for your shortcuts and feed. You can change it anytime on this device.</p>'+routes.map(([label,desc,ids],k)=>`<button class="link choice" data-pick="${k}" aria-pressed="${audience===k}">${icon(k?marks[ids[0]]:'compass')}<span>${label}<small>${desc}</small></span>${icon(k===audience?'check':'chevron-right')}</button>`).join(''))
+}
+function actionsForYou(){
+return '<div class="shortcuts">'+routes[audience][3].map(label=>{
+ const [sym,to]=destinations[label],url=label==='Respite'&&audience===3?'guide-respite-seniors.html':to
+ return url?'<a href="'+url+'">'+icon(sym)+label+'</a>':'<button data-near>'+icon(sym)+label+'</button>'
+}).join('')+'</div>'
+}
+function ranked(){
+ const order=routes[audience][2]
+ const rank=i=>following.includes(i)?-1:order.includes(i)?order.indexOf(i):99
+ return local.concat([...sample].sort((a,b)=>rank(a[1])-rank(b[1])))
+}
+function searchRows(q){
+ const options=[...topics.map((t,i)=>['#space-'+i,t,'Discussion space']),...publicGuides.map(x=>[x[0],x[2],topics[x[1]],x[3]]),...tools.concat(events).map(x=>[x[0]+'.html',x[1],'Resource']),...sample.map(x=>[x[0],x[2],topics[x[1]],x[3]]),...regions.map(([url,n])=>[url,esc(n),'Seniors and caregivers'])]
+ const seen=new Set()
+ const words=q.toLowerCase().replace(/\bdso\b/g,'developmental services').split(/\s+/)
+ return options.filter(x=>{if(seen.has(x[0])||!words.every(w=>x.join(' ').toLowerCase().includes(w)))return false;seen.add(x[0]);return true}).map(x=>link(x[0],x[1],x[2])).join('')||'<p>No matches. Try a region, service or topic.</p>'+link('directory.html','Browse local resources')
+}
+
 const regions=[["region-chatham-kent-lambton.html", "Chatham-Kent\u2013Lambton"], ["region-eastern-ontario.html", "Eastern Ontario \u2014 Kingston & Leeds\u2013Grenville"], ["region-grand-erie.html", "Grand Erie \u2014 Brant, Brantford, Haldimand & Norfolk"], ["region-grey-bruce-huron-perth.html", "Grey\u2013Bruce\u2013Huron\u2013Perth"], ["region-halton.html", "Halton"], ["region-hamilton-niagara.html", "Hamilton\u2013Niagara"], ["region-london-middlesex.html", "London\u2013Middlesex"], ["region-north-east.html", "North East \u2014 Nipissing, Parry Sound, Cochrane & Timiskaming"], ["region-northern-ontario.html", "Northern Ontario \u2014 Sudbury & Algoma"], ["region-ottawa.html", "Ottawa"], ["region-peterborough-kawarthas.html", "Peterborough\u2013Kawarthas\u2013Haliburton"], ["region-renfrew-lanark.html", "Renfrew County & Lanark"], ["region-simcoe-muskoka.html", "Simcoe\u2013Muskoka"], ["region-thunder-bay-northwest.html", "Thunder Bay & the Northwest"], ["region-toronto.html", "Toronto"], ["region-waterloo-wellington.html", "Waterloo\u2013Wellington"], ["region-windsor-essex.html", "Windsor\u2013Essex"], ["region-york-durham-peel.html", "York\u2013Durham\u2013Peel"]]
 function near(){
 show('Local support','<p class="sub">Choose a service or find a regional guide for seniors and caregivers.</p>'+link('directory.html','Community directory','','users')+link('help.html','Urgent support','','circle-help')+'<label>Regional guides for seniors<input type="search" placeholder="Try Durham or Ottawa"></label><div id="places"></div>')
@@ -112,15 +227,15 @@ function toggle(arr,id,key){let i=arr.indexOf(id);if(i<0)arr.push(id);else arr.s
 if(key)try{localStorage.setItem(key,JSON.stringify(arr))}catch{say('Changes apply only to this tab.')}return i<0}
 const link=(url,title,desc='',name='')=>`<a class="link" href="${url}">${name?icon(name):''}<span>${title}${desc?'<small>'+desc+'</small>':''}</span>${icon('chevron-right')}</a>`
 const drawer=()=>'<nav aria-label="Community sections">'+entries.map(([n,i])=>'<a href="#'+n.toLowerCase()+'">'+icon(i)+n+'</a>').join('')+'</nav><div class="cap">Your spaces</div><nav aria-label="Spaces">'+[2,1,0,6,7,8,4,3,5].map(i=>`<a class="space" href="#space-${i}"><i style="--dot:${shades[i]}"></i>${topics[i]}</a>`).join('')+'</nav>'
-$('.bar').innerHTML='<div class="hamb">'+btn('menu','Menu','data-menu')+'</div><a class="brand" href="#home">'+icon('heart-handshake')+'Ontario Supported Living</a><button class="search" aria-label="Search community" data-search>'+icon('search')+'<span>Search community</span></button>'+btn('settings-2','Reading preferences and activity','data-profile')+'<a href="join.html" class="pill desk">Join</a>'
+$('.bar').innerHTML='<div class="hamb">'+btn('menu','Menu','data-menu')+'</div><a class="brand" href="#home">'+icon('heart-handshake')+'Ontario Supported Living</a><button class="search" aria-label="Search community" data-search>'+icon('search')+'<span>Search community</span></button>'+btn('settings-2','Reading preferences and activity','data-profile')+'<a href="join.html" class="pill desk">Membership preview</a>'
 $('.side div').innerHTML=drawer()
 $('.bottom').innerHTML=[0,1,2,4,6].map(i=>'<a href="#'+entries[i][0].toLowerCase()+'">'+icon(entries[i][1])+entries[i][0]+'</a>').join('')
 $('.right div').innerHTML='<section><div class="cap">Ontario resources</div>'+tools.slice(0,4).map(([url,t],i)=>'<a href="'+url+'.html">'+icon(['circle-dollar-sign','building-2','list-checks','map-pin'][i])+t+'</a>').join('')+'</section><section><div class="cap">Community events</div>'+events.map(([url,t])=>'<a href="'+url+'.html">'+icon('calendar-days')+t+'</a>').join('')+'<p>Sample sessions · Registration closed</p></section><section><div class="cap">Community safety</div><p>Keep names, addresses and personal care details out of discussions.</p><a href="help.html">'+icon('circle-help')+'Get help in Ontario</a></section>'
 const footer='<footer>Preview · No active member accounts. Bookmarks and followed spaces are stored on this device.<div><a href="help.html">Get help</a><a href="privacy.html">Privacy</a><a href="terms.html">Rules</a><a href="fr-navigator.html">Français</a></div></footer>'
-function composer(){return '<div class="compose"><button data-compose>'+icon('circle-user-round')+'Start a conversation…</button><div class="actions">'+btn('image','Preview a photo','data-photo')+btn('chart-column','Create a poll','data-poll')+btn('paperclip','Attach a file locally','data-file')+'<button class="pill" data-compose>Post</button></div></div><p class="hint">Preview only · Posts stay in this tab. Use fictional details.</p>'}
+function composer(){return '<div class="compose"><button data-compose>'+icon('circle-user-round')+'Ask a question or share a tip…</button><div class="actions">'+btn('image','Preview a photo','data-photo')+btn('chart-column','Create a poll','data-poll')+btn('paperclip','Attach a file locally','data-file')+'<button class="pill" data-compose>Preview post</button></div></div><p class="hint">'+icon('shield-check')+'Preview only · Use fictional details.</p>'}
 function card(post){
 const [id,i,t,d]=post,own=local.includes(post),guide=publicGuides.includes(post),r=replies.get(id)||[]
-return `<article><div class="meta"><a href="#space-${i}"><span style="display:flex;--tone:${shades[i]}">${icon(marks[i])}</span>${topics[i]}</a> · ${own?'Your preview':guide?'Public guide':'Sample discussion'}</div><div class="story"><div><h2>${own?esc(t):'<a href="'+id+'">'+t+'</a>'}</h2><p>${esc(d)}</p></div>${own?'':'<a href="'+id+'" aria-label="Open '+esc(t)+'"><img loading="lazy" alt="" src="img/md/'+pictures[i]+'.jpg"></a>'}</div>${own?post[4]:''}${r.map(x=>'<div class="reply"><small>Your reply · Preview</small><br>'+esc(x)+'</div>').join('')}<div class="actions">${btn('arrow-up','Upvote','data-vote="'+id+'" aria-pressed="'+votes.includes(id)+'"')}${btn('message-circle','Reply','data-reply="'+id+'"')}${own?'<button data-remove="'+id+'">Remove</button>':btn('bookmark','Save','data-save="'+id+'" aria-pressed="'+saved.includes(id)+'"')+btn('share-2','Share resource','data-share="'+id+'"')+'<a class="open" href="'+id+'">'+(id.startsWith('guide')?'Guide':id.startsWith('event')?'Event':'Explore')+icon('arrow-up-right')+'</a>'}</div></article>`
+return `<article><div class="meta"><a href="#space-${i}"><span style="display:flex;--tone:${shades[i]}">${icon(marks[i])}</span>${topics[i]}</a> · ${own?'Your preview':guide?'Public guide':'Example'}</div><div class="story"><div><h2>${own?esc(t):'<a href="'+id+'">'+t+'</a>'}</h2><p>${esc(d)}</p></div>${own?'':'<a href="'+id+'" aria-label="Open '+esc(t)+'"><img loading="lazy" alt="" src="img/md/'+pictures[i]+'.jpg"></a>'}</div>${own?post[4]:''}${r.map(x=>'<div class="reply"><small>Your reply · Preview</small><br>'+esc(x)+'</div>').join('')}<div class="actions">${btn('arrow-up','Upvote','data-vote="'+id+'" aria-pressed="'+votes.includes(id)+'"')}${btn('message-circle','Reply','data-reply="'+id+'"')}${own?'<button data-remove="'+id+'">Remove</button>':btn('bookmark','Save','data-save="'+id+'" aria-pressed="'+saved.includes(id)+'"')+btn('share-2','Share resource','data-share="'+id+'"')+'<a class="open" href="'+id+'">'+(id.startsWith('guide')?'Read guide':id.startsWith('event')?'Event':'Explore')+icon('arrow-up-right')+'</a>'}</div></article>`
 }
 const tags=()=>'<div class="tags">'+topics.map((n,i)=>`<button data-follow="${i}" aria-pressed="${following.includes(i)}">${following.includes(i)?'✓':'+'} ${n}</button>`).join('')+'</div>'
 function render(){
@@ -139,11 +254,11 @@ else if(route==='discover')html=head('Discover','Find guides by topic or search 
 else{
 let rows=local.concat(sample)
 if(topic>=0){title=topics[topic];rows=local.concat(all).filter(p=>p[1]===topic)}
-if(route==='home'&&following.length)rows=local.concat([...sample].sort((a,b)=>Number(following.includes(b[1]))-Number(following.includes(a[1]))))
+if(route==='home')rows=ranked()
 if(route==='latest')rows=local.concat(sample.slice().reverse())
 if(route==='following')rows=rows.filter(p=>following.includes(p[1]))
-html='<div class="pad"><div class="row"><h1>'+title+'</h1>'+(topic>=0?'<button data-follow="'+topic+'" aria-pressed="'+following.includes(topic)+'">'+(following.includes(topic)?'Following':'Follow')+'</button>':'<span class="chip">Preview</span>')+'</div>'
-if(route==='home')html+=shortcuts
+html='<div class="pad"><div class="row"><h1>'+title+'</h1>'+(topic>=0?'<button data-follow="'+topic+'" aria-pressed="'+following.includes(topic)+'">'+(following.includes(topic)?'Following':'Follow')+'</button>':'<button class="pick" data-start>'+icon('compass')+(audience?routes[audience][0]:'Personalize')+'</button>')+'</div>'
+if(route==='home')html+=actionsForYou()
 if(topic<0)html+='<div class="tabs">'+['For you','Latest','Following'].map((n,i)=>{let k=['home','latest','following'][i];return '<a href="#'+k+'" '+(k===route?'class="active" aria-current="page"':'')+'>'+n+'</a>'}).join('')+'</div>'
 else html+='<a href="#home" class="meta">← Community</a>'
 html+=(route==='following'?'<p>Choose the spaces you want to follow.</p>'+tags():composer())+'</div>'+rows.map(card).join('')
@@ -156,7 +271,7 @@ show('Search community','<input aria-label="Search" type="search" placeholder="T
 const input=modal.querySelector('input')
 input.onkeydown=e=>{if(e.key==='Escape'){e.preventDefault();modal.close()}}
 input.oninput=()=>{const q=input.value.trim().toLowerCase()
-$('#results').innerHTML=[...regions.map(([url,n])=>[url,esc(n),'Seniors and caregivers']),['guide-start-here.html','Developmental Services Ontario (DSO)','Getting started'],...topics.map((t,i)=>['#space-'+i,t,'Space']),...tools.concat(events).map(x=>[x[0]+'.html',x[1],'Resource']),...publicGuides.map(x=>[x[0],x[2],topics[x[1]]])].filter(x=>x.join(' ').toLowerCase().includes(q)).map(x=>link(...x)).join('')||'<p>No matches. Try a shorter search.</p>'}
+$('#results').innerHTML=searchRows(q)}
 input.oninput();input.focus()
 }
 function compose(mode,reply){
@@ -182,10 +297,15 @@ if('search'in d)search()
 if('menu'in d)show('Menu',drawer()+link('help.html','Get help')+link('join.html','Membership preview'))
 if('profile'in d)appearance()
 if('near'in d)near()
+if('start'in d)pick()
+if('pick'in d){
+ audience=Number(d.pick);modal.close();render();$('.pick')?.focus({preventScroll:true})
+ try{localStorage.setItem('osl-start',String(audience));say('Feed updated · '+routes[audience][0])}catch{say('Changed for this tab')}
+}
 if('setting'in d){const k=d.setting,on=document.body.classList.toggle(k);b.setAttribute('aria-pressed',on);syncTheme();try{localStorage.setItem('osl-'+k,on?'1':'0')}catch{say('Only changed in this tab')}}
 if('follow'in d){toggle(following,Number(d.follow),'osl-follow');render();document.querySelector('[data-follow="'+d.follow+'"]')?.focus({preventScroll:true})}
-if('save'in d){const state=toggle(saved,d.save,'osl-saved-guides');b.setAttribute('aria-pressed',state);if(route==='saved')render();say(state?'Saved on this device':'Removed from saved')}
-if('vote'in d)b.setAttribute('aria-pressed',toggle(votes,d.vote))
+if('save'in d){const state=toggle(saved,d.save,'osl-saved-guides');b.setAttribute('aria-pressed',state);if(route==='saved')render();if(!$('#notice').textContent.includes('only to this tab'))say(state?'Saved on this device':'Removed from saved')}
+if('vote'in d){b.setAttribute('aria-pressed',toggle(votes,d.vote));say('Preview vote · Only visible to you')}
 if('option'in d){for(let el of b.parentNode.children)el.setAttribute('aria-pressed',el===b)}
 if('remove'in d){let item=local.splice(local.findIndex(p=>p[0]===d.remove),1)[0];if(item[5])URL.revokeObjectURL(item[5]);replies.delete(d.remove);render()}
 for(const k of ['compose','photo','file','poll','reply'])if(k in d)compose(k,d.reply)
@@ -193,7 +313,6 @@ if('share'in d){const url=new URL(d.share,location.href).href;try{if(navigator.s
 }
 window.onhashchange=()=>{render();main.focus({preventScroll:true});scrollTo(0,0)}
 render()
-
 </script><!--ISC License
 
 Copyright (c) 2026 Lucide Icons and Contributors
