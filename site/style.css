@@ -677,3 +677,15 @@ body{font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
 .reels{mask-image:none;-webkit-mask-image:none}
 @media(max-width:1100px){.shell{grid-template-columns:200px minmax(0,1fr)}.shell>.rail{display:none}}
 @media(max-width:760px){.shell{display:block;padding-inline:16px}.shell>.side{display:none}.shell>.main{padding-inline:0}.post h3{font-size:19px}.display{font-size:30px}}
+/* V20 preview */
+body{background:#f7f7f1;color:#132f2a}
+.pstrip{background:#153f35;color:#f4f5e9;font-size:12px}
+.pstrip .pswitch,.pstrip a{color:#f4f5e9}
+.pstrip a.on{color:#153f35;background:#d9f1dd;border-radius:12px}
+.top{background:#fffef9}
+.logo .mark{background:#164f40;border-radius:14px;box-shadow:none}
+.logo .nm{letter-spacing:-.65px}
+.surface{border-color:#dfe5dd;border-radius:20px;box-shadow:none}
+.topnav a.on,.bottom a.on{background:#d9f1dd;color:#154d40}
+.top .btn,.top .searchbar{border-radius:32px}
+@media(max-width:730px){.pstrip{line-height:1.5;padding:7px 10px}.pstrip .psx{display:none}.surface{border-radius:16px}.sheet h1{letter-spacing:-.9px;text-wrap:balance}}
