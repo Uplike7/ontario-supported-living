@@ -689,3 +689,14 @@ body{background:#f7f7f1;color:#132f2a}
 .topnav a.on,.bottom a.on{background:#d9f1dd;color:#154d40}
 .top .btn,.top .searchbar{border-radius:32px}
 @media(max-width:730px){.pstrip{line-height:1.5;padding:7px 10px}.pstrip .psx{display:none}.surface{border-radius:16px}.sheet h1{letter-spacing:-.9px;text-wrap:balance}}
+/* Community navigation and light reading surfaces */
+header.top,nav.bottomnav{background:#191a1b;color:#f6f6f4;border-color:#353738}
+.top .logo,.top .nm,.top .sb,.top .topnav a,.bottomnav a{color:#e0e6e4}
+.top .searchbar,.top .topnav a:hover,.bottomnav a:hover{background:#292d2e;color:#f2f5f3;border-color:#484c4d}
+.top .topnav a.on,.bottomnav a.on{background:#203a31;color:#91e2c2}
+.top .topnav a.on:after{background:#89ddbd}
+.top .btn{background:#186248;color:white}
+.top .mark{background:#155540}
+nav.bottomnav a,nav.bottomnav button{color:#e0e6e4}
+nav.bottomnav a.on{color:#91e2c2}
+@media(max-width:760px){.top .logo .nm{white-space:normal;line-height:1.1;font-size:15px}.top .logo{gap:7px}}
